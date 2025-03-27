@@ -14,13 +14,9 @@ class _MeetingScreenState extends State<MeetingScreen> {
   DateTime? _selectedDay;
 
   // 예약된 날짜들 (파란점, 초록점으로 표시될 날짜들)
-  final Set<DateTime> _blueDotDays = {
-    DateTime(2024, 4, 5),
-  };
+  final Set<DateTime> _blueDotDays = {DateTime(2024, 4, 5)};
 
-  final Set<DateTime> _greenDotDays = {
-    DateTime(2024, 4, 12),
-  };
+  final Set<DateTime> _greenDotDays = {DateTime(2024, 4, 12)};
 
   @override
   void initState() {
@@ -124,7 +120,8 @@ class _MeetingScreenState extends State<MeetingScreen> {
             setState(() {
               _currentIndex = index;
               developer.log(
-                  'MeetingScreen - Current Index changed to: $_currentIndex');
+                'MeetingScreen - Current Index changed to: $_currentIndex',
+              );
             });
           },
         ),
