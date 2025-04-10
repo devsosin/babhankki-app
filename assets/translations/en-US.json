@@ -1,0 +1,27 @@
+{
+  "login": {
+    "title": "A New Story with Dinner",
+    "appName": "BabhanKki",
+    "google": "Continue with Google",
+    "kakao": "Continue with KakaoTalk",
+    "naver": "Continue with Naver",
+    "phone": "Continue with Phone Number",
+    "featureNotImplemented": "{provider} feature coming soon"
+  },
+  "phoneVerification": {
+    "title": "Phone Number Verification",
+    "requestCode": "Request Verification Code",
+    "complete": "Complete",
+    "verificationCode": "Verification Code",
+    "phoneNumber": "Phone Number"
+  },
+  "matching": {
+    "apply": "Apply",
+    "share": "Share",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "meeting": {
+    "apply": "Apply for Meeting"
+  }
+}

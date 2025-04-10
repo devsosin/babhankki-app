@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import './home_screen.dart';
 import '../components/atoms/button.dart';
+import '../components/responsive_button.dart';
 
 class PhoneVerificationScreen extends StatefulWidget {
   const PhoneVerificationScreen({super.key});
@@ -40,8 +41,8 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
 
     try {
       await context.read<AuthProvider>().requestVerificationCode(
-        _phoneController.text,
-      );
+            _phoneController.text,
+          );
       setState(() {
         _isVerificationRequested = true;
       });
@@ -86,10 +87,31 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
     }
   }
 
+  Widget _buildVerificationButton(bool isEnabled) {
+    return ResponsiveButton(
+      text: '인증번호 요청',
+      onPressed: isEnabled ? _requestVerificationCode : null,
+      backgroundColor: isEnabled ? Color(0xFFE67624) : Color(0xFFE0E0E0),
+      textColor: Colors.white,
+      baseFontSize: 16,
+      basePadding: 16,
+    );
+  }
+
+  Widget _buildCompleteButton(bool isEnabled) {
+    return ResponsiveButton(
+      text: '완료',
+      onPressed: isEnabled ? _verifyAndSignUp : null,
+      backgroundColor: isEnabled ? Color(0xFFE67624) : Color(0xFFE0E0E0),
+      textColor: Colors.white,
+      baseFontSize: 16,
+      basePadding: 16,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final bool isFormValid =
-        _nameController.text.isNotEmpty &&
+    final bool isFormValid = _nameController.text.isNotEmpty &&
         _phoneController.text.isNotEmpty &&
         _verificationCodeController.text.isNotEmpty &&
         _isVerified;
@@ -384,12 +406,7 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
                 ),
               ],
               SizedBox(height: 40),
-              CustomButton(
-                text: '완료',
-                size: ButtonSize.large,
-                isEnabled: isFormValid,
-                onPressed: isFormValid ? _verifyAndSignUp : null,
-              ),
+              _buildCompleteButton(isFormValid),
             ],
           ),
         ),

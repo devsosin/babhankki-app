@@ -7,13 +7,14 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:babhankki_app/core/storage/local_storage.dart';
 import 'package:babhankki_app/main.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    final storage = await LocalStorage.getInstance();
+    await tester.pumpWidget(MyApp(localStorage: storage));
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

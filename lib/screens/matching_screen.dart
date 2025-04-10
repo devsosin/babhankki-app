@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../components/responsive_button.dart';
 import '../components/custom_bottom_bar.dart';
 import 'dart:developer' as developer;
 
@@ -21,6 +22,39 @@ class _MatchingScreenState extends State<MatchingScreen> {
     setState(() {
       _showDialog = true;
     });
+  }
+
+  Widget _buildApplyButton() {
+    return ResponsiveButton(
+      text: '신청하기',
+      onPressed: _onApplyPressed,
+      backgroundColor: Color(0xFFE67624),
+      textColor: Colors.white,
+      baseFontSize: 14,
+      basePadding: 10,
+    );
+  }
+
+  Widget _buildShareButton() {
+    return ResponsiveButton(
+      text: '공유',
+      onPressed: () {},
+      backgroundColor: Color(0xFFE67624),
+      textColor: Colors.white,
+      baseFontSize: 14,
+      basePadding: 10,
+    );
+  }
+
+  Widget _buildDialogButton(String text, VoidCallback onPressed) {
+    return ResponsiveButton(
+      text: text,
+      onPressed: onPressed,
+      backgroundColor: text == '확인' ? Color(0xFFE67624) : Colors.white,
+      textColor: text == '확인' ? Colors.white : Color(0xFF757575),
+      baseFontSize: 16,
+      basePadding: 16,
+    );
   }
 
   @override
@@ -191,52 +225,12 @@ class _MatchingScreenState extends State<MatchingScreen> {
                                       children: [
                                         Expanded(
                                           flex: 7,
-                                          child: ElevatedButton(
-                                            onPressed: _onApplyPressed,
-                                            style: ElevatedButton.styleFrom(
-                                              backgroundColor:
-                                                  Color(0xFFE67624),
-                                              minimumSize: Size(0, 32),
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                              ),
-                                            ),
-                                            child: Text(
-                                              '신청하기',
-                                              style: TextStyle(
-                                                fontFamily: 'Pretendard',
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.w600,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ),
+                                          child: _buildApplyButton(),
                                         ),
                                         SizedBox(width: 7),
                                         Expanded(
                                           flex: 3,
-                                          child: ElevatedButton(
-                                            onPressed: () {},
-                                            style: ElevatedButton.styleFrom(
-                                              backgroundColor:
-                                                  Color(0xFFE67624),
-                                              minimumSize: Size(0, 32),
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(10),
-                                              ),
-                                            ),
-                                            child: Text(
-                                              '공유',
-                                              style: TextStyle(
-                                                fontFamily: 'Pretendard',
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.w600,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ),
+                                          child: _buildShareButton(),
                                         ),
                                       ],
                                     ),
@@ -298,46 +292,17 @@ class _MatchingScreenState extends State<MatchingScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            TextButton(
-                              onPressed: () {
-                                setState(() {
-                                  _showDialog = false;
-                                });
-                              },
-                              child: Text(
-                                '취소',
-                                style: TextStyle(
-                                  fontFamily: 'Pretendard',
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                  color: Color(0xFF757575),
-                                ),
-                              ),
-                            ),
-                            ElevatedButton(
-                              onPressed: () {
-                                // TODO: 신청 처리 로직 구현
-                                setState(() {
-                                  _showDialog = false;
-                                });
-                              },
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Color(0xFFE67624),
-                                minimumSize: Size(150, 50),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                              ),
-                              child: Text(
-                                '확인',
-                                style: TextStyle(
-                                  fontFamily: 'Pretendard',
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
+                            _buildDialogButton('취소', () {
+                              setState(() {
+                                _showDialog = false;
+                              });
+                            }),
+                            _buildDialogButton('확인', () {
+                              // TODO: 신청 처리 로직 구현
+                              setState(() {
+                                _showDialog = false;
+                              });
+                            }),
                           ],
                         ),
                       ],

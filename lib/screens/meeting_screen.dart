@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../components/responsive_button.dart';
 import '../components/custom_bottom_bar.dart';
 import '../components/custom_calendar.dart';
 import 'dart:developer' as developer;
@@ -29,6 +30,19 @@ class _MeetingScreenState extends State<MeetingScreen> {
       _selectedDay = selectedDay;
       _focusedDay = focusedDay;
     });
+  }
+
+  Widget _buildApplyButton() {
+    return ResponsiveButton(
+      text: '모임 신청',
+      onPressed: () {
+        // TODO: 모임 신청 로직 구현
+      },
+      backgroundColor: Color(0xFFE67624),
+      textColor: Colors.white,
+      baseFontSize: 18,
+      basePadding: 20,
+    );
   }
 
   @override
@@ -77,28 +91,7 @@ class _MeetingScreenState extends State<MeetingScreen> {
             ],
             Padding(
               padding: EdgeInsets.all(20),
-              child: ElevatedButton(
-                onPressed: () {
-                  // TODO: 모임 신청 로직 구현
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Color(0xFFE67624),
-                  minimumSize: Size(double.infinity, 58),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                child: Text(
-                  '모임 신청',
-                  style: TextStyle(
-                    fontFamily: 'Pretendard',
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
-                    letterSpacing: -0.0025,
-                  ),
-                ),
-              ),
+              child: _buildApplyButton(),
             ),
           ],
         ),
