@@ -4,6 +4,10 @@ import 'dart:developer' as developer;
 import './home_screen.dart';
 import './meeting_screen.dart';
 import './matching_screen.dart';
+import './profile_edit_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
+import '../services/auth_service.dart';
+import '../core/models/profile.dart';
 
 class MypageScreen extends StatefulWidget {
   @override
@@ -12,11 +16,32 @@ class MypageScreen extends StatefulWidget {
 
 class _MypageScreenState extends State<MypageScreen> {
   int _currentIndex = 3;
+  final AuthService _authService = AuthService();
+  Profile? _profile;
+  bool _isLoading = true;
 
   @override
   void initState() {
     super.initState();
     developer.log('MypageScreen - Current Index: $_currentIndex');
+    _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    try {
+      // TODO: 실제 accessToken을 저장소에서 가져와야 합니다
+      const accessToken = 'your_access_token';
+      final profile = await _authService.getProfile(accessToken);
+      setState(() {
+        _profile = profile;
+        _isLoading = false;
+      });
+    } catch (e) {
+      developer.log('프로필 로드 실패: $e');
+      setState(() {
+        _isLoading = false;
+      });
+    }
   }
 
   @override
@@ -73,70 +98,95 @@ class _MypageScreenState extends State<MypageScreen> {
                           Container(
                             width: 350,
                             height: 64,
-                            child: Row(
-                              children: [
-                                Container(
-                                  width: 64,
-                                  height: 64,
-                                  padding: EdgeInsets.all(5),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Icon(Icons.person,
-                                      size: 54, color: Colors.grey),
-                                ),
-                                Expanded(
-                                  child: Container(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 8),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Text(
-                                              '최재진',
-                                              style: TextStyle(
-                                                fontFamily: 'Pretendard',
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w700,
-                                                height: 1.5,
-                                                letterSpacing: -0.0025,
-                                                color: Colors.black,
-                                              ),
-                                            ),
-                                            SizedBox(width: 5),
-                                            Transform.scale(
-                                              scaleX: -1,
-                                              child: Icon(
-                                                Icons.chevron_left,
-                                                color: Color(0xFFBDBDBD),
-                                                size: 16,
-                                              ),
-                                            ),
-                                          ],
+                            child: _isLoading
+                                ? Center(child: CircularProgressIndicator())
+                                : Row(
+                                    children: [
+                                      Container(
+                                        width: 64,
+                                        height: 64,
+                                        padding: EdgeInsets.all(5),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          shape: BoxShape.circle,
                                         ),
-                                        Text(
-                                          'INTJ',
-                                          style: TextStyle(
-                                            fontFamily: 'Pretendard',
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w400,
-                                            height: 1.43,
-                                            letterSpacing: -0.0025,
-                                            color: Color(0xFF9E9E9E),
+                                        child: _profile?.imageKey != null
+                                            ? Image.network(
+                                                'https://your-image-url.com/${_profile!.imageKey}',
+                                                fit: BoxFit.cover,
+                                                errorBuilder: (context, error,
+                                                        stackTrace) =>
+                                                    Icon(Icons.person,
+                                                        size: 54,
+                                                        color: Colors.grey),
+                                              )
+                                            : Icon(Icons.person,
+                                                size: 54, color: Colors.grey),
+                                      ),
+                                      Expanded(
+                                        child: Container(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 8),
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Row(
+                                                children: [
+                                                  Text(
+                                                    '최재진', // TODO: 실제 사용자 이름으로 변경
+                                                    style: TextStyle(
+                                                      fontFamily: 'Pretendard',
+                                                      fontSize: 16,
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                      height: 1.5,
+                                                      letterSpacing: -0.0025,
+                                                      color: Colors.black,
+                                                    ),
+                                                  ),
+                                                  SizedBox(width: 5),
+                                                  Transform.scale(
+                                                    scaleX: -1,
+                                                    child: GestureDetector(
+                                                      onTap: () {
+                                                        Navigator.push(
+                                                          context,
+                                                          MaterialPageRoute(
+                                                            builder: (context) =>
+                                                                ProfileEditScreen(),
+                                                          ),
+                                                        );
+                                                      },
+                                                      child: Icon(
+                                                        Icons.chevron_left,
+                                                        color:
+                                                            Color(0xFFBDBDBD),
+                                                        size: 16,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              Text(
+                                                _profile?.mbti ?? 'MBTI 없음',
+                                                style: TextStyle(
+                                                  fontFamily: 'Pretendard',
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.w400,
+                                                  height: 1.43,
+                                                  letterSpacing: -0.0025,
+                                                  color: Color(0xFF9E9E9E),
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ),
-                                      ],
-                                    ),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                              ],
-                            ),
                           ),
                           SizedBox(height: 20),
                           // 이용권 정보

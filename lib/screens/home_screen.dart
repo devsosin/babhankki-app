@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import 'notification_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../components/custom_bottom_bar.dart';
+import './meeting_screen.dart';
+import './matching_screen.dart';
+import './mypage_screen.dart';
 
 import 'dart:developer' as developer;
 
@@ -13,11 +16,19 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
+  int _currentBannerIndex = 0;
+  final PageController _bannerController = PageController();
 
   @override
   void initState() {
     super.initState();
     developer.log('HomeScreen - Current Index: $_currentIndex');
+  }
+
+  @override
+  void dispose() {
+    _bannerController.dispose();
+    super.dispose();
   }
 
   void _onTabTapped(int index) {
@@ -31,16 +42,14 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Column(
-        children: [
-          SizedBox(height: 56),
-          _buildAppBar(),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(children: [_buildBanner(), _buildNoMatchSection()]),
-            ),
-          ),
-        ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildHeader(),
+            _buildBanner(),
+            _buildThisWeekMatching(),
+          ],
+        ),
       ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
@@ -55,47 +64,48 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         child: CustomBottomBar(
           currentIndex: _currentIndex,
-          onTap: _onTabTapped,
+          onTap: (index) {
+            if (index == _currentIndex) return;
+
+            switch (index) {
+              case 1:
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => MeetingScreen()),
+                );
+                break;
+              case 2:
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => MatchingScreen()),
+                );
+                break;
+              case 3:
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => MypageScreen()),
+                );
+                break;
+            }
+          },
         ),
       ),
     );
   }
 
-  Widget _buildAppBar() {
+  Widget _buildHeader() {
     return Container(
-      height: 40,
       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+      height: 40,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // 로고
-          Row(
-            children: [
-              Text(
-                '밥',
-                style: TextStyle(
-                  color: Color(0xFFE67624),
-                  fontWeight: FontWeight.bold,
-                  fontSize: 20,
-                ),
-              ),
-              Text(
-                '한끼',
-                style: TextStyle(color: Color(0xFFE67624), fontSize: 20),
-              ),
-            ],
-          ),
-          // 알림 아이콘
+          Image.asset('assets/icons/logo.png', height: 30),
           IconButton(
-            icon: Icon(Icons.notifications_outlined, size: 24),
+            icon: Icon(Icons.notifications_none, color: Colors.black),
+            onPressed: () {},
             padding: EdgeInsets.zero,
             constraints: BoxConstraints(),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => NotificationScreen()),
-              );
-            },
           ),
         ],
       ),
@@ -104,140 +114,150 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildBanner() {
     return Container(
-      margin: EdgeInsets.all(20),
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        height: 120,
-        decoration: BoxDecoration(
-          color: Color(0xFFFFF4E6),
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Stack(
-          children: [
-            Row(
+      padding: EdgeInsets.all(20),
+      height: 160,
+      child: Stack(
+        children: [
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            decoration: BoxDecoration(
+              color: Color(0xFFFFF4E6),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Row(
               children: [
                 Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          '매주 목요일 20시',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                            height: 1,
-                            letterSpacing: -0.0025,
-                            color: Color(0xFF616161),
-                          ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'home.banner.subtitle'.tr(),
+                        style: TextStyle(
+                          color: Color(0xFF616161),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                          letterSpacing: -0.0025,
                         ),
-                        SizedBox(height: 10),
-                        Text(
-                          '새로운 매칭 OPEN!',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w600,
-                            height: 1,
-                            letterSpacing: -0.0025,
-                            color: Color(0xFF262627),
-                          ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        'home.banner.title'.tr(),
+                        style: TextStyle(
+                          color: Color(0xFF262627),
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: -0.0025,
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
-                Container(
-                  width: 100,
-                  height: 100,
-                  padding: EdgeInsets.all(10),
-                  child: Image.asset('assets/images/success.png'),
-                ),
+                Image.asset('assets/images/success.png', width: 80, height: 80),
               ],
             ),
-            Positioned(
-              right: 0,
-              bottom: 0,
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Color(0xFF757575).withOpacity(0.7),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Text(
-                  '1/3',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w400,
-                    height: 1,
-                    letterSpacing: -0.0025,
-                    color: Colors.white,
-                  ),
+          ),
+          Positioned(
+            right: 10,
+            top: 10,
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: Color(0xB2757575),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Text(
+                'home.banner.pageIndicator'.tr(args: ['1', '3']),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: -0.0025,
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _buildNoMatchSection() {
-    return Padding(
-      padding: const EdgeInsets.all(20),
+  Widget _buildThisWeekMatching() {
+    return Container(
+      padding: EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '이번주 매칭',
+            'home.thisWeek.title'.tr(),
             style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w600,
-              height: 30 / 20,
-              letterSpacing: -0.005,
               color: Color(0xFF262627),
+              fontSize: 20,
+              fontWeight: FontWeight.w400,
+              letterSpacing: -0.005,
             ),
           ),
           SizedBox(height: 20),
-          Container(
-            width: double.infinity,
-            padding: EdgeInsets.symmetric(horizontal: 30, vertical: 20),
-            decoration: BoxDecoration(
-              border: Border.all(color: Color(0xFFE0E0E0)),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              '예정된 매칭이 없습니다. 😅\n매칭을 원하시면 아래 버튼을 클릭해주세요!',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                height: 20 / 14,
-                letterSpacing: -0.0025,
-                color: Color(0xFF262627),
-              ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Image.asset(
+              'assets/images/restaurant.png',
+              width: double.infinity,
+              height: 250,
+              fit: BoxFit.cover,
             ),
           ),
-          SizedBox(height: 32),
-          TextButton(
-            onPressed: () {},
-            style: TextButton.styleFrom(
-              backgroundColor: Color(0xFFE67624),
-              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
+          SizedBox(height: 10),
+          Row(
+            children: [
+              Text(
+                'home.thisWeek.restaurant'.tr(),
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: -0.0025,
+                ),
               ),
-              minimumSize: Size(double.infinity, 58),
+              SizedBox(width: 10),
+              Text(
+                'home.thisWeek.category'.tr(),
+                style: TextStyle(
+                  color: Color(0xFF757575),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: -0.0025,
+                ),
+              ),
+              Spacer(),
+              Text(
+                'home.thisWeek.time'.tr(args: ['4/12', '목', '20']),
+                style: TextStyle(
+                  color: Color(0xFFE67624),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: -0.0025,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 32),
+          Container(
+            width: double.infinity,
+            height: 58,
+            decoration: BoxDecoration(
+              color: Color(0xFF262627),
+              borderRadius: BorderRadius.circular(16),
             ),
-            child: Text(
-              '모임 신청',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-                height: 1,
-                letterSpacing: -0.0025,
-                color: Colors.white,
+            child: Center(
+              child: Text(
+                'home.thisWeek.chatButton'.tr(),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.005,
+                ),
               ),
             ),
           ),

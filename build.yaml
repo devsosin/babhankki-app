@@ -1,0 +1,16 @@
+targets:
+  $default:
+    builders:
+      freezed:
+        generate_for:
+          include:
+            - lib/core/models/**/*.dart
+            - lib/core/cubits/**/*.dart
+            - lib/models/**/*.dart
+      json_serializable:
+        options:
+          explicit_to_json: true
+        generate_for:
+          include:
+            - lib/core/models/**/*.dart
+            - lib/models/**/*.dart

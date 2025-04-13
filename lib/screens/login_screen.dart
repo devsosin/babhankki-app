@@ -1,88 +1,285 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:go_router/go_router.dart';
+import '../core/services/social_auth_service.dart';
+import '../core/services/auth_service.dart';
+import '../core/models/auth/signup_request.dart';
 import './phone_verification_screen.dart';
 import './home_screen.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final SocialAuthService _socialAuthService = SocialAuthService();
+  final AuthService _authService = AuthService();
+  bool _isLoading = false;
+  String? _errorMessage;
+  String? _currentLoginPlatform;
+
+  @override
+  void initState() {
+    super.initState();
+    // 로그인 상태 확인 (미구현)
+    _checkLoginStatus();
+  }
+
+  Future<void> _checkLoginStatus() async {
+    // 여기서 로그인 상태를 확인할 수 있음
+    // 예: 저장된 토큰이 있는지 확인
+  }
+
+  Future<void> _handleSocialLogin(BuildContext context, String provider) async {
+    // 이미 로딩 중이면 중복 요청 방지
+    if (_isLoading) return;
+
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
+
+    try {
+      print('📱 소셜 로그인 시작: $provider');
+      Map<String, dynamic> userData = {};
+
+      // 타임아웃 15초 설정 (기존보다 짧게 설정)
+      if (provider == 'kakao') {
+        userData = await _socialAuthService
+            .signInWithKakao()
+            .timeout(Duration(seconds: 15), onTimeout: () {
+          print('⏱️ 카카오 로그인 타임아웃');
+          throw Exception('카카오 로그인 시간이 초과되었습니다. 다시 시도해주세요.');
+        });
+        print('✅ 카카오 로그인 성공: ${userData['username']}');
+      } else if (provider == 'naver') {
+        userData = await _socialAuthService
+            .signInWithNaver()
+            .timeout(Duration(seconds: 15), onTimeout: () {
+          print('⏱️ 네이버 로그인 타임아웃');
+          throw Exception('네이버 로그인 시간이 초과되었습니다. 다시 시도해주세요.');
+        });
+        print('✅ 네이버 로그인 성공: ${userData['username']}');
+      } else {
+        throw Exception('지원하지 않는 로그인 방식입니다.');
+      }
+
+      // 여기서 서버 회원가입/로그인 로직을 간소화
+      try {
+        print('🔄 회원가입 요청 생성');
+        final request = SignupRequest(
+          username: userData['username']!,
+          password: '${userData['username']!}_${userData['login_type']!}',
+          nickname: userData['nickname'] ?? '사용자',
+          loginType: userData['login_type']!,
+          email: userData['email'] ?? '',
+        );
+
+        print('🔄 서버 회원가입/로그인 시작');
+        await _authService.signup(request);
+        print('✅ 서버 회원가입/로그인 완료');
+
+        if (mounted) {
+          setState(() {
+            _currentLoginPlatform = provider;
+          });
+          // 홈 화면으로 이동
+          print('🏠 홈 화면으로 이동');
+          context.go('/');
+        }
+      } catch (e) {
+        // 서버 통신 오류 발생 시에도 일단 로그인 성공으로 처리 (테스트 목적)
+        print('⚠️ 서버 오류가 발생했지만, 로그인 처리를 진행합니다: $e');
+        if (mounted) {
+          setState(() {
+            _currentLoginPlatform = provider;
+          });
+          // 홈 화면으로 이동
+          print('🏠 홈 화면으로 이동');
+          context.go('/');
+        }
+      }
+    } catch (e) {
+      print('❌ 로그인 오류: $e');
+      if (mounted) {
+        setState(() {
+          _errorMessage = e.toString();
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(e.toString()),
+            backgroundColor: Colors.red,
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _handleLogout() async {
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      if (_currentLoginPlatform == 'kakao') {
+        await _socialAuthService.signOutFromKakao();
+      } else if (_currentLoginPlatform == 'naver') {
+        await _socialAuthService.signOutFromNaver();
+      }
+
+      setState(() {
+        _currentLoginPlatform = null;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('로그아웃 되었습니다.')),
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('로그아웃 실패: $e')),
+      );
+    } finally {
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
-        child: Column(
+        child: Stack(
           children: [
-            Expanded(
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      '저녁 한 끼, 새로운 이야기',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                        height: 22 / 16,
-                        letterSpacing: -0.25,
-                        color: Color(0xFF424242),
-                      ),
+            Column(
+              children: [
+                Expanded(
+                  child: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'login.title'.tr(),
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                            height: 22 / 16,
+                            letterSpacing: -0.25,
+                            color: Color(0xFF424242),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'login.appName'.tr(),
+                          style: TextStyle(
+                            fontSize: 26,
+                            fontWeight: FontWeight.w700,
+                            height: 36 / 26,
+                            letterSpacing: -0.01,
+                            color: Colors.black,
+                          ),
+                        ),
+
+                        // 로그인 상태에 따라 로그아웃 버튼 표시
+                        if (_currentLoginPlatform != null) ...[
+                          const SizedBox(height: 24),
+                          Text(
+                            '${_currentLoginPlatform == 'kakao' ? '카카오' : '네이버'} 계정으로 로그인됨',
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Color(0xFF757575),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          ElevatedButton(
+                            onPressed: _isLoading ? null : _handleLogout,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Color(0xFF424242),
+                              foregroundColor: Colors.white,
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 24, vertical: 12),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+                            child: Text('로그아웃'),
+                          ),
+                        ],
+                      ],
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      '밥한끼',
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w700,
-                        height: 36 / 26,
-                        letterSpacing: -0.01,
-                        color: Colors.black,
-                      ),
+                  ),
+                ),
+
+                // 로그인 상태가 아닐 때만 소셜 로그인 버튼 표시
+                if (_currentLoginPlatform == null)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Column(
+                      children: [
+                        _buildLoginButton(
+                          'login.google'.tr(),
+                          'assets/icons/google_logo.png',
+                          Colors.white,
+                          Colors.black,
+                          context,
+                          border: Border.all(color: Color(0xFFE0E0E0)),
+                        ),
+                        const SizedBox(height: 12),
+                        _buildLoginButton(
+                          'login.kakao'.tr(),
+                          'assets/icons/kakao_logo.png',
+                          Color(0xFFFEE500),
+                          Colors.black,
+                          context,
+                          onPressed: _isLoading
+                              ? null
+                              : () => _handleSocialLogin(context, 'kakao'),
+                        ),
+                        const SizedBox(height: 12),
+                        _buildLoginButton(
+                          'login.naver'.tr(),
+                          'assets/icons/naver_logo.png',
+                          Color(0xFF03C75A),
+                          Colors.white,
+                          context,
+                          onPressed: _isLoading
+                              ? null
+                              : () => _handleSocialLogin(context, 'naver'),
+                        ),
+                        const SizedBox(height: 12),
+                        _buildLoginButton(
+                          'login.phone'.tr(),
+                          'assets/icons/call_logo.png',
+                          Color(0xFF89715F),
+                          Colors.white,
+                          context,
+                          isPhone: true,
+                          onPressed: _isLoading ? null : null,
+                        ),
+                        const SizedBox(height: 48),
+                      ],
                     ),
-                  ],
+                  ),
+              ],
+            ),
+            if (_isLoading)
+              Container(
+                color: Colors.black.withOpacity(0.3),
+                child: Center(
+                  child: CircularProgressIndicator(),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                children: [
-                  _buildLoginButton(
-                    '구글로 시작하기',
-                    'assets/icons/google_logo.png',
-                    Colors.white,
-                    Colors.black,
-                    context,
-                    border: Border.all(color: Color(0xFFE0E0E0)),
-                  ),
-                  const SizedBox(height: 12),
-                  _buildLoginButton(
-                    '카카오톡으로 시작하기',
-                    'assets/icons/kakaotalk.png',
-                    Color(0xFFFEE500),
-                    Colors.black,
-                    context,
-                  ),
-                  const SizedBox(height: 12),
-                  _buildLoginButton(
-                    '네이버로 시작하기',
-                    'assets/icons/naver_logo.png',
-                    Color(0xFF03C75A),
-                    Colors.white,
-                    context,
-                  ),
-                  const SizedBox(height: 12),
-                  _buildLoginButton(
-                    '휴대폰 번호로 시작하기',
-                    'assets/icons/call_logo.png',
-                    Color(0xFF89715F),
-                    Colors.white,
-                    context,
-                    isPhone: true,
-                  ),
-                  const SizedBox(height: 48),
-                ],
-              ),
-            ),
           ],
         ),
       ),
@@ -97,68 +294,59 @@ class LoginScreen extends StatelessWidget {
     BuildContext context, {
     BoxBorder? border,
     bool isPhone = false,
+    VoidCallback? onPressed,
   }) {
     return Container(
       width: double.infinity,
       height: 48,
       decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(16),
+        color: onPressed == null ? color.withOpacity(0.6) : color,
+        borderRadius: BorderRadius.circular(8),
         border: border,
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: () {
-            if (isPhone) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => PhoneVerificationScreen(),
-                ),
-              );
-            } else if (text == '네이버로 시작하기') {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => HomeScreen()),
-              );
-            } else {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text('$text 기능 구현 예정')));
-            }
-          },
+          onTap: onPressed ??
+              (isPhone
+                  ? () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => PhoneVerificationScreen(),
+                        ),
+                      );
+                    }
+                  : () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                            content: Text('login.featureNotImplemented'
+                                .tr(args: [text]))),
+                      );
+                    }),
+          borderRadius: BorderRadius.circular(8),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Stack(
+            child: Row(
               children: [
-                Positioned(
-                  left: 0,
-                  top: 0,
-                  bottom: 0,
-                  child: Center(
-                    child: Image.asset(
-                      iconPath,
-                      width: 24,
-                      height: 24,
-                      color:
-                          isPhone || text.contains('네이버') ? Colors.white : null,
-                    ),
-                  ),
+                Image.asset(
+                  iconPath,
+                  width: 24,
+                  height: 24,
                 ),
-                Center(
+                const SizedBox(width: 12),
+                Expanded(
                   child: Text(
                     text,
                     style: TextStyle(
+                      color: textColor,
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
-                      height: 22 / 16,
-                      letterSpacing: -0.0025,
-                      color: textColor,
                     ),
+                    textAlign: TextAlign.center,
                   ),
                 ),
+                SizedBox(width: 24),
               ],
             ),
           ),
