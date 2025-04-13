@@ -85,15 +85,16 @@ class SocialAuthService {
     try {
       print('네이버 로그인 시작');
 
+      // 플러터 3.29에서 빌드 실패하는 이유, 라이브러리 코드 수정
+      // https://github.com/yoonjaepark/flutter_naver_login/pull/117/commits/0bcabac8dbd589e15e3bdd0db37b18fa42fe6802
       // 네이버 로그인 시도
-      final NaverLoginResult result = await FlutterNaverLogin.logIn();
+      final result = await FlutterNaverLogin.logIn();
       print('네이버 로그인 상태: ${result.status}');
 
       if (result.status == NaverLoginStatus.loggedIn) {
         print('네이버 로그인 성공: ${result.account.id}');
 
-        final NaverAccessToken accessToken =
-            await FlutterNaverLogin.currentAccessToken;
+        final accessToken = await FlutterNaverLogin.currentAccessToken;
         print('네이버 액세스 토큰 획득 성공');
 
         return {
