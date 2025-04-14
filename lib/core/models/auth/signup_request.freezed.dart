@@ -22,10 +22,10 @@ SignupRequest _$SignupRequestFromJson(Map<String, dynamic> json) {
 mixin _$SignupRequest {
   String get username => throw _privateConstructorUsedError;
   String get password => throw _privateConstructorUsedError;
-  String get nickname => throw _privateConstructorUsedError;
   String get loginType => throw _privateConstructorUsedError;
   String? get email => throw _privateConstructorUsedError;
   String? get phone => throw _privateConstructorUsedError;
+  String? get accessToken => throw _privateConstructorUsedError;
 
   /// Serializes this SignupRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -46,10 +46,10 @@ abstract class $SignupRequestCopyWith<$Res> {
   $Res call(
       {String username,
       String password,
-      String nickname,
       String loginType,
       String? email,
-      String? phone});
+      String? phone,
+      String? accessToken});
 }
 
 /// @nodoc
@@ -69,10 +69,10 @@ class _$SignupRequestCopyWithImpl<$Res, $Val extends SignupRequest>
   $Res call({
     Object? username = null,
     Object? password = null,
-    Object? nickname = null,
     Object? loginType = null,
     Object? email = freezed,
     Object? phone = freezed,
+    Object? accessToken = freezed,
   }) {
     return _then(_value.copyWith(
       username: null == username
@@ -82,10 +82,6 @@ class _$SignupRequestCopyWithImpl<$Res, $Val extends SignupRequest>
       password: null == password
           ? _value.password
           : password // ignore: cast_nullable_to_non_nullable
-              as String,
-      nickname: null == nickname
-          ? _value.nickname
-          : nickname // ignore: cast_nullable_to_non_nullable
               as String,
       loginType: null == loginType
           ? _value.loginType
@@ -98,6 +94,10 @@ class _$SignupRequestCopyWithImpl<$Res, $Val extends SignupRequest>
       phone: freezed == phone
           ? _value.phone
           : phone // ignore: cast_nullable_to_non_nullable
+              as String?,
+      accessToken: freezed == accessToken
+          ? _value.accessToken
+          : accessToken // ignore: cast_nullable_to_non_nullable
               as String?,
     ) as $Val);
   }
@@ -114,10 +114,10 @@ abstract class _$$SignupRequestImplCopyWith<$Res>
   $Res call(
       {String username,
       String password,
-      String nickname,
       String loginType,
       String? email,
-      String? phone});
+      String? phone,
+      String? accessToken});
 }
 
 /// @nodoc
@@ -135,10 +135,10 @@ class __$$SignupRequestImplCopyWithImpl<$Res>
   $Res call({
     Object? username = null,
     Object? password = null,
-    Object? nickname = null,
     Object? loginType = null,
     Object? email = freezed,
     Object? phone = freezed,
+    Object? accessToken = freezed,
   }) {
     return _then(_$SignupRequestImpl(
       username: null == username
@@ -148,10 +148,6 @@ class __$$SignupRequestImplCopyWithImpl<$Res>
       password: null == password
           ? _value.password
           : password // ignore: cast_nullable_to_non_nullable
-              as String,
-      nickname: null == nickname
-          ? _value.nickname
-          : nickname // ignore: cast_nullable_to_non_nullable
               as String,
       loginType: null == loginType
           ? _value.loginType
@@ -165,6 +161,10 @@ class __$$SignupRequestImplCopyWithImpl<$Res>
           ? _value.phone
           : phone // ignore: cast_nullable_to_non_nullable
               as String?,
+      accessToken: freezed == accessToken
+          ? _value.accessToken
+          : accessToken // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -175,10 +175,10 @@ class _$SignupRequestImpl implements _SignupRequest {
   const _$SignupRequestImpl(
       {required this.username,
       required this.password,
-      required this.nickname,
       required this.loginType,
       this.email,
-      this.phone});
+      this.phone,
+      this.accessToken});
 
   factory _$SignupRequestImpl.fromJson(Map<String, dynamic> json) =>
       _$$SignupRequestImplFromJson(json);
@@ -188,17 +188,17 @@ class _$SignupRequestImpl implements _SignupRequest {
   @override
   final String password;
   @override
-  final String nickname;
-  @override
   final String loginType;
   @override
   final String? email;
   @override
   final String? phone;
+  @override
+  final String? accessToken;
 
   @override
   String toString() {
-    return 'SignupRequest(username: $username, password: $password, nickname: $nickname, loginType: $loginType, email: $email, phone: $phone)';
+    return 'SignupRequest(username: $username, password: $password, loginType: $loginType, email: $email, phone: $phone, accessToken: $accessToken)';
   }
 
   @override
@@ -210,18 +210,18 @@ class _$SignupRequestImpl implements _SignupRequest {
                 other.username == username) &&
             (identical(other.password, password) ||
                 other.password == password) &&
-            (identical(other.nickname, nickname) ||
-                other.nickname == nickname) &&
             (identical(other.loginType, loginType) ||
                 other.loginType == loginType) &&
             (identical(other.email, email) || other.email == email) &&
-            (identical(other.phone, phone) || other.phone == phone));
+            (identical(other.phone, phone) || other.phone == phone) &&
+            (identical(other.accessToken, accessToken) ||
+                other.accessToken == accessToken));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
-      runtimeType, username, password, nickname, loginType, email, phone);
+      runtimeType, username, password, loginType, email, phone, accessToken);
 
   /// Create a copy of SignupRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -243,10 +243,10 @@ abstract class _SignupRequest implements SignupRequest {
   const factory _SignupRequest(
       {required final String username,
       required final String password,
-      required final String nickname,
       required final String loginType,
       final String? email,
-      final String? phone}) = _$SignupRequestImpl;
+      final String? phone,
+      final String? accessToken}) = _$SignupRequestImpl;
 
   factory _SignupRequest.fromJson(Map<String, dynamic> json) =
       _$SignupRequestImpl.fromJson;
@@ -256,13 +256,13 @@ abstract class _SignupRequest implements SignupRequest {
   @override
   String get password;
   @override
-  String get nickname;
-  @override
   String get loginType;
   @override
   String? get email;
   @override
   String? get phone;
+  @override
+  String? get accessToken;
 
   /// Create a copy of SignupRequest
   /// with the given fields replaced by the non-null parameter values.

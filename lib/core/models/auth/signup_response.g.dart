@@ -8,15 +8,13 @@ part of 'signup_response.dart';
 
 _$SignupResponseImpl _$$SignupResponseImplFromJson(Map<String, dynamic> json) =>
     _$SignupResponseImpl(
-      cookie: Cookie.fromJson(json['cookie'] as Map<String, dynamic>),
-      data: SignupData.fromJson(json['data'] as Map<String, dynamic>),
+      message: json['message'] as String,
     );
 
 Map<String, dynamic> _$$SignupResponseImplToJson(
         _$SignupResponseImpl instance) =>
     <String, dynamic>{
-      'cookie': instance.cookie.toJson(),
-      'data': instance.data.toJson(),
+      'message': instance.message,
     };
 
 _$CookieImpl _$$CookieImplFromJson(Map<String, dynamic> json) => _$CookieImpl(

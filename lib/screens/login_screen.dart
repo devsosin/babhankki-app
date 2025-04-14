@@ -73,13 +73,14 @@ class _LoginScreenState extends State<LoginScreen> {
         final request = SignupRequest(
           username: userData['username']!,
           password: '${userData['username']!}_${userData['login_type']!}',
-          nickname: userData['nickname'] ?? '사용자',
           loginType: userData['login_type']!,
           email: userData['email'] ?? '',
+          phone: userData['phone'] ?? '',
+          accessToken: userData['accessToken'] ?? '',
         );
 
         print('🔄 서버 회원가입/로그인 시작');
-        await _authService.signup(request);
+        await _authService.login(request);
         print('✅ 서버 회원가입/로그인 완료');
 
         if (mounted) {

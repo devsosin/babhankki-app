@@ -6,8 +6,7 @@ part 'signup_response.g.dart';
 @freezed
 class SignupResponse with _$SignupResponse {
   const factory SignupResponse({
-    required Cookie cookie,
-    required SignupData data,
+    required String message,
   }) = _SignupResponse;
 
   factory SignupResponse.fromJson(Map<String, dynamic> json) =>

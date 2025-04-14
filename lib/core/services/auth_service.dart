@@ -9,10 +9,10 @@ class AuthService {
 
   AuthService({http.Client? client}) : _client = client ?? http.Client();
 
-  Future<SignupResponse> signup(SignupRequest request) async {
+  Future<SignupResponse> login(SignupRequest request) async {
     try {
       final response = await _client.post(
-        Uri.parse('${ApiConstants.baseUrl}${ApiConstants.signup}'),
+        Uri.parse('${ApiConstants.baseUrl}${ApiConstants.login}'),
         headers: {
           'Content-Type': 'application/json',
         },
@@ -20,10 +20,17 @@ class AuthService {
       );
 
       if (response.statusCode == 200) {
+        final cookies = response.headers['set-cookie'];
+        if (cookies != null) {
+          // ;로 분리해서 반복문 돌리기
+          // key=value
+          for (final cookie in cookies.split(',')) {
+            print('🍪 쿠키: ${cookie.split(';')[0]}');
+          }
+        }
         return SignupResponse.fromJson(json.decode(response.body));
       } else if (response.statusCode == 400) {
-        final error = json.decode(response.body);
-        throw Exception(error['errormessage']);
+        throw Exception(response.body);
       } else if (response.statusCode == 500) {
         throw Exception('Unexpected error');
       } else {

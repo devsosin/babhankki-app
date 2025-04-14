@@ -60,8 +60,8 @@ class SocialAuthService {
 
       return {
         'username': user.id.toString(),
-        'nickname': user.kakaoAccount?.profile?.nickname ?? '사용자',
         'email': user.kakaoAccount?.email ?? '',
+        'phone': user.kakaoAccount?.phoneNumber ?? '',
         'accessToken': token.accessToken,
         'login_type': 'kakao',
       };
@@ -101,6 +101,7 @@ class SocialAuthService {
           'username': result.account.id,
           'nickname': result.account.name,
           'email': result.account.email,
+          'phone': result.account.mobile,
           'accessToken': accessToken.accessToken,
           'login_type': 'naver',
         };
