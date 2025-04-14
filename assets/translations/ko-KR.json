@@ -15,6 +15,36 @@
     "verificationCode": "인증번호",
     "phoneNumber": "휴대폰 번호"
   },
+  "onBoarding": {
+    "0": {
+      "title": "매칭 확인",
+      "description": "성별, 외향성 등을 고려한 결과를 확인해보세요"
+    },
+    "1": {
+      "title": "모임 준비",
+      "description": "목요일, 알림톡 서비스로 편하게 만나보세요"
+    },
+    "2": {
+      "title": "모임 진행",
+      "description": "19시, 3:3 저녁 식사에 참여해보세요"
+    },
+    "3": {
+      "title": "피드백 요청",
+      "description": "23시, 만족도와 재매칭 희망을 남겨주세요"
+    },
+    "4": {
+      "title": "시작하기",
+      "description": "구글폼 작성하고 첫 알림톡을 받아보세요!"
+    }
+  },
+  "button": {
+    "start": "시작하기",
+    "next": "다음",
+    "apply": "신청하기",
+    "share": "공유하기",
+    "confirm": "확인",
+    "cancel": "취소"
+  },
   "matching": {
     "apply": "신청하기",
     "share": "공유하기",
