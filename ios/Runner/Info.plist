@@ -71,31 +71,9 @@
 	<key>naverConsumerSecret</key>
 	<string>lwrW_Ew43o</string>
 	<key>naverServiceAppName</key>
-	<string>밥한끼</string>
+	<string>babhankki_app</string>
 	<key>naverServiceAppUrlScheme</key>
-	<string>naverlogin</string>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-		<key>NSExceptionDomains</key>
-		<dict>
-			<key>naver.com</key>
-			<dict>
-				<key>NSExceptionRequiresForwardSecrecy</key>
-				<false/>
-				<key>NSIncludesSubdomains</key>
-				<true/>
-			</dict>
-			<key>naver.net</key>
-			<dict>
-				<key>NSExceptionRequiresForwardSecrecy</key>
-				<false/>
-				<key>NSIncludesSubdomains</key>
-				<true/>
-			</dict>
-		</dict>
-	</dict>
+	<string>babhankki_app</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>로컬 네트워크에 접근하여 디버깅 정보를 수집합니다.</string>
 	<key>NSBonjourServices</key>
