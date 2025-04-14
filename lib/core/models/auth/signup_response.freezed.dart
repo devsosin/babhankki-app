@@ -20,7 +20,9 @@ SignupResponse _$SignupResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$SignupResponse {
+  Cookie get cookie => throw _privateConstructorUsedError;
   String get message => throw _privateConstructorUsedError;
+  bool get isSignup => throw _privateConstructorUsedError;
 
   /// Serializes this SignupResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -38,7 +40,9 @@ abstract class $SignupResponseCopyWith<$Res> {
           SignupResponse value, $Res Function(SignupResponse) then) =
       _$SignupResponseCopyWithImpl<$Res, SignupResponse>;
   @useResult
-  $Res call({String message});
+  $Res call({Cookie cookie, String message, bool isSignup});
+
+  $CookieCopyWith<$Res> get cookie;
 }
 
 /// @nodoc
@@ -56,14 +60,34 @@ class _$SignupResponseCopyWithImpl<$Res, $Val extends SignupResponse>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? cookie = null,
     Object? message = null,
+    Object? isSignup = null,
   }) {
     return _then(_value.copyWith(
+      cookie: null == cookie
+          ? _value.cookie
+          : cookie // ignore: cast_nullable_to_non_nullable
+              as Cookie,
       message: null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
               as String,
+      isSignup: null == isSignup
+          ? _value.isSignup
+          : isSignup // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
+  }
+
+  /// Create a copy of SignupResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $CookieCopyWith<$Res> get cookie {
+    return $CookieCopyWith<$Res>(_value.cookie, (value) {
+      return _then(_value.copyWith(cookie: value) as $Val);
+    });
   }
 }
 
@@ -75,7 +99,10 @@ abstract class _$$SignupResponseImplCopyWith<$Res>
       __$$SignupResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String message});
+  $Res call({Cookie cookie, String message, bool isSignup});
+
+  @override
+  $CookieCopyWith<$Res> get cookie;
 }
 
 /// @nodoc
@@ -91,13 +118,23 @@ class __$$SignupResponseImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? cookie = null,
     Object? message = null,
+    Object? isSignup = null,
   }) {
     return _then(_$SignupResponseImpl(
+      cookie: null == cookie
+          ? _value.cookie
+          : cookie // ignore: cast_nullable_to_non_nullable
+              as Cookie,
       message: null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
               as String,
+      isSignup: null == isSignup
+          ? _value.isSignup
+          : isSignup // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -105,17 +142,22 @@ class __$$SignupResponseImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$SignupResponseImpl implements _SignupResponse {
-  const _$SignupResponseImpl({required this.message});
+  const _$SignupResponseImpl(
+      {required this.cookie, required this.message, required this.isSignup});
 
   factory _$SignupResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$SignupResponseImplFromJson(json);
 
   @override
+  final Cookie cookie;
+  @override
   final String message;
+  @override
+  final bool isSignup;
 
   @override
   String toString() {
-    return 'SignupResponse(message: $message)';
+    return 'SignupResponse(cookie: $cookie, message: $message, isSignup: $isSignup)';
   }
 
   @override
@@ -123,12 +165,15 @@ class _$SignupResponseImpl implements _SignupResponse {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$SignupResponseImpl &&
-            (identical(other.message, message) || other.message == message));
+            (identical(other.cookie, cookie) || other.cookie == cookie) &&
+            (identical(other.message, message) || other.message == message) &&
+            (identical(other.isSignup, isSignup) ||
+                other.isSignup == isSignup));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, message);
+  int get hashCode => Object.hash(runtimeType, cookie, message, isSignup);
 
   /// Create a copy of SignupResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -148,14 +193,20 @@ class _$SignupResponseImpl implements _SignupResponse {
 }
 
 abstract class _SignupResponse implements SignupResponse {
-  const factory _SignupResponse({required final String message}) =
-      _$SignupResponseImpl;
+  const factory _SignupResponse(
+      {required final Cookie cookie,
+      required final String message,
+      required final bool isSignup}) = _$SignupResponseImpl;
 
   factory _SignupResponse.fromJson(Map<String, dynamic> json) =
       _$SignupResponseImpl.fromJson;
 
   @override
+  Cookie get cookie;
+  @override
   String get message;
+  @override
+  bool get isSignup;
 
   /// Create a copy of SignupResponse
   /// with the given fields replaced by the non-null parameter values.

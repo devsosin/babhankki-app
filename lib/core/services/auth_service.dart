@@ -21,14 +21,20 @@ class AuthService {
 
       if (response.statusCode == 200) {
         final cookies = response.headers['set-cookie'];
-        if (cookies != null) {
-          // ;로 분리해서 반복문 돌리기
-          // key=value
-          for (final cookie in cookies.split(',')) {
-            print('🍪 쿠키: ${cookie.split(';')[0]}');
-          }
+
+        Map<String, String> cookieMap = {};
+        for (final cookie in cookies!.split(',')) {
+          final keyValue = cookie.split(';')[0].split('=');
+          cookieMap[keyValue[0].toLowerCase()] = keyValue[1];
         }
-        return SignupResponse.fromJson(json.decode(response.body));
+
+        Cookie cookie = Cookie.fromJson(cookieMap);
+
+        return SignupResponse(
+          cookie: cookie,
+          message: json.decode(response.body)['message'],
+          isSignup: json.decode(response.body)['is_signup'],
+        );
       } else if (response.statusCode == 400) {
         throw Exception(response.body);
       } else if (response.statusCode == 500) {
