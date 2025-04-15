@@ -7,7 +7,7 @@ class ApiConstants {
   static const String proofPath = '/proof';
 
   // API 엔드포인트
-  static const String signup = '/auth/signup';
+  static const String login = '/auth/login';
 
   // 에러 코드
   static const String invalidInput = 'INVALID_INPUT';

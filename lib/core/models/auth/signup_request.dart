@@ -8,10 +8,10 @@ class SignupRequest with _$SignupRequest {
   const factory SignupRequest({
     required String username,
     required String password,
-    required String nickname,
     required String loginType,
     String? email,
     String? phone,
+    String? accessToken,
   }) = _SignupRequest;
 
   factory SignupRequest.fromJson(Map<String, dynamic> json) =>

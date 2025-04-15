@@ -13,10 +13,10 @@ class SignupCubit extends Cubit<SignupState> {
   Future<void> signup({
     required String username,
     required String password,
-    required String nickname,
     required String loginType,
     String? email,
     String? phone,
+    String? accessToken,
   }) async {
     emit(const SignupState.loading());
 
@@ -24,13 +24,13 @@ class SignupCubit extends Cubit<SignupState> {
       final request = SignupRequest(
         username: username,
         password: password,
-        nickname: nickname,
         loginType: loginType,
         email: email,
         phone: phone,
+        accessToken: accessToken,
       );
 
-      final response = await _authService.signup(request);
+      final response = await _authService.login(request);
 
       // TODO: 토큰 저장 로직 구현
 

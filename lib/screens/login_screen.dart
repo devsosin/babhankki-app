@@ -6,6 +6,7 @@ import '../core/services/auth_service.dart';
 import '../core/models/auth/signup_request.dart';
 import './phone_verification_screen.dart';
 import './home_screen.dart';
+import '../core/storage/local_storage.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -20,17 +21,16 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isLoading = false;
   String? _errorMessage;
   String? _currentLoginPlatform;
+  LocalStorage? localStorage;
 
   @override
   void initState() {
     super.initState();
-    // 로그인 상태 확인 (미구현)
-    _checkLoginStatus();
+    _getLocalStorage();
   }
 
-  Future<void> _checkLoginStatus() async {
-    // 여기서 로그인 상태를 확인할 수 있음
-    // 예: 저장된 토큰이 있는지 확인
+  Future<void> _getLocalStorage() async {
+    localStorage = await LocalStorage.getInstance();
   }
 
   Future<void> _handleSocialLogin(BuildContext context, String provider) async {
@@ -73,22 +73,34 @@ class _LoginScreenState extends State<LoginScreen> {
         final request = SignupRequest(
           username: userData['username']!,
           password: '${userData['username']!}_${userData['login_type']!}',
-          nickname: userData['nickname'] ?? '사용자',
           loginType: userData['login_type']!,
           email: userData['email'] ?? '',
+          phone: userData['phone'] ?? '',
+          accessToken: userData['accessToken'] ?? '',
         );
 
         print('🔄 서버 회원가입/로그인 시작');
-        await _authService.signup(request);
+        final response = await _authService.login(request);
         print('✅ 서버 회원가입/로그인 완료');
+
+        await localStorage!
+            .setString('authorization', response.cookie.authorization);
+        await localStorage!.setString('refresh', response.cookie.refresh);
 
         if (mounted) {
           setState(() {
             _currentLoginPlatform = provider;
           });
-          // 홈 화면으로 이동
-          print('🏠 홈 화면으로 이동');
-          context.go('/');
+          // 만약 회원가입한 사용자라면, onboarding 페이지로 이동
+          if (response.isSignup) {
+            // 온보딩 페이지로 이동
+            print('🏠 온보딩 페이지로 이동');
+            context.go('/onboarding');
+          } else {
+            // 홈 화면으로 이동
+            print('🏠 홈 화면으로 이동');
+            context.go('/');
+          }
         }
       } catch (e) {
         // 서버 통신 오류 발생 시에도 일단 로그인 성공으로 처리 (테스트 목적)

@@ -9,6 +9,7 @@ targets:
             - lib/models/**/*.dart
       json_serializable:
         options:
+          field_rename: snake
           explicit_to_json: true
         generate_for:
           include:
