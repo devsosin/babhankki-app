@@ -29,11 +29,11 @@ class AuthService {
         }
 
         Cookie cookie = Cookie.fromJson(cookieMap);
+        SignupData data = SignupData.fromJson(json.decode(response.body));
 
         return SignupResponse(
           cookie: cookie,
-          message: json.decode(response.body)['message'],
-          isSignup: json.decode(response.body)['is_signup'],
+          data: data,
         );
       } else if (response.statusCode == 400) {
         throw Exception(response.body);
