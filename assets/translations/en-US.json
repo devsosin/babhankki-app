@@ -8,6 +8,36 @@
     "phone": "Continue with Phone Number",
     "featureNotImplemented": "{provider} feature coming soon"
   },
+  "onBoarding": [
+    {
+      "title": "Matching Check",
+      "description": "Check the results of gender and extroversion"
+    },
+    {
+      "title": "Meeting Preparation",
+      "description": "Conveniently meet with Thursday, notification service"
+    },
+    {
+      "title": "Meeting Progress",
+      "description": "Participate in 19:00, 3:3 dinner"
+    },
+    {
+      "title": "Feedback Request",
+      "description": "Leave a satisfaction and re-matching request at 23:00"
+    },
+    {
+      "title": "Start",
+      "description": "Write a Google form and receive the first notification"
+    }
+  ],
+  "button": {
+    "start": "Start",
+    "next": "Next",
+    "apply": "Apply",
+    "share": "Share",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
   "phoneVerification": {
     "title": "Phone Number Verification",
     "requestCode": "Request Verification Code",
