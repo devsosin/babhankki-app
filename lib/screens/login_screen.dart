@@ -92,7 +92,7 @@ class _LoginScreenState extends State<LoginScreen> {
             _currentLoginPlatform = provider;
           });
           // 만약 회원가입한 사용자라면, onboarding 페이지로 이동
-          if (response.isSignup) {
+          if (response.data.isSignup) {
             // 온보딩 페이지로 이동
             print('🏠 온보딩 페이지로 이동');
             context.go('/onboarding');
