@@ -1,12 +1,8 @@
-import 'package:babhankki_app/screens/notification_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:go_router/go_router.dart';
-import '../components/custom_bottom_bar.dart';
-import './meeting_screen.dart';
-import './matching_screen.dart';
-import './mypage_screen.dart';
-
+import '../../components/custom_bottom_bar.dart';
+import 'components/banner.dart';
 import 'dart:developer' as developer;
 
 class HomeScreen extends StatefulWidget {
@@ -33,13 +29,6 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  void _onTabTapped(int index) {
-    setState(() {
-      _currentIndex = index;
-      developer.log('HomeScreen - Current Index changed to: $_currentIndex');
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -48,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           children: [
             _buildHeader(),
-            _buildBanner(),
+            const BannerWidget(),
             _buildThisWeekMatching(),
           ],
         ),
@@ -86,76 +75,6 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             padding: EdgeInsets.zero,
             constraints: BoxConstraints(),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBanner() {
-    return Container(
-      padding: EdgeInsets.all(20),
-      height: 160,
-      child: Stack(
-        children: [
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            decoration: BoxDecoration(
-              color: Color(0xFFFFF4E6),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'home.banner.subtitle'.tr(),
-                        style: TextStyle(
-                          color: Color(0xFF616161),
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          letterSpacing: -0.0025,
-                        ),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        'home.banner.title'.tr(),
-                        style: TextStyle(
-                          color: Color(0xFF262627),
-                          fontSize: 20,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: -0.0025,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Image.asset('assets/images/success.png', width: 80, height: 80),
-              ],
-            ),
-          ),
-          Positioned(
-            right: 10,
-            top: 10,
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: Color(0xB2757575),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Text(
-                'home.banner.pageIndicator'.tr(args: ['1', '3']),
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
-                  letterSpacing: -0.0025,
-                ),
-              ),
-            ),
           ),
         ],
       ),

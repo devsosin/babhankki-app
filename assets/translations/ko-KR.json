@@ -67,7 +67,7 @@
     "banner": {
       "title": "새로운 매칭 OPEN!",
       "subtitle": "매주 목요일 20시",
-      "pageIndicator": "{current}/{total}"
+      "pageIndicator": "{}/{}"
     },
     "thisWeek": {
       "title": "이번주 매칭",
