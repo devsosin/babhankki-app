@@ -1,38 +1,76 @@
+import 'package:babhankki_app/core/constants/api_constants.dart';
+import 'package:babhankki_app/services/matching/dto/matching_response.dart';
+import 'package:babhankki_app/services/matching/matching_service.dart';
 import 'package:flutter/material.dart';
-import '../components/responsive_button.dart';
-import '../components/custom_bottom_bar.dart';
-import 'dart:developer' as developer;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../components/responsive_button.dart';
+import '../../components/custom_bottom_bar.dart';
 
-class MatchingScreen extends StatefulWidget {
+class MatchingScreen extends ConsumerStatefulWidget {
   @override
-  State<MatchingScreen> createState() => _MatchingScreenState();
+  ConsumerState<MatchingScreen> createState() => _MatchingScreenState();
 }
 
-class _MatchingScreenState extends State<MatchingScreen> {
+class _MatchingScreenState extends ConsumerState<MatchingScreen> {
   int _currentIndex = 2; // 매칭 탭이 선택된 상태
   bool _showDialog = false;
+  int selectedMatchingId = 0;
+  List<Matching> _matchings = [];
 
   @override
   void initState() {
     super.initState();
-    developer.log('MatchingScreen - Current Index: $_currentIndex');
+    _fetchMatchings();
   }
 
-  void _onApplyPressed() {
+  void _onApplyPressed(int id) {
     setState(() {
       _showDialog = true;
+      selectedMatchingId = id;
     });
   }
 
-  Widget _buildApplyButton() {
+  Future<void> _fetchMatchings() async {
+    final matchingService = ref.read(matchingServiceProvider);
+    final matchingResponse = await matchingService.getMatchings();
+    print('🔄 매칭 응답 : ${matchingResponse?.matchings}');
+    setState(() {
+      _matchings = matchingResponse?.matchings ?? [];
+    });
+  }
+
+  Future<void> _applyMatching() async {
+    final matchingService = ref.read(matchingServiceProvider);
+    await matchingService.applyMatching(selectedMatchingId);
+
+    // 목록에서 신청하기 버튼 대신 취소하기 버튼으로 변경
+  }
+
+  Widget _buildApplyButton(int id) {
     return ResponsiveButton(
       text: '신청하기',
-      onPressed: _onApplyPressed,
+      onPressed: () => _onApplyPressed(id),
       backgroundColor: Color(0xFFE67624),
       textColor: Colors.white,
       baseFontSize: 14,
       basePadding: 10,
     );
+  }
+
+  Widget _buildCancelButton(int id) {
+    return ResponsiveButton(
+      text: '취소하기',
+      onPressed: () => _onCancelPressed(id),
+      backgroundColor: Color(0xFFE67624),
+      textColor: Colors.white,
+      baseFontSize: 14,
+      basePadding: 10,
+    );
+  }
+
+  void _onCancelPressed(int id) {
+    print('🔄 매칭 취소 id : $id');
+    // dialog?
   }
 
   Widget _buildShareButton() {
@@ -133,12 +171,13 @@ class _MatchingScreenState extends State<MatchingScreen> {
                 Expanded(
                   child: ListView.separated(
                     padding: EdgeInsets.symmetric(horizontal: 20),
-                    itemCount: 4,
+                    itemCount: _matchings.length,
                     separatorBuilder: (context, index) => Container(
                       height: 3,
                       color: Color(0xFFF5F4F5),
                     ),
                     itemBuilder: (context, index) {
+                      final matching = _matchings[index];
                       return Container(
                         height: 150,
                         child: Row(
@@ -153,10 +192,9 @@ class _MatchingScreenState extends State<MatchingScreen> {
                                 borderRadius: BorderRadius.circular(5),
                               ),
                               child: Center(
-                                child: Icon(
-                                  Icons.person,
-                                  color: Colors.white,
-                                  size: 54,
+                                child: Image.network(
+                                  '${ApiConstants.cloudFrontUrl}${ApiConstants.imagePath}/raw/${matching.restaurant.imageKey}',
+                                  fit: BoxFit.cover,
                                 ),
                               ),
                             ),
@@ -193,7 +231,7 @@ class _MatchingScreenState extends State<MatchingScreen> {
                                     ),
                                   ),
                                   Text(
-                                    '4.12(목) 오후 20:00',
+                                    '${matching.targetDt.year}.${matching.targetDt.month}.${matching.targetDt.day} 목 19:00',
                                     style: TextStyle(
                                       fontFamily: 'Pretendard',
                                       fontSize: 14,
@@ -208,7 +246,7 @@ class _MatchingScreenState extends State<MatchingScreen> {
                                           size: 16, color: Color(0xFF9E9E9E)),
                                       SizedBox(width: 7),
                                       Text(
-                                        '${5 - index}/6',
+                                        '${0}/6',
                                         style: TextStyle(
                                           fontFamily: 'Pretendard',
                                           fontSize: 14,
@@ -225,7 +263,9 @@ class _MatchingScreenState extends State<MatchingScreen> {
                                       children: [
                                         Expanded(
                                           flex: 7,
-                                          child: _buildApplyButton(),
+                                          child: matching.isParticipated
+                                              ? _buildCancelButton(matching.id)
+                                              : _buildApplyButton(matching.id),
                                         ),
                                         SizedBox(width: 7),
                                         Expanded(
@@ -290,19 +330,31 @@ class _MatchingScreenState extends State<MatchingScreen> {
                         ),
                         SizedBox(height: 20),
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            _buildDialogButton('취소', () {
-                              setState(() {
-                                _showDialog = false;
-                              });
-                            }),
-                            _buildDialogButton('확인', () {
-                              // TODO: 신청 처리 로직 구현
-                              setState(() {
-                                _showDialog = false;
-                              });
-                            }),
+                            Expanded(
+                              child: _buildDialogButton('취소', () {
+                                setState(() {
+                                  _showDialog = false;
+                                  selectedMatchingId = 0;
+                                });
+                              }),
+                            ),
+                            SizedBox(width: 10),
+                            Expanded(
+                              child: _buildDialogButton('확인', () {
+                                if (selectedMatchingId == 0) {
+                                  // 에러..? 원래 나오면안됨
+                                  print('🔄 매칭 신청 id가 0입니다.');
+                                  return;
+                                }
+                                print('🔄 매칭 신청 id : $selectedMatchingId');
+                                _applyMatching();
+
+                                setState(() {
+                                  _showDialog = false;
+                                });
+                              }),
+                            ),
                           ],
                         ),
                       ],
@@ -326,13 +378,6 @@ class _MatchingScreenState extends State<MatchingScreen> {
         ),
         child: CustomBottomBar(
           currentIndex: _currentIndex,
-          // onTap: (index) {
-          //   setState(() {
-          //     _currentIndex = index;
-          //     developer.log(
-          //         'MatchingScreen - Current Index changed to: $_currentIndex');
-          //   });
-          // },
         ),
       ),
     );

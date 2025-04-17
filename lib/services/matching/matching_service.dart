@@ -1,0 +1,48 @@
+import 'package:babhankki_app/core/module/network/http_client.dart';
+import 'package:babhankki_app/services/matching/dto/matching_response.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+final matchingServiceProvider = Provider<MatchingService>((ref) {
+  return MatchingService(client: ref.watch(httpClientProvider));
+});
+
+class MatchingService {
+  final Dio _clientProvider;
+
+  MatchingService({required Dio client}) : _clientProvider = client;
+
+  Future<MatchingResponse?> getMatchings() async {
+    try {
+      final response = await _clientProvider.get('/matching');
+
+      // print('🔄 매칭 응답 : ${response.data}');
+
+      if (response.statusCode == 200) {
+        return MatchingResponse.fromJson(response.data);
+      } else {
+        throw Exception(
+            'Failed to connect to server: ${response.statusMessage}');
+      }
+    } catch (e) {
+      throw Exception('Failed to connect to server: $e');
+    }
+  }
+
+  Future<void> applyMatching(int id) async {
+    try {
+      final response = await _clientProvider.post('/matching/group/$id');
+
+      print('🔄 매칭 신청 응답 : ${response.data}');
+
+      if (response.statusCode == 201) {
+        return response.data;
+      } else {
+        throw Exception(
+            'Failed to connect to server: ${response.statusMessage}');
+      }
+    } catch (e) {
+      throw Exception('Failed to connect to server: $e');
+    }
+  }
+}
