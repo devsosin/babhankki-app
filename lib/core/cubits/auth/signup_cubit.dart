@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../services/auth_service.dart';
-import '../../models/auth/signup_request.dart';
+import '../../../services/auth/auth_service.dart';
+import '../../../services/auth/dto/login_request.dart';
 import 'signup_state.dart';
 
 class SignupCubit extends Cubit<SignupState> {
@@ -21,7 +21,7 @@ class SignupCubit extends Cubit<SignupState> {
     emit(const SignupState.loading());
 
     try {
-      final request = SignupRequest(
+      final request = LoginRequest(
         username: username,
         password: password,
         loginType: loginType,

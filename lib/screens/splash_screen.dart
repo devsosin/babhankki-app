@@ -1,11 +1,13 @@
 import 'package:babhankki_app/screens/home_screen.dart';
 import 'package:babhankki_app/screens/login_screen.dart';
+import 'package:babhankki_app/services/profile/profile_service.dart';
 import 'package:flutter/material.dart';
 import 'package:babhankki_app/core/storage/local_storage.dart';
 import 'package:go_router/go_router.dart';
-import 'package:babhankki_app/config/theme/app_theme.dart';
+import 'package:babhankki_app/globals/config/theme/app_theme.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
 
   // final LocalStorage localStorage;
@@ -14,7 +16,7 @@ class SplashScreen extends StatefulWidget {
   _SplashScreenState createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
+class _SplashScreenState extends ConsumerState<SplashScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<Color?> _bgAnimation;
@@ -22,6 +24,8 @@ class _SplashScreenState extends State<SplashScreen>
   late Animation<Offset> _logoSlideAnimation;
   late Animation<Offset> _textSlideAnimation;
   late Animation<Color?> _textColorAnimation;
+
+  ProfileService? profileService;
 
   late LocalStorage localStorage;
 
@@ -81,6 +85,10 @@ class _SplashScreenState extends State<SplashScreen>
       TweenSequenceItem(tween: ConstantTween<Color>(Colors.white), weight: 30),
     ]).animate(_controller);
 
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      profileService = ref.read(profileServiceProvider);
+    });
+
     _controller.forward().whenComplete(() {
       checkLoginStatus();
     });
@@ -95,14 +103,24 @@ class _SplashScreenState extends State<SplashScreen>
     await getLocalStorage();
     String? token = await localStorage.getString('authorization');
 
-    // 만약 토큰 만료되었으면, refresh로 재발급
-    // refresh도 만료되었으면 login_screen으로 이동
-
     if (token != null && token.isNotEmpty) {
-      context.go('/');
-    } else {
-      context.go('/login');
+      try {
+        final profile = await profileService?.getProfile();
+        // 프로필이 없는 경우 프로필 생성 페이지로 이동
+        if (profile == null) {
+          context.go('/meeting');
+          return;
+        }
+        if (profile != null) {
+          context.go('/');
+          return;
+        }
+      } catch (e) {
+        print('인증 실패: $e');
+      }
     }
+
+    context.go('/login');
     // for test
     // localStorage.remove('authorization');
   }

@@ -1,0 +1,40 @@
+import 'dart:convert';
+import 'package:babhankki_app/core/constants/api_constants.dart';
+import 'package:babhankki_app/core/module/network/http_client.dart';
+import 'package:babhankki_app/services/profile/dto/profile_response.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+final profileServiceProvider = Provider<ProfileService>((ref) {
+  return ProfileService(client: ref.watch(httpClientProvider));
+});
+
+class ProfileService {
+  final Dio _clientProvider;
+
+  ProfileService({required Dio client}) : _clientProvider = client;
+
+  Future<ProfileResponse?> getProfile() async {
+    try {
+      try {
+        final response = await _clientProvider.get(
+          ApiConstants.profile,
+        );
+
+        if (response.statusCode == 200) {
+          return ProfileResponse.fromJson(response.data);
+        } else {
+          throw Exception(
+              'Failed to connect to server: ${response.statusMessage}');
+        }
+      } on DioException catch (e) {
+        print('프로필 가져오기 실패: ${e.response?.statusCode}');
+        if (e.response?.statusCode == 404) {
+          return null;
+        }
+      }
+    } catch (e) {
+      throw Exception('Failed to connect to server: $e');
+    }
+  }
+}

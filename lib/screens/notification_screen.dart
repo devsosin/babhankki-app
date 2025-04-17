@@ -93,7 +93,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
         ),
         child: CustomBottomBar(
           currentIndex: _currentIndex,
-          onTap: _onTabTapped,
+          // onTap: _onTabTapped,
         ),
       ),
     );

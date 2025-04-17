@@ -1,6 +1,5 @@
-// lib/screens/onboarding_screen.dart
 import 'package:babhankki_app/components/responsive_button.dart';
-import 'package:babhankki_app/config/theme/app_theme.dart';
+import 'package:babhankki_app/globals/config/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:easy_localization/easy_localization.dart';

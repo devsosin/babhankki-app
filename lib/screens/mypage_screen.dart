@@ -1,22 +1,21 @@
+import 'package:babhankki_app/core/constants/api_constants.dart';
+import 'package:babhankki_app/services/profile/dto/profile_response.dart';
+import 'package:babhankki_app/services/profile/profile_service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../components/custom_bottom_bar.dart';
 import 'dart:developer' as developer;
-import './home_screen.dart';
-import './meeting_screen.dart';
-import './matching_screen.dart';
 import './profile_edit_screen.dart';
-import 'package:easy_localization/easy_localization.dart';
-import '../services/auth_service.dart';
-import '../core/models/profile.dart';
+import '../models/profile/profile.dart';
 
-class MypageScreen extends StatefulWidget {
+class MypageScreen extends ConsumerStatefulWidget {
   @override
-  State<MypageScreen> createState() => _MypageScreenState();
+  ConsumerState<MypageScreen> createState() => _MypageScreenState();
 }
 
-class _MypageScreenState extends State<MypageScreen> {
+class _MypageScreenState extends ConsumerState<MypageScreen> {
   int _currentIndex = 3;
-  final AuthService _authService = AuthService();
+  late ProfileService _profileService;
   Profile? _profile;
   bool _isLoading = true;
 
@@ -24,16 +23,17 @@ class _MypageScreenState extends State<MypageScreen> {
   void initState() {
     super.initState();
     developer.log('MypageScreen - Current Index: $_currentIndex');
-    _loadProfile();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _profileService = ref.read(profileServiceProvider);
+      _loadProfile();
+    });
   }
 
   Future<void> _loadProfile() async {
     try {
-      // TODO: 실제 accessToken을 저장소에서 가져와야 합니다
-      const accessToken = 'your_access_token';
-      final profile = await _authService.getProfile(accessToken);
+      final profile = await _profileService.getProfile();
       setState(() {
-        _profile = profile;
+        _profile = profile?.toProfile();
         _isLoading = false;
       });
     } catch (e) {
@@ -112,7 +112,7 @@ class _MypageScreenState extends State<MypageScreen> {
                                         ),
                                         child: _profile?.imageKey != null
                                             ? Image.network(
-                                                'https://your-image-url.com/${_profile!.imageKey}',
+                                                '${ApiConstants.cloudFrontUrl}/${_profile!.imageKey}',
                                                 fit: BoxFit.cover,
                                                 errorBuilder: (context, error,
                                                         stackTrace) =>
@@ -290,36 +290,6 @@ class _MypageScreenState extends State<MypageScreen> {
         ),
         child: CustomBottomBar(
           currentIndex: _currentIndex,
-          onTap: (index) {
-            if (index == _currentIndex) return;
-
-            switch (index) {
-              case 0:
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (context) => HomeScreen()),
-                );
-                break;
-              case 1:
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (context) => MeetingScreen()),
-                );
-                break;
-              case 2:
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (context) => MatchingScreen()),
-                );
-                break;
-            }
-
-            setState(() {
-              _currentIndex = index;
-              developer.log(
-                  'MypageScreen - Current Index changed to: $_currentIndex');
-            });
-          },
         ),
       ),
     );

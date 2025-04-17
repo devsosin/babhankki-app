@@ -4,8 +4,7 @@ targets:
       freezed:
         generate_for:
           include:
-            - lib/core/models/**/*.dart
-            - lib/core/cubits/**/*.dart
+            - lib/services/**/dto/*.dart
             - lib/models/**/*.dart
       json_serializable:
         options:
@@ -13,5 +12,5 @@ targets:
           explicit_to_json: true
         generate_for:
           include:
-            - lib/core/models/**/*.dart
+            - lib/services/**/dto/*.dart
             - lib/models/**/*.dart

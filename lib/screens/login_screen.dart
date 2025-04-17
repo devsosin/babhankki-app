@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../core/services/social_auth_service.dart';
-import '../core/services/auth_service.dart';
-import '../core/models/auth/signup_request.dart';
+import '../services/social/social_auth_service.dart';
+import '../services/auth/auth_service.dart';
+import '../services/auth/dto/login_request.dart';
 import './phone_verification_screen.dart';
-import './home_screen.dart';
 import '../core/storage/local_storage.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  ConsumerState<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends ConsumerState<LoginScreen> {
   final SocialAuthService _socialAuthService = SocialAuthService();
-  final AuthService _authService = AuthService();
+  AuthService? _authService;
   bool _isLoading = false;
   String? _errorMessage;
   String? _currentLoginPlatform;
@@ -27,6 +27,11 @@ class _LoginScreenState extends State<LoginScreen> {
   void initState() {
     super.initState();
     _getLocalStorage();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _authService = ref.read(authServiceProvider);
+      }
+    });
   }
 
   Future<void> _getLocalStorage() async {
@@ -50,7 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (provider == 'kakao') {
         userData = await _socialAuthService
             .signInWithKakao()
-            .timeout(Duration(seconds: 15), onTimeout: () {
+            .timeout(Duration(seconds: 300), onTimeout: () {
           print('⏱️ 카카오 로그인 타임아웃');
           throw Exception('카카오 로그인 시간이 초과되었습니다. 다시 시도해주세요.');
         });
@@ -58,7 +63,7 @@ class _LoginScreenState extends State<LoginScreen> {
       } else if (provider == 'naver') {
         userData = await _socialAuthService
             .signInWithNaver()
-            .timeout(Duration(seconds: 15), onTimeout: () {
+            .timeout(Duration(seconds: 300), onTimeout: () {
           print('⏱️ 네이버 로그인 타임아웃');
           throw Exception('네이버 로그인 시간이 초과되었습니다. 다시 시도해주세요.');
         });
@@ -69,8 +74,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
       // 여기서 서버 회원가입/로그인 로직을 간소화
       try {
-        print('🔄 회원가입 요청 생성');
-        final request = SignupRequest(
+        print('🔄 회원가입/로그인 요청 생성');
+        final request = LoginRequest(
           username: userData['username']!,
           password: '${userData['username']!}_${userData['login_type']!}',
           loginType: userData['login_type']!,
@@ -80,19 +85,20 @@ class _LoginScreenState extends State<LoginScreen> {
         );
 
         print('🔄 서버 회원가입/로그인 시작');
-        final response = await _authService.login(request);
+        final response = await _authService?.login(request);
         print('✅ 서버 회원가입/로그인 완료');
 
-        await localStorage!
-            .setString('authorization', response.cookie.authorization);
-        await localStorage!.setString('refresh', response.cookie.refresh);
+        // // request서비스에서 관리
+        // await localStorage!
+        //     .setString('authorization', response!.cookie.authorization);
+        // await localStorage!.setString('refresh', response!.cookie.refresh);
 
         if (mounted) {
           setState(() {
             _currentLoginPlatform = provider;
           });
           // 만약 회원가입한 사용자라면, onboarding 페이지로 이동
-          if (response.data.isSignup) {
+          if (response!.data.isSignup) {
             // 온보딩 페이지로 이동
             print('🏠 온보딩 페이지로 이동');
             context.go('/onboarding');

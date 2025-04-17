@@ -326,13 +326,13 @@ class _MatchingScreenState extends State<MatchingScreen> {
         ),
         child: CustomBottomBar(
           currentIndex: _currentIndex,
-          onTap: (index) {
-            setState(() {
-              _currentIndex = index;
-              developer.log(
-                  'MatchingScreen - Current Index changed to: $_currentIndex');
-            });
-          },
+          // onTap: (index) {
+          //   setState(() {
+          //     _currentIndex = index;
+          //     developer.log(
+          //         'MatchingScreen - Current Index changed to: $_currentIndex');
+          //   });
+          // },
         ),
       ),
     );

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:babhankki_app/config/theme/app_theme.dart';
-import 'package:babhankki_app/config/routes/app_router.dart';
-import 'package:babhankki_app/config/locale/app_locale.dart';
-import 'package:babhankki_app/features/settings/presentation/cubit/theme_cubit.dart';
-import 'package:babhankki_app/features/settings/presentation/cubit/locale_cubit.dart';
+import 'package:babhankki_app/globals/config/theme/app_theme.dart';
+import 'package:babhankki_app/globals/config/routes/app_router.dart';
+import 'package:babhankki_app/globals/config/locale/app_locale.dart';
+import 'package:babhankki_app/globals/settings/presentation/cubit/theme_cubit.dart';
+import 'package:babhankki_app/globals/settings/presentation/cubit/locale_cubit.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kakao_flutter_sdk_user/kakao_flutter_sdk_user.dart';
 import 'core/storage/local_storage.dart';
 import 'screens/login_screen.dart';
@@ -56,25 +57,24 @@ void main() async {
     print('❌ 카카오 SDK 초기화 실패: $e');
   }
 
-  final localStorage = await LocalStorage.getInstance();
+  // 로컬스토리지 초기화
+  await LocalStorage.getInstance();
 
-  runApp(
-    EasyLocalization(
+  runApp(ProviderScope(
+    child: EasyLocalization(
       supportedLocales: const [
         Locale('ko', 'KR'),
         Locale('en', 'US'),
       ],
       path: 'assets/translations',
       fallbackLocale: const Locale('ko', 'KR'),
-      child: MyApp(localStorage: localStorage),
+      child: const MyApp(),
     ),
-  );
+  ));
 }
 
 class MyApp extends StatelessWidget {
-  final LocalStorage localStorage;
-
-  const MyApp({Key? key, required this.localStorage}) : super(key: key);
+  const MyApp({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

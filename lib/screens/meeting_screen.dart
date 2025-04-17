@@ -109,14 +109,14 @@ class _MeetingScreenState extends State<MeetingScreen> {
         ),
         child: CustomBottomBar(
           currentIndex: _currentIndex,
-          onTap: (index) {
-            setState(() {
-              _currentIndex = index;
-              developer.log(
-                'MeetingScreen - Current Index changed to: $_currentIndex',
-              );
-            });
-          },
+          // onTap: (index) {
+          //   setState(() {
+          //     _currentIndex = index;
+          //     developer.log(
+          //       'MeetingScreen - Current Index changed to: $_currentIndex',
+          //     );
+          //   });
+          // },
         ),
       ),
     );

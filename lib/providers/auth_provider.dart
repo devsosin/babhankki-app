@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
-import '../services/auth_service.dart';
-import '../core/models/signup_request.dart';
+import '../services/auth/dto/login_request.dart';
 
 class AuthProvider with ChangeNotifier {
-  final AuthService _authService = AuthService();
-  SignupRequest? _user;
+  LoginRequest? _user;
   bool _isLoading = false;
   String? _error;
 
-  SignupRequest? get user => _user;
+  LoginRequest? get user => _user;
   bool get isLoading => _isLoading;
   String? get error => _error;
   bool get isAuthenticated => _user != null;
@@ -23,10 +21,11 @@ class AuthProvider with ChangeNotifier {
       _error = null;
       notifyListeners();
 
-      _user = await _authService.signUp(
-        name: name,
-        phoneNumber: phoneNumber,
-        birthDate: birthDate,
+      _user = LoginRequest(
+        username: name,
+        phone: phoneNumber,
+        loginType: 'phone',
+        password: '',
       );
 
       _isLoading = false;
@@ -48,15 +47,10 @@ class AuthProvider with ChangeNotifier {
       _error = null;
       notifyListeners();
 
-      final result = await _authService.verifyPhone(
-        phoneNumber: phoneNumber,
-        verificationCode: verificationCode,
-      );
-
       _isLoading = false;
       notifyListeners();
 
-      return result;
+      return true;
     } catch (e) {
       _isLoading = false;
       _error = e.toString();
@@ -70,8 +64,6 @@ class AuthProvider with ChangeNotifier {
       _isLoading = true;
       _error = null;
       notifyListeners();
-
-      await _authService.requestVerificationCode(phoneNumber);
 
       _isLoading = false;
       notifyListeners();

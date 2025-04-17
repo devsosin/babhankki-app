@@ -1,5 +1,7 @@
+import 'package:babhankki_app/screens/notification_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:go_router/go_router.dart';
 import '../components/custom_bottom_bar.dart';
 import './meeting_screen.dart';
 import './matching_screen.dart';
@@ -64,30 +66,6 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         child: CustomBottomBar(
           currentIndex: _currentIndex,
-          onTap: (index) {
-            if (index == _currentIndex) return;
-
-            switch (index) {
-              case 1:
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (context) => MeetingScreen()),
-                );
-                break;
-              case 2:
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (context) => MatchingScreen()),
-                );
-                break;
-              case 3:
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (context) => MypageScreen()),
-                );
-                break;
-            }
-          },
         ),
       ),
     );
@@ -103,7 +81,9 @@ class _HomeScreenState extends State<HomeScreen> {
           Image.asset('assets/icons/logo.png', height: 30),
           IconButton(
             icon: Icon(Icons.notifications_none, color: Colors.black),
-            onPressed: () {},
+            onPressed: () {
+              context.push('/notification');
+            },
             padding: EdgeInsets.zero,
             constraints: BoxConstraints(),
           ),

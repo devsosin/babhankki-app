@@ -8,6 +8,10 @@ class ApiConstants {
 
   // API 엔드포인트
   static const String login = '/auth/login';
+  static const String signup = '/auth/signup';
+  static const String profile = '/profile';
+  static const String requestCode = '/auth/request-code';
+  static const String verify = '/auth/verify';
 
   // 에러 코드
   static const String invalidInput = 'INVALID_INPUT';

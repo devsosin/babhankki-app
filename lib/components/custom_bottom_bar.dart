@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../screens/home_screen.dart';
 import '../screens/meeting_screen.dart';
 import '../screens/matching_screen.dart';
@@ -7,12 +8,12 @@ import 'dart:developer' as developer;
 
 class CustomBottomBar extends StatelessWidget {
   final int currentIndex;
-  final Function(int) onTap;
+  // final Function(int) onTap;
 
   const CustomBottomBar({
     Key? key,
     required this.currentIndex,
-    required this.onTap,
+    // required this.onTap,
   }) : super(key: key);
 
   void _handleNavigation(BuildContext context, int index) {
@@ -22,32 +23,20 @@ class CustomBottomBar extends StatelessWidget {
 
     switch (index) {
       case 0:
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => HomeScreen()),
-        );
+        context.go('/');
         break;
       case 1:
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => MeetingScreen()),
-        );
+        context.go('/meeting');
         break;
       case 2:
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => MatchingScreen()),
-        );
+        context.go('/matching');
         break;
       case 3:
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => MypageScreen()),
-        );
+        context.go('/mypage');
         break;
     }
 
-    onTap(index);
+    // onTap(index);
   }
 
   @override

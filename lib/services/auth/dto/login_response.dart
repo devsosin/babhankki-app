@@ -1,14 +1,14 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'signup_response.freezed.dart';
-part 'signup_response.g.dart';
+part 'login_response.freezed.dart';
+part 'login_response.g.dart';
 
 @freezed
-class SignupResponse with _$SignupResponse {
-  const factory SignupResponse({
+class LoginResponse with _$LoginResponse {
+  const factory LoginResponse({
     required Cookie cookie,
-    required SignupData data,
-  }) = _SignupResponse;
+    required LoginData data,
+  }) = _LoginResponse;
 }
 
 @freezed
@@ -22,12 +22,12 @@ class Cookie with _$Cookie {
 }
 
 @freezed
-class SignupData with _$SignupData {
-  const factory SignupData({
+class LoginData with _$LoginData {
+  const factory LoginData({
     required String message,
     required bool isSignup,
-  }) = _SignupData;
+  }) = _LoginData;
 
-  factory SignupData.fromJson(Map<String, dynamic> json) =>
-      _$SignupDataFromJson(json);
+  factory LoginData.fromJson(Map<String, dynamic> json) =>
+      _$LoginDataFromJson(json);
 }
