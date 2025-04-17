@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
-import './home_screen.dart';
 import '../components/atoms/button.dart';
 import '../components/responsive_button.dart';
 
@@ -77,9 +77,7 @@ class _PhoneVerificationScreenState extends State<PhoneVerificationScreen> {
         birthDate: _birthDateController.text,
       );
 
-      Navigator.of(
-        context,
-      ).pushReplacement(MaterialPageRoute(builder: (context) => HomeScreen()));
+      context.go('/');
     } catch (e) {
       ScaffoldMessenger.of(
         context,

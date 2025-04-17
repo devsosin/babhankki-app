@@ -1,19 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../screens/home_screen.dart';
-import '../screens/meeting_screen.dart';
-import '../screens/matching_screen.dart';
-import '../screens/mypage_screen.dart';
 import 'dart:developer' as developer;
 
 class CustomBottomBar extends StatelessWidget {
   final int currentIndex;
-  // final Function(int) onTap;
 
   const CustomBottomBar({
     Key? key,
     required this.currentIndex,
-    // required this.onTap,
   }) : super(key: key);
 
   void _handleNavigation(BuildContext context, int index) {
@@ -35,8 +29,6 @@ class CustomBottomBar extends StatelessWidget {
         context.go('/mypage');
         break;
     }
-
-    // onTap(index);
   }
 
   @override

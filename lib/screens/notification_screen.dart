@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../components/custom_bottom_bar.dart';
-import './home_screen.dart';
 
 class NotificationScreen extends StatefulWidget {
   @override
@@ -9,18 +8,6 @@ class NotificationScreen extends StatefulWidget {
 
 class _NotificationScreenState extends State<NotificationScreen> {
   int _currentIndex = -1;
-
-  void _onTabTapped(int index) {
-    if (index == 0) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => HomeScreen()),
-      );
-    }
-    setState(() {
-      _currentIndex = index;
-    });
-  }
 
   final List<NotificationItem> notifications = [
     NotificationItem(
@@ -93,7 +80,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
         ),
         child: CustomBottomBar(
           currentIndex: _currentIndex,
-          // onTap: _onTabTapped,
         ),
       ),
     );

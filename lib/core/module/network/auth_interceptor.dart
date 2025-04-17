@@ -74,7 +74,6 @@ class AuthInterceptor extends QueuedInterceptor {
     ErrorInterceptorHandler handler,
   ) async {
     if (err.response?.statusCode == 401) {
-      print('리프레쉬 요청 ${err.requestOptions.baseUrl}');
       final Dio dio = Dio()
         ..options = BaseOptions(
           baseUrl: err.requestOptions.baseUrl,

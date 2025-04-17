@@ -1,9 +1,8 @@
-import 'package:babhankki_app/screens/home_screen.dart';
-import 'package:babhankki_app/screens/matching_screen.dart';
+import 'package:babhankki_app/screens/home/home_screen.dart';
+import 'package:babhankki_app/screens/matching/matching_screen.dart';
 import 'package:babhankki_app/screens/meeting_screen.dart';
 import 'package:babhankki_app/screens/mypage_screen.dart';
 import 'package:babhankki_app/screens/notification_screen.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:babhankki_app/screens/login_screen.dart';
 import 'package:babhankki_app/screens/splash_screen.dart';

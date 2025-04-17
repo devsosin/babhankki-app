@@ -41,8 +41,6 @@ class RefreshTokenInterceptor extends QueuedInterceptor {
     if (_getIsRefreshRequest(response.requestOptions)) {
       final cookies = response.headers['set-cookie'];
 
-      print('쿠키 : $cookies');
-
       if (cookies != null) {
         Map<String, String> cookieMap = {};
         for (final cookie in cookies) {
