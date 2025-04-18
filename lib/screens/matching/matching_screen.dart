@@ -41,9 +41,21 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> {
 
   Future<void> _applyMatching() async {
     final matchingService = ref.read(matchingServiceProvider);
-    await matchingService.applyMatching(selectedMatchingId);
+    try {
+      await matchingService.applyMatching(selectedMatchingId);
+    } catch (e) {
+      // 토스트 메시지 띄우기
+      print('🔄 매칭 신청 오류 : $e');
+      return;
+    }
 
-    // 목록에서 신청하기 버튼 대신 취소하기 버튼으로 변경
+    setState(() {
+      _matchings = _matchings
+          .map((matching) => matching.id == selectedMatchingId
+              ? matching.copyWith(isParticipated: true)
+              : matching)
+          .toList();
+    });
   }
 
   Widget _buildApplyButton(int id) {
@@ -68,9 +80,21 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> {
     );
   }
 
-  void _onCancelPressed(int id) {
-    print('🔄 매칭 취소 id : $id');
-    // dialog?
+  Future<void> _onCancelPressed(int id) async {
+    final matchingService = ref.read(matchingServiceProvider);
+    try {
+      await matchingService.cancelMatching(id);
+    } catch (e) {
+      print('🔄 매칭 취소 오류 $id : $e');
+      return;
+    }
+    setState(() {
+      _matchings = _matchings
+          .map((matching) => matching.id == id
+              ? matching.copyWith(isParticipated: false)
+              : matching)
+          .toList();
+    });
   }
 
   Widget _buildShareButton() {
@@ -246,6 +270,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> {
                                           size: 16, color: Color(0xFF9E9E9E)),
                                       SizedBox(width: 7),
                                       Text(
+                                        // 전체 참여자 수 연동 필요
                                         '${0}/6',
                                         style: TextStyle(
                                           fontFamily: 'Pretendard',
