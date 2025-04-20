@@ -47,6 +47,21 @@ class MatchingService {
     }
   }
 
+  Future<MatchingDetailResponse?> getNearMatching() async {
+    try {
+      final response = await _clientProvider.get('/matching/near');
+
+      if (response.statusCode == 200) {
+        return MatchingDetailResponse.fromJson(response.data);
+      } else {
+        throw Exception(
+            'Failed to connect to server: ${response.statusMessage}');
+      }
+    } catch (e) {
+      throw Exception('Failed to connect to server: $e');
+    }
+  }
+
   Future<void> applyMatching(int id) async {
     try {
       final response = await _clientProvider.post('/matching/group/$id');

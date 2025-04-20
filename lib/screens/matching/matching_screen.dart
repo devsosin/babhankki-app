@@ -288,7 +288,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> {
                                       children: [
                                         Expanded(
                                           flex: 7,
-                                          child: matching.isParticipated
+                                          child: matching.isParticipated!
                                               ? _buildCancelButton(matching.id)
                                               : _buildApplyButton(matching.id),
                                         ),
