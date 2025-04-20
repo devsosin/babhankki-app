@@ -1,0 +1,31 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'notification_response.freezed.dart';
+part 'notification_response.g.dart';
+
+@freezed
+class NotificationResponse with _$NotificationResponse {
+  const factory NotificationResponse({
+    @JsonKey(name: 'data') required List<Notification> notifications,
+  }) = _NotificationResponse;
+
+  factory NotificationResponse.fromJson(Map<String, dynamic> json) =>
+      _$NotificationResponseFromJson(json);
+}
+
+@freezed
+class Notification with _$Notification {
+  const factory Notification({
+    required int id,
+    required String notiType,
+    // title 추가
+    required String content,
+    required String link,
+    String? imageKey,
+    DateTime? readAt,
+    DateTime? createdAt,
+  }) = _Notification;
+
+  factory Notification.fromJson(Map<String, dynamic> json) =>
+      _$NotificationFromJson(json);
+}
