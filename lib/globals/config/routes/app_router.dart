@@ -2,7 +2,7 @@ import 'package:babhankki_app/screens/home/home_screen.dart';
 import 'package:babhankki_app/screens/matching/matching_screen.dart';
 import 'package:babhankki_app/screens/meeting_screen.dart';
 import 'package:babhankki_app/screens/mypage_screen.dart';
-import 'package:babhankki_app/screens/notification_screen.dart';
+import 'package:babhankki_app/screens/notification/notification_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:babhankki_app/screens/login_screen.dart';
 import 'package:babhankki_app/screens/splash_screen.dart';
