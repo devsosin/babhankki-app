@@ -106,10 +106,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
         final profile = await profileService?.getProfile();
         // 프로필이 없는 경우 프로필 생성 페이지로 이동
         if (profile == null) {
-          context.go('/meeting');
+          context.go('/personal');
           return;
-        }
-        if (profile != null) {
+        } else {
           context.go('/');
           return;
         }

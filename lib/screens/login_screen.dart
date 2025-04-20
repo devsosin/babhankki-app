@@ -88,11 +88,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         final response = await _authService?.login(request);
         print('✅ 서버 회원가입/로그인 완료');
 
-        // // request서비스에서 관리
-        // await localStorage!
-        //     .setString('authorization', response!.cookie.authorization);
-        // await localStorage!.setString('refresh', response!.cookie.refresh);
-
         if (mounted) {
           setState(() {
             _currentLoginPlatform = provider;
