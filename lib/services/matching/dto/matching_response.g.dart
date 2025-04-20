@@ -26,8 +26,9 @@ _$MatchingImpl _$$MatchingImplFromJson(Map<String, dynamic> json) =>
       status: json['status'] as String,
       isParticipated: json['is_participated'] as bool,
       targetDt: DateTime.parse(json['target_dt'] as String),
-      restaurant:
-          Restaurant.fromJson(json['restaurant'] as Map<String, dynamic>),
+      restaurant: json['restaurant'] == null
+          ? null
+          : Restaurant.fromJson(json['restaurant'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$MatchingImplToJson(_$MatchingImpl instance) =>
@@ -36,7 +37,7 @@ Map<String, dynamic> _$$MatchingImplToJson(_$MatchingImpl instance) =>
       'status': instance.status,
       'is_participated': instance.isParticipated,
       'target_dt': instance.targetDt.toIso8601String(),
-      'restaurant': instance.restaurant.toJson(),
+      'restaurant': instance.restaurant?.toJson(),
     };
 
 _$RestaurantImpl _$$RestaurantImplFromJson(Map<String, dynamic> json) =>

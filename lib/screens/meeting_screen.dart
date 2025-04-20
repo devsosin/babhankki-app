@@ -1,35 +1,63 @@
+import 'package:babhankki_app/services/matching/dto/matching_response.dart';
+import 'package:babhankki_app/services/matching/matching_service.dart';
 import 'package:flutter/material.dart';
 import '../components/responsive_button.dart';
 import '../components/custom_bottom_bar.dart';
 import '../components/custom_calendar.dart';
 import 'dart:developer' as developer;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class MeetingScreen extends StatefulWidget {
+class MeetingScreen extends ConsumerStatefulWidget {
   @override
-  State<MeetingScreen> createState() => _MeetingScreenState();
+  ConsumerState<MeetingScreen> createState() => _MeetingScreenState();
 }
 
-class _MeetingScreenState extends State<MeetingScreen> {
+class _MeetingScreenState extends ConsumerState<MeetingScreen> {
   int _currentIndex = 1; // 미팅 탭이 선택된 상태
   DateTime _focusedDay = DateTime.now();
   DateTime? _selectedDay;
+  List<Matching> _matchings = [];
 
-  // 예약된 날짜들 (파란점, 초록점으로 표시될 날짜들)
-  final Set<DateTime> _blueDotDays = {DateTime(2024, 4, 5)};
+  // 예약된 날짜들 (파란점, 초록점으로 표시될 날짜들) - state에 따라 지난, 진행 예정 표시
+  Set<DateTime> _blueDotDays = {};
+  Set<DateTime> _greenDotDays = {};
 
-  final Set<DateTime> _greenDotDays = {DateTime(2024, 4, 12)};
+  Matching? _selectedMatching;
 
   @override
   void initState() {
     super.initState();
     developer.log('MeetingScreen - Current Index: $_currentIndex');
+    DateTime now = DateTime.now();
+    _onMonthChanged(now.year, now.month).then((_) {
+      // 연월일만 가져오기
+      _onDaySelected(DateTime(now.year, now.month, now.day),
+          DateTime(now.year, now.month, now.day));
+    });
   }
 
   void _onDaySelected(DateTime selectedDay, DateTime focusedDay) {
     setState(() {
       _selectedDay = selectedDay;
       _focusedDay = focusedDay;
+
+      _selectedMatching = _matchings.firstWhere(
+        (matching) => compareDate(matching.targetDt, selectedDay),
+        orElse: () => Matching(
+          id: 0,
+          status: '',
+          isParticipated: false,
+          targetDt: DateTime.now(),
+          restaurant: null,
+        ),
+      );
     });
+  }
+
+  bool compareDate(DateTime date1, DateTime date2) {
+    return date1.year == date2.year &&
+        date1.month == date2.month &&
+        date1.day == date2.day;
   }
 
   Widget _buildApplyButton() {
@@ -37,12 +65,31 @@ class _MeetingScreenState extends State<MeetingScreen> {
       text: '모임 신청',
       onPressed: () {
         // TODO: 모임 신청 로직 구현
+        // 모임 신청 페이지로 이동 (날짜 설정)
       },
       backgroundColor: Color(0xFFE67624),
       textColor: Colors.white,
       baseFontSize: 18,
       basePadding: 20,
     );
+  }
+
+  Future<void> _onMonthChanged(int year, int month) async {
+    print('🔄 월 변경 : $year, $month');
+    final matchingService = ref.read(matchingServiceProvider);
+    final response = await matchingService.getMatchingsWithYm(year, month);
+    print('🔄 매칭 응답 : ${response?.matchings}');
+    setState(() {
+      _matchings = response?.matchings ?? [];
+      _blueDotDays = _matchings
+          .where((matching) => matching.status == 'WAIT')
+          .map((matching) => matching.targetDt)
+          .toSet();
+      _greenDotDays = _matchings
+          .where((matching) => matching.status == 'FINISH')
+          .map((matching) => matching.targetDt)
+          .toSet();
+    });
   }
 
   @override
@@ -58,8 +105,9 @@ class _MeetingScreenState extends State<MeetingScreen> {
               onDaySelected: _onDaySelected,
               blueDotDays: _blueDotDays,
               greenDotDays: _greenDotDays,
+              onMonthChanged: _onMonthChanged,
             ),
-            if (_selectedDay == null) ...[
+            if (_selectedMatching == null || _selectedMatching?.id == 0) ...[
               Expanded(
                 child: Center(
                   child: Column(
@@ -84,15 +132,90 @@ class _MeetingScreenState extends State<MeetingScreen> {
                           color: Color(0xFF757575),
                         ),
                       ),
+                      Padding(
+                        padding: EdgeInsets.all(20),
+                        child: _buildApplyButton(),
+                      ),
                     ],
                   ),
                 ),
               ),
+            ] else if (_selectedMatching?.id != 0) ...[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  // 모임 상세 정보
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.all(20.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.max,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                '${_selectedMatching?.restaurant?.name}',
+                                style: TextStyle(
+                                  fontFamily: 'Pretendard',
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              Badge(
+                                label: Text(
+                                  '${_selectedMatching?.status == "WAIT" ? "확정 전" : "확정"}',
+                                  style: TextStyle(
+                                    fontFamily: 'Pretendard',
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 5),
+                                backgroundColor: Colors.grey,
+                                textColor: Colors.black,
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 10),
+                          Text('19:00 - 23:00'),
+                          SizedBox(height: 20),
+                          Row(
+                            children: [
+                              // 지도 확인
+                              Expanded(
+                                child: ResponsiveButton(
+                                  text: '지도 확인',
+                                  onPressed: () {},
+                                  backgroundColor:
+                                      Theme.of(context).primaryColor,
+                                  textColor: Colors.white,
+                                ),
+                              ),
+                              SizedBox(width: 10),
+                              // 모임 취소
+                              // status에 따라 버튼 기능 변경
+                              Expanded(
+                                child: ResponsiveButton(
+                                  text: '모임 취소',
+                                  onPressed: () {},
+                                  backgroundColor:
+                                      Theme.of(context).primaryColor,
+                                  textColor: Colors.white,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ],
-            Padding(
-              padding: EdgeInsets.all(20),
-              child: _buildApplyButton(),
-            ),
           ],
         ),
       ),
@@ -109,14 +232,6 @@ class _MeetingScreenState extends State<MeetingScreen> {
         ),
         child: CustomBottomBar(
           currentIndex: _currentIndex,
-          // onTap: (index) {
-          //   setState(() {
-          //     _currentIndex = index;
-          //     developer.log(
-          //       'MeetingScreen - Current Index changed to: $_currentIndex',
-          //     );
-          //   });
-          // },
         ),
       ),
     );

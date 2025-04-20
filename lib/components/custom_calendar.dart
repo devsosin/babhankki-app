@@ -5,6 +5,7 @@ class CustomCalendar extends StatefulWidget {
   final DateTime focusedDay;
   final DateTime? selectedDay;
   final Function(DateTime, DateTime) onDaySelected;
+  final Function(int, int) onMonthChanged;
   final Set<DateTime> blueDotDays;
   final Set<DateTime> greenDotDays;
 
@@ -15,6 +16,7 @@ class CustomCalendar extends StatefulWidget {
     required this.onDaySelected,
     required this.blueDotDays,
     required this.greenDotDays,
+    required this.onMonthChanged,
   }) : super(key: key);
 
   @override
@@ -47,6 +49,7 @@ class _CustomCalendarState extends State<CustomCalendar> {
       } else {
         _focusedDay = DateTime(_focusedDay.year, _focusedDay.month - 1, 1);
       }
+      widget.onMonthChanged(_focusedDay.year, _focusedDay.month);
       _updateDateRange();
     });
   }
@@ -58,6 +61,7 @@ class _CustomCalendarState extends State<CustomCalendar> {
       } else {
         _focusedDay = DateTime(_focusedDay.year, _focusedDay.month + 1, 1);
       }
+      widget.onMonthChanged(_focusedDay.year, _focusedDay.month);
       _updateDateRange();
     });
   }

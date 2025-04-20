@@ -20,7 +20,7 @@ class Matching with _$Matching {
     required String status,
     required bool isParticipated,
     required DateTime targetDt,
-    required Restaurant restaurant,
+    required Restaurant? restaurant,
   }) = _Matching;
 
   factory Matching.fromJson(Map<String, dynamic> json) =>

@@ -188,7 +188,7 @@ mixin _$Matching {
   String get status => throw _privateConstructorUsedError;
   bool get isParticipated => throw _privateConstructorUsedError;
   DateTime get targetDt => throw _privateConstructorUsedError;
-  Restaurant get restaurant => throw _privateConstructorUsedError;
+  Restaurant? get restaurant => throw _privateConstructorUsedError;
 
   /// Serializes this Matching to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -210,9 +210,9 @@ abstract class $MatchingCopyWith<$Res> {
       String status,
       bool isParticipated,
       DateTime targetDt,
-      Restaurant restaurant});
+      Restaurant? restaurant});
 
-  $RestaurantCopyWith<$Res> get restaurant;
+  $RestaurantCopyWith<$Res>? get restaurant;
 }
 
 /// @nodoc
@@ -234,7 +234,7 @@ class _$MatchingCopyWithImpl<$Res, $Val extends Matching>
     Object? status = null,
     Object? isParticipated = null,
     Object? targetDt = null,
-    Object? restaurant = null,
+    Object? restaurant = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -253,10 +253,10 @@ class _$MatchingCopyWithImpl<$Res, $Val extends Matching>
           ? _value.targetDt
           : targetDt // ignore: cast_nullable_to_non_nullable
               as DateTime,
-      restaurant: null == restaurant
+      restaurant: freezed == restaurant
           ? _value.restaurant
           : restaurant // ignore: cast_nullable_to_non_nullable
-              as Restaurant,
+              as Restaurant?,
     ) as $Val);
   }
 
@@ -264,8 +264,12 @@ class _$MatchingCopyWithImpl<$Res, $Val extends Matching>
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $RestaurantCopyWith<$Res> get restaurant {
-    return $RestaurantCopyWith<$Res>(_value.restaurant, (value) {
+  $RestaurantCopyWith<$Res>? get restaurant {
+    if (_value.restaurant == null) {
+      return null;
+    }
+
+    return $RestaurantCopyWith<$Res>(_value.restaurant!, (value) {
       return _then(_value.copyWith(restaurant: value) as $Val);
     });
   }
@@ -284,10 +288,10 @@ abstract class _$$MatchingImplCopyWith<$Res>
       String status,
       bool isParticipated,
       DateTime targetDt,
-      Restaurant restaurant});
+      Restaurant? restaurant});
 
   @override
-  $RestaurantCopyWith<$Res> get restaurant;
+  $RestaurantCopyWith<$Res>? get restaurant;
 }
 
 /// @nodoc
@@ -307,7 +311,7 @@ class __$$MatchingImplCopyWithImpl<$Res>
     Object? status = null,
     Object? isParticipated = null,
     Object? targetDt = null,
-    Object? restaurant = null,
+    Object? restaurant = freezed,
   }) {
     return _then(_$MatchingImpl(
       id: null == id
@@ -326,10 +330,10 @@ class __$$MatchingImplCopyWithImpl<$Res>
           ? _value.targetDt
           : targetDt // ignore: cast_nullable_to_non_nullable
               as DateTime,
-      restaurant: null == restaurant
+      restaurant: freezed == restaurant
           ? _value.restaurant
           : restaurant // ignore: cast_nullable_to_non_nullable
-              as Restaurant,
+              as Restaurant?,
     ));
   }
 }
@@ -356,7 +360,7 @@ class _$MatchingImpl implements _Matching {
   @override
   final DateTime targetDt;
   @override
-  final Restaurant restaurant;
+  final Restaurant? restaurant;
 
   @override
   String toString() {
@@ -405,7 +409,7 @@ abstract class _Matching implements Matching {
       required final String status,
       required final bool isParticipated,
       required final DateTime targetDt,
-      required final Restaurant restaurant}) = _$MatchingImpl;
+      required final Restaurant? restaurant}) = _$MatchingImpl;
 
   factory _Matching.fromJson(Map<String, dynamic> json) =
       _$MatchingImpl.fromJson;
@@ -419,7 +423,7 @@ abstract class _Matching implements Matching {
   @override
   DateTime get targetDt;
   @override
-  Restaurant get restaurant;
+  Restaurant? get restaurant;
 
   /// Create a copy of Matching
   /// with the given fields replaced by the non-null parameter values.
