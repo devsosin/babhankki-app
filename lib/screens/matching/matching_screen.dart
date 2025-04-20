@@ -217,7 +217,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> {
                               ),
                               child: Center(
                                 child: Image.network(
-                                  '${ApiConstants.cloudFrontUrl}${ApiConstants.imagePath}/raw/${matching.restaurant.imageKey}',
+                                  '${ApiConstants.cloudFrontUrl}${ApiConstants.imagePath}/raw/${matching.restaurant?.imageKey}',
                                   fit: BoxFit.cover,
                                 ),
                               ),
