@@ -27,7 +27,8 @@ class PersonalService {
     final response = await _clientProvider.post('/personal', data: {
       'answers': answers.map((e) => e.toJson()).toList(),
     });
-    if (response.statusCode == 200) {
+
+    if (response.statusCode == 201) {
       return;
     } else {
       throw Exception('Failed to create personal test');

@@ -5,6 +5,7 @@ class ResponsiveButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;
   final Color backgroundColor;
+  final Color? borderColor;
   final Color textColor;
   final double? width;
   final double? height;
@@ -18,6 +19,7 @@ class ResponsiveButton extends StatelessWidget {
     required this.text,
     required this.onPressed,
     required this.backgroundColor,
+    this.borderColor = Colors.transparent,
     required this.textColor,
     this.width,
     this.height,
@@ -56,6 +58,7 @@ class ResponsiveButton extends StatelessWidget {
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
+            side: BorderSide(color: borderColor ?? Colors.transparent),
           ),
         ),
         child: Row(

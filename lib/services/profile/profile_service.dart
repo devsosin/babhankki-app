@@ -29,6 +29,7 @@ class ProfileService {
         }
       } on DioException catch (e) {
         print('프로필 가져오기 실패: ${e.response?.statusCode}');
+        // null
         if (e.response?.statusCode == 404) {
           return null;
         }

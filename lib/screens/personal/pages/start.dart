@@ -2,7 +2,7 @@ import 'package:babhankki_app/components/responsive_button.dart';
 import 'package:flutter/material.dart';
 
 class StartPage extends StatelessWidget {
-  final Function(int) onPressed;
+  final Function() onPressed;
 
   StartPage({required this.onPressed});
 
@@ -39,7 +39,7 @@ class StartPage extends StatelessWidget {
               child: ResponsiveButton(
                 text: '시작',
                 onPressed: () {
-                  onPressed(1);
+                  onPressed();
                 },
                 backgroundColor: Theme.of(context).primaryColor,
                 textColor: Colors.white,
