@@ -3,6 +3,7 @@ import 'package:babhankki_app/screens/matching/matching_screen.dart';
 import 'package:babhankki_app/screens/meeting_screen.dart';
 import 'package:babhankki_app/screens/mypage_screen.dart';
 import 'package:babhankki_app/screens/notification/notification_screen.dart';
+import 'package:babhankki_app/screens/personal/personal_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:babhankki_app/screens/login_screen.dart';
 import 'package:babhankki_app/screens/splash_screen.dart';
@@ -43,6 +44,10 @@ class AppRouter {
       GoRoute(
         path: '/notification',
         builder: (context, state) => NotificationScreen(),
+      ),
+      GoRoute(
+        path: '/personal',
+        builder: (context, state) => PersonalScreen(),
       ),
     ],
   );
