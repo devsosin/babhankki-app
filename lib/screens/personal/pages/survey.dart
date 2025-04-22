@@ -7,6 +7,7 @@ import 'package:babhankki_app/services/personal/dto/personal_request.dart';
 import 'package:babhankki_app/services/personal/dto/personal_response.dart';
 import 'package:babhankki_app/services/personal/personal_service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class SurveyPage extends ConsumerStatefulWidget {
@@ -20,6 +21,8 @@ class SurveyPage extends ConsumerStatefulWidget {
 }
 
 class _SurveyPageState extends ConsumerState<SurveyPage> {
+  final ScrollController _scrollController = ScrollController();
+
   late LocalStorage localStorage;
 
   List<Question> personalQuestions = [];
@@ -163,6 +166,7 @@ class _SurveyPageState extends ConsumerState<SurveyPage> {
         ),
       ),
       body: SingleChildScrollView(
+        controller: _scrollController,
         child: Padding(
           padding: EdgeInsets.all(20),
           child: Column(
@@ -280,6 +284,19 @@ class _SurveyPageState extends ConsumerState<SurveyPage> {
                                         answer: v));
                                   }
 
+                                  if (_scrollController
+                                          .position.maxScrollExtent <=
+                                      0) {
+                                    null;
+                                  } else {
+                                    _scrollController.animateTo(
+                                      _scrollController
+                                              .position.maxScrollExtent +
+                                          100,
+                                      duration: Duration(milliseconds: 300),
+                                      curve: Curves.easeInOut,
+                                    );
+                                  }
                                   savePersonalAnswers();
 
                                   if (i == questionIndex) {
