@@ -35,8 +35,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       _pageController.nextPage(
           duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     } else {
-      // 마지막 페이지: 홈 화면으로 전환 (go_router의 context.go 사용)
-      context.go('/personal');
+      context.go('/');
     }
   }
 

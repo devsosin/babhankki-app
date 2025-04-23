@@ -7,7 +7,6 @@ import 'package:babhankki_app/services/personal/dto/personal_request.dart';
 import 'package:babhankki_app/services/personal/dto/personal_response.dart';
 import 'package:babhankki_app/services/personal/personal_service.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class SurveyPage extends ConsumerStatefulWidget {
@@ -29,8 +28,6 @@ class _SurveyPageState extends ConsumerState<SurveyPage> {
   List<PersonalAnswer> personalAnswers = [];
   int questionIndex = 0;
   bool nextButtonEnabled = false;
-
-  // 6개마다 다음 버튼 활성화한 뒤 넘어가야함
 
   void initState() {
     super.initState();
@@ -55,15 +52,15 @@ class _SurveyPageState extends ConsumerState<SurveyPage> {
         await personalService.getPersonalQuestions();
     setState(() {
       personalQuestions = personalQuestionResponse.questions;
-      print('성향 테스트 질문들 : $personalQuestions');
     });
   }
 
   Future<void> savePersonalTest() async {
     final personalService = ref.read(personalServiceProvider);
-    await personalService.createPersonalTest(personalAnswers);
-
-    await localStorage.setBool('personalTest', true);
+    await personalService.createPersonalTest(personalAnswers).then((_) {
+      localStorage.remove('personalAnswers');
+      localStorage.setBool('personalTest', true);
+    });
   }
 
   // 이전 버튼 누르면 삭제, questionIndex -1
@@ -97,7 +94,7 @@ class _SurveyPageState extends ConsumerState<SurveyPage> {
 
   void getPersonalAnswers() {
     final personalAnswersStr = localStorage.getString('personalAnswers');
-    print('personalAnswersStr : $personalAnswersStr');
+
     if (personalAnswersStr != null) {
       // 이어서 진행하시겠습니까? 모달
       showDialog(
