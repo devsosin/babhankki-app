@@ -95,14 +95,19 @@ class _NearMatchingWidgetState extends ConsumerState<NearMatchingWidget> {
           ] else ...[
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: Image.asset(
-                _nearMatching != null
-                    ? '${ApiConstants.cloudFrontUrl}/image/raw/${_nearMatching!.restaurant!.imageKey}'
-                    : 'assets/images/restaurant.png',
-                width: double.infinity,
-                height: 250,
-                fit: BoxFit.cover,
-              ),
+              child: _nearMatching != null
+                  ? Image.network(
+                      '${ApiConstants.cloudFrontUrl}${ApiConstants.imagePath}/raw/${_nearMatching!.restaurant!.imageKey}',
+                      fit: BoxFit.fitWidth,
+                      width: double.infinity,
+                      height: 250,
+                    )
+                  : Image.asset(
+                      'assets/images/restaurant.png',
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      height: 250,
+                    ),
             ),
             SizedBox(height: 10),
             Row(
