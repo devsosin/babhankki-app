@@ -52,12 +52,14 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>babhankiapp</string>
+				<!-- naver login -->
+				<string>babhankkiapp</string>
+				<!-- kakao login -->
 				<string>kakao61695bab91b39046a5f416abaf0f2e6a</string>
-				<string>naverlogin</string>
 			</array>
 		</dict>
 	</array>
+
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>kakaokompassauth</string>
@@ -66,19 +68,46 @@
 		<string>naversearchapp</string>
 		<string>naversearchthirdlogin</string>
 	</array>
+
+	<!-- naver configs -->
+    <key>naverServiceAppUrlScheme</key>
+    <string>babhankkiapp</string>
 	<key>naverConsumerKey</key>
-	<string>_YJrutn0v1mdwhxoIvQc</string>
+	<string>XequLQYaxiA4kOgCoXJc</string>
 	<key>naverConsumerSecret</key>
-	<string>lwrW_Ew43o</string>
+	<string>rbV79pdcRj</string>
 	<key>naverServiceAppName</key>
-	<string>babhankki_app</string>
-	<key>naverServiceAppUrlScheme</key>
-	<string>babhankki_app</string>
+	<string>밥한끼</string>
+
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>로컬 네트워크에 접근하여 디버깅 정보를 수집합니다.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_dartobservatory._tcp</string>
 	</array>
+
+    <!-- http allows configurations -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+       <key>NSAllowsArbitraryLoads</key>
+       <true/>
+       <key>NSExceptionDomains</key>
+       <dict>
+          <key>naver.com</key>
+          <dict>
+             <key>NSExceptionRequiresForwardSecrecy</key>
+             <false/>
+             <key>NSIncludesSubdomains</key>
+             <true/>
+          </dict>
+          <key>naver.net</key>
+          <dict>
+             <key>NSExceptionRequiresForwardSecrecy</key>
+             <false/>
+             <key>NSIncludesSubdomains</key>
+             <true/>
+          </dict>
+        </dict>
+    </dict>
 </dict>
 </plist>
