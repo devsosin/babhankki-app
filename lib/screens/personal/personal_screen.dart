@@ -46,7 +46,8 @@ class _PersonalScreenState extends ConsumerState<PersonalScreen> {
       if (pageIndex == 4) {
         localStorage.remove('interestTest');
         localStorage.remove('personalTest');
-        context.go('/');
+        // 성향테스트 종료 후 온보딩 페이지 이동
+        context.go('/onboarding');
       }
     });
   }

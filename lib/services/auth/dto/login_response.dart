@@ -25,7 +25,7 @@ class Cookie with _$Cookie {
 class LoginData with _$LoginData {
   const factory LoginData({
     required String message,
-    required bool isSignup,
+    required bool hasProfile,
   }) = _LoginData;
 
   factory LoginData.fromJson(Map<String, dynamic> json) =>

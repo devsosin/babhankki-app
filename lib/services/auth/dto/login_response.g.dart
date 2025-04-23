@@ -20,11 +20,11 @@ Map<String, dynamic> _$$CookieImplToJson(_$CookieImpl instance) =>
 _$LoginDataImpl _$$LoginDataImplFromJson(Map<String, dynamic> json) =>
     _$LoginDataImpl(
       message: json['message'] as String,
-      isSignup: json['is_signup'] as bool,
+      hasProfile: json['has_profile'] as bool,
     );
 
 Map<String, dynamic> _$$LoginDataImplToJson(_$LoginDataImpl instance) =>
     <String, dynamic>{
       'message': instance.message,
-      'is_signup': instance.isSignup,
+      'has_profile': instance.hasProfile,
     };

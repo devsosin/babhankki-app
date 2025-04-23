@@ -92,11 +92,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           setState(() {
             _currentLoginPlatform = provider;
           });
-          // 만약 회원가입한 사용자라면, onboarding 페이지로 이동
-          if (response!.data.isSignup) {
-            // 온보딩 페이지로 이동
-            print('🏠 온보딩 페이지로 이동');
-            context.go('/onboarding');
+          // 만약 프로필이 없다면, 프로필 생성 페이지로 이동
+          if (!response!.data.hasProfile) {
+            print('🏠 성향테스트 페이지로 이동');
+            context.go('/personal');
           } else {
             // 홈 화면으로 이동
             print('🏠 홈 화면으로 이동');

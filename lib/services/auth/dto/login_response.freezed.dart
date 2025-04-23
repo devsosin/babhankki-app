@@ -359,7 +359,7 @@ LoginData _$LoginDataFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$LoginData {
   String get message => throw _privateConstructorUsedError;
-  bool get isSignup => throw _privateConstructorUsedError;
+  bool get hasProfile => throw _privateConstructorUsedError;
 
   /// Serializes this LoginData to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -376,7 +376,7 @@ abstract class $LoginDataCopyWith<$Res> {
   factory $LoginDataCopyWith(LoginData value, $Res Function(LoginData) then) =
       _$LoginDataCopyWithImpl<$Res, LoginData>;
   @useResult
-  $Res call({String message, bool isSignup});
+  $Res call({String message, bool hasProfile});
 }
 
 /// @nodoc
@@ -395,16 +395,16 @@ class _$LoginDataCopyWithImpl<$Res, $Val extends LoginData>
   @override
   $Res call({
     Object? message = null,
-    Object? isSignup = null,
+    Object? hasProfile = null,
   }) {
     return _then(_value.copyWith(
       message: null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
               as String,
-      isSignup: null == isSignup
-          ? _value.isSignup
-          : isSignup // ignore: cast_nullable_to_non_nullable
+      hasProfile: null == hasProfile
+          ? _value.hasProfile
+          : hasProfile // ignore: cast_nullable_to_non_nullable
               as bool,
     ) as $Val);
   }
@@ -418,7 +418,7 @@ abstract class _$$LoginDataImplCopyWith<$Res>
       __$$LoginDataImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String message, bool isSignup});
+  $Res call({String message, bool hasProfile});
 }
 
 /// @nodoc
@@ -435,16 +435,16 @@ class __$$LoginDataImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? message = null,
-    Object? isSignup = null,
+    Object? hasProfile = null,
   }) {
     return _then(_$LoginDataImpl(
       message: null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
               as String,
-      isSignup: null == isSignup
-          ? _value.isSignup
-          : isSignup // ignore: cast_nullable_to_non_nullable
+      hasProfile: null == hasProfile
+          ? _value.hasProfile
+          : hasProfile // ignore: cast_nullable_to_non_nullable
               as bool,
     ));
   }
@@ -453,7 +453,7 @@ class __$$LoginDataImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$LoginDataImpl implements _LoginData {
-  const _$LoginDataImpl({required this.message, required this.isSignup});
+  const _$LoginDataImpl({required this.message, required this.hasProfile});
 
   factory _$LoginDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$LoginDataImplFromJson(json);
@@ -461,11 +461,11 @@ class _$LoginDataImpl implements _LoginData {
   @override
   final String message;
   @override
-  final bool isSignup;
+  final bool hasProfile;
 
   @override
   String toString() {
-    return 'LoginData(message: $message, isSignup: $isSignup)';
+    return 'LoginData(message: $message, hasProfile: $hasProfile)';
   }
 
   @override
@@ -474,13 +474,13 @@ class _$LoginDataImpl implements _LoginData {
         (other.runtimeType == runtimeType &&
             other is _$LoginDataImpl &&
             (identical(other.message, message) || other.message == message) &&
-            (identical(other.isSignup, isSignup) ||
-                other.isSignup == isSignup));
+            (identical(other.hasProfile, hasProfile) ||
+                other.hasProfile == hasProfile));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, message, isSignup);
+  int get hashCode => Object.hash(runtimeType, message, hasProfile);
 
   /// Create a copy of LoginData
   /// with the given fields replaced by the non-null parameter values.
@@ -501,7 +501,7 @@ class _$LoginDataImpl implements _LoginData {
 abstract class _LoginData implements LoginData {
   const factory _LoginData(
       {required final String message,
-      required final bool isSignup}) = _$LoginDataImpl;
+      required final bool hasProfile}) = _$LoginDataImpl;
 
   factory _LoginData.fromJson(Map<String, dynamic> json) =
       _$LoginDataImpl.fromJson;
@@ -509,7 +509,7 @@ abstract class _LoginData implements LoginData {
   @override
   String get message;
   @override
-  bool get isSignup;
+  bool get hasProfile;
 
   /// Create a copy of LoginData
   /// with the given fields replaced by the non-null parameter values.
