@@ -56,7 +56,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     ]).animate(_controller);
 
     _logoSlideAnimation =
-        Tween<Offset>(begin: Offset.zero, end: const Offset(-0.4, 0)).animate(
+        Tween<Offset>(begin: Offset.zero, end: const Offset(-0.6, 0)).animate(
             CurvedAnimation(
                 parent: _controller,
                 curve: const Interval(0.3, 0.5, curve: Curves.easeInOut)));
@@ -193,8 +193,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                     opacity: _logoFadeAnimation,
                     child: Image.asset(
                       'assets/icons/logo.png',
-                      width: 100,
-                      height: 100,
+                      width: 60,
+                      height: 60,
                     ),
                   ),
                 ),
