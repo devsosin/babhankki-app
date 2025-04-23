@@ -66,9 +66,14 @@ class ProfileService {
       if (response.statusCode == 200) {
         return true;
       } else {
+        throw Exception(
+            'Failed to connect to server: ${response.statusMessage}');
+      }
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 400) {
+        // 중복 닉네임 Duplicated
         return false;
       }
-    } catch (e) {
       throw Exception('Failed to connect to server: $e');
     }
   }
