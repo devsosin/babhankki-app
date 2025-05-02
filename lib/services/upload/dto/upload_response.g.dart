@@ -8,15 +8,26 @@ part of 'upload_response.dart';
 
 _$UploadResponseImpl _$$UploadResponseImplFromJson(Map<String, dynamic> json) =>
     _$UploadResponseImpl(
-      presignedUrls: (json['data'] as List<dynamic>)
-          .map((e) => PresignedUrl.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      data: PresignedImage.fromJson(json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$UploadResponseImplToJson(
         _$UploadResponseImpl instance) =>
     <String, dynamic>{
-      'data': instance.presignedUrls.map((e) => e.toJson()).toList(),
+      'data': instance.data.toJson(),
+    };
+
+_$PresignedImageImpl _$$PresignedImageImplFromJson(Map<String, dynamic> json) =>
+    _$PresignedImageImpl(
+      presignedUrls: (json['presigned_urls'] as List<dynamic>)
+          .map((e) => PresignedUrl.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$$PresignedImageImplToJson(
+        _$PresignedImageImpl instance) =>
+    <String, dynamic>{
+      'presigned_urls': instance.presignedUrls.map((e) => e.toJson()).toList(),
     };
 
 _$PresignedUrlImpl _$$PresignedUrlImplFromJson(Map<String, dynamic> json) =>

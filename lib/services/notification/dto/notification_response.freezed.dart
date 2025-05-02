@@ -20,8 +20,7 @@ NotificationResponse _$NotificationResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$NotificationResponse {
-  @JsonKey(name: 'data')
-  List<Notification> get notifications => throw _privateConstructorUsedError;
+  NotificationData get data => throw _privateConstructorUsedError;
 
   /// Serializes this NotificationResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -39,7 +38,9 @@ abstract class $NotificationResponseCopyWith<$Res> {
           $Res Function(NotificationResponse) then) =
       _$NotificationResponseCopyWithImpl<$Res, NotificationResponse>;
   @useResult
-  $Res call({@JsonKey(name: 'data') List<Notification> notifications});
+  $Res call({NotificationData data});
+
+  $NotificationDataCopyWith<$Res> get data;
 }
 
 /// @nodoc
@@ -58,14 +59,24 @@ class _$NotificationResponseCopyWithImpl<$Res,
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? notifications = null,
+    Object? data = null,
   }) {
     return _then(_value.copyWith(
-      notifications: null == notifications
-          ? _value.notifications
-          : notifications // ignore: cast_nullable_to_non_nullable
-              as List<Notification>,
+      data: null == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as NotificationData,
     ) as $Val);
+  }
+
+  /// Create a copy of NotificationResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $NotificationDataCopyWith<$Res> get data {
+    return $NotificationDataCopyWith<$Res>(_value.data, (value) {
+      return _then(_value.copyWith(data: value) as $Val);
+    });
   }
 }
 
@@ -77,7 +88,10 @@ abstract class _$$NotificationResponseImplCopyWith<$Res>
       __$$NotificationResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({@JsonKey(name: 'data') List<Notification> notifications});
+  $Res call({NotificationData data});
+
+  @override
+  $NotificationDataCopyWith<$Res> get data;
 }
 
 /// @nodoc
@@ -93,13 +107,13 @@ class __$$NotificationResponseImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? notifications = null,
+    Object? data = null,
   }) {
     return _then(_$NotificationResponseImpl(
-      notifications: null == notifications
-          ? _value._notifications
-          : notifications // ignore: cast_nullable_to_non_nullable
-              as List<Notification>,
+      data: null == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as NotificationData,
     ));
   }
 }
@@ -107,25 +121,17 @@ class __$$NotificationResponseImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$NotificationResponseImpl implements _NotificationResponse {
-  const _$NotificationResponseImpl(
-      {@JsonKey(name: 'data') required final List<Notification> notifications})
-      : _notifications = notifications;
+  const _$NotificationResponseImpl({required this.data});
 
   factory _$NotificationResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$NotificationResponseImplFromJson(json);
 
-  final List<Notification> _notifications;
   @override
-  @JsonKey(name: 'data')
-  List<Notification> get notifications {
-    if (_notifications is EqualUnmodifiableListView) return _notifications;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_notifications);
-  }
+  final NotificationData data;
 
   @override
   String toString() {
-    return 'NotificationResponse(notifications: $notifications)';
+    return 'NotificationResponse(data: $data)';
   }
 
   @override
@@ -133,14 +139,12 @@ class _$NotificationResponseImpl implements _NotificationResponse {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$NotificationResponseImpl &&
-            const DeepCollectionEquality()
-                .equals(other._notifications, _notifications));
+            (identical(other.data, data) || other.data == data));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(_notifications));
+  int get hashCode => Object.hash(runtimeType, data);
 
   /// Create a copy of NotificationResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -161,17 +165,14 @@ class _$NotificationResponseImpl implements _NotificationResponse {
 }
 
 abstract class _NotificationResponse implements NotificationResponse {
-  const factory _NotificationResponse(
-          {@JsonKey(name: 'data')
-          required final List<Notification> notifications}) =
+  const factory _NotificationResponse({required final NotificationData data}) =
       _$NotificationResponseImpl;
 
   factory _NotificationResponse.fromJson(Map<String, dynamic> json) =
       _$NotificationResponseImpl.fromJson;
 
   @override
-  @JsonKey(name: 'data')
-  List<Notification> get notifications;
+  NotificationData get data;
 
   /// Create a copy of NotificationResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -181,6 +182,167 @@ abstract class _NotificationResponse implements NotificationResponse {
       get copyWith => throw _privateConstructorUsedError;
 }
 
+NotificationData _$NotificationDataFromJson(Map<String, dynamic> json) {
+  return _NotificationData.fromJson(json);
+}
+
+/// @nodoc
+mixin _$NotificationData {
+  List<Notification> get notifications => throw _privateConstructorUsedError;
+
+  /// Serializes this NotificationData to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of NotificationData
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $NotificationDataCopyWith<NotificationData> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $NotificationDataCopyWith<$Res> {
+  factory $NotificationDataCopyWith(
+          NotificationData value, $Res Function(NotificationData) then) =
+      _$NotificationDataCopyWithImpl<$Res, NotificationData>;
+  @useResult
+  $Res call({List<Notification> notifications});
+}
+
+/// @nodoc
+class _$NotificationDataCopyWithImpl<$Res, $Val extends NotificationData>
+    implements $NotificationDataCopyWith<$Res> {
+  _$NotificationDataCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of NotificationData
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? notifications = null,
+  }) {
+    return _then(_value.copyWith(
+      notifications: null == notifications
+          ? _value.notifications
+          : notifications // ignore: cast_nullable_to_non_nullable
+              as List<Notification>,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$NotificationDataImplCopyWith<$Res>
+    implements $NotificationDataCopyWith<$Res> {
+  factory _$$NotificationDataImplCopyWith(_$NotificationDataImpl value,
+          $Res Function(_$NotificationDataImpl) then) =
+      __$$NotificationDataImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<Notification> notifications});
+}
+
+/// @nodoc
+class __$$NotificationDataImplCopyWithImpl<$Res>
+    extends _$NotificationDataCopyWithImpl<$Res, _$NotificationDataImpl>
+    implements _$$NotificationDataImplCopyWith<$Res> {
+  __$$NotificationDataImplCopyWithImpl(_$NotificationDataImpl _value,
+      $Res Function(_$NotificationDataImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of NotificationData
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? notifications = null,
+  }) {
+    return _then(_$NotificationDataImpl(
+      notifications: null == notifications
+          ? _value._notifications
+          : notifications // ignore: cast_nullable_to_non_nullable
+              as List<Notification>,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$NotificationDataImpl implements _NotificationData {
+  const _$NotificationDataImpl(
+      {required final List<Notification> notifications})
+      : _notifications = notifications;
+
+  factory _$NotificationDataImpl.fromJson(Map<String, dynamic> json) =>
+      _$$NotificationDataImplFromJson(json);
+
+  final List<Notification> _notifications;
+  @override
+  List<Notification> get notifications {
+    if (_notifications is EqualUnmodifiableListView) return _notifications;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_notifications);
+  }
+
+  @override
+  String toString() {
+    return 'NotificationData(notifications: $notifications)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$NotificationDataImpl &&
+            const DeepCollectionEquality()
+                .equals(other._notifications, _notifications));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType, const DeepCollectionEquality().hash(_notifications));
+
+  /// Create a copy of NotificationData
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$NotificationDataImplCopyWith<_$NotificationDataImpl> get copyWith =>
+      __$$NotificationDataImplCopyWithImpl<_$NotificationDataImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$NotificationDataImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _NotificationData implements NotificationData {
+  const factory _NotificationData(
+          {required final List<Notification> notifications}) =
+      _$NotificationDataImpl;
+
+  factory _NotificationData.fromJson(Map<String, dynamic> json) =
+      _$NotificationDataImpl.fromJson;
+
+  @override
+  List<Notification> get notifications;
+
+  /// Create a copy of NotificationData
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$NotificationDataImplCopyWith<_$NotificationDataImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 Notification _$NotificationFromJson(Map<String, dynamic> json) {
   return _Notification.fromJson(json);
 }
@@ -188,7 +350,7 @@ Notification _$NotificationFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$Notification {
   int get id => throw _privateConstructorUsedError;
-  String get notiType => throw _privateConstructorUsedError;
+  String get notiType => throw _privateConstructorUsedError; // title 추가
   String get content => throw _privateConstructorUsedError;
   String get link => throw _privateConstructorUsedError;
   String? get imageKey => throw _privateConstructorUsedError;
@@ -368,6 +530,7 @@ class _$NotificationImpl implements _Notification {
   final int id;
   @override
   final String notiType;
+// title 추가
   @override
   final String content;
   @override
@@ -438,7 +601,7 @@ abstract class _Notification implements Notification {
   @override
   int get id;
   @override
-  String get notiType;
+  String get notiType; // title 추가
   @override
   String get content;
   @override

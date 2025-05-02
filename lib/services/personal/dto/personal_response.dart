@@ -6,11 +6,21 @@ part 'personal_response.g.dart';
 @freezed
 class PersonalResponse with _$PersonalResponse {
   factory PersonalResponse({
-    @JsonKey(name: 'data') required List<Question> questions,
+    required QuestionData data,
   }) = _PersonalResponse;
 
   factory PersonalResponse.fromJson(Map<String, dynamic> json) =>
       _$PersonalResponseFromJson(json);
+}
+
+@freezed
+class QuestionData with _$QuestionData {
+  factory QuestionData({
+    required List<Question> questions,
+  }) = _QuestionData;
+
+  factory QuestionData.fromJson(Map<String, dynamic> json) =>
+      _$QuestionDataFromJson(json);
 }
 
 @freezed

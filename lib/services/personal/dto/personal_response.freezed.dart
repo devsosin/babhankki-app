@@ -20,8 +20,7 @@ PersonalResponse _$PersonalResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$PersonalResponse {
-  @JsonKey(name: 'data')
-  List<Question> get questions => throw _privateConstructorUsedError;
+  QuestionData get data => throw _privateConstructorUsedError;
 
   /// Serializes this PersonalResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -39,7 +38,9 @@ abstract class $PersonalResponseCopyWith<$Res> {
           PersonalResponse value, $Res Function(PersonalResponse) then) =
       _$PersonalResponseCopyWithImpl<$Res, PersonalResponse>;
   @useResult
-  $Res call({@JsonKey(name: 'data') List<Question> questions});
+  $Res call({QuestionData data});
+
+  $QuestionDataCopyWith<$Res> get data;
 }
 
 /// @nodoc
@@ -57,14 +58,24 @@ class _$PersonalResponseCopyWithImpl<$Res, $Val extends PersonalResponse>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? questions = null,
+    Object? data = null,
   }) {
     return _then(_value.copyWith(
-      questions: null == questions
-          ? _value.questions
-          : questions // ignore: cast_nullable_to_non_nullable
-              as List<Question>,
+      data: null == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as QuestionData,
     ) as $Val);
+  }
+
+  /// Create a copy of PersonalResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $QuestionDataCopyWith<$Res> get data {
+    return $QuestionDataCopyWith<$Res>(_value.data, (value) {
+      return _then(_value.copyWith(data: value) as $Val);
+    });
   }
 }
 
@@ -76,7 +87,10 @@ abstract class _$$PersonalResponseImplCopyWith<$Res>
       __$$PersonalResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({@JsonKey(name: 'data') List<Question> questions});
+  $Res call({QuestionData data});
+
+  @override
+  $QuestionDataCopyWith<$Res> get data;
 }
 
 /// @nodoc
@@ -92,13 +106,13 @@ class __$$PersonalResponseImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? questions = null,
+    Object? data = null,
   }) {
     return _then(_$PersonalResponseImpl(
-      questions: null == questions
-          ? _value._questions
-          : questions // ignore: cast_nullable_to_non_nullable
-              as List<Question>,
+      data: null == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as QuestionData,
     ));
   }
 }
@@ -106,25 +120,17 @@ class __$$PersonalResponseImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$PersonalResponseImpl implements _PersonalResponse {
-  _$PersonalResponseImpl(
-      {@JsonKey(name: 'data') required final List<Question> questions})
-      : _questions = questions;
+  _$PersonalResponseImpl({required this.data});
 
   factory _$PersonalResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$PersonalResponseImplFromJson(json);
 
-  final List<Question> _questions;
   @override
-  @JsonKey(name: 'data')
-  List<Question> get questions {
-    if (_questions is EqualUnmodifiableListView) return _questions;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_questions);
-  }
+  final QuestionData data;
 
   @override
   String toString() {
-    return 'PersonalResponse(questions: $questions)';
+    return 'PersonalResponse(data: $data)';
   }
 
   @override
@@ -132,14 +138,12 @@ class _$PersonalResponseImpl implements _PersonalResponse {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$PersonalResponseImpl &&
-            const DeepCollectionEquality()
-                .equals(other._questions, _questions));
+            (identical(other.data, data) || other.data == data));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_questions));
+  int get hashCode => Object.hash(runtimeType, data);
 
   /// Create a copy of PersonalResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -159,22 +163,178 @@ class _$PersonalResponseImpl implements _PersonalResponse {
 }
 
 abstract class _PersonalResponse implements PersonalResponse {
-  factory _PersonalResponse(
-          {@JsonKey(name: 'data') required final List<Question> questions}) =
+  factory _PersonalResponse({required final QuestionData data}) =
       _$PersonalResponseImpl;
 
   factory _PersonalResponse.fromJson(Map<String, dynamic> json) =
       _$PersonalResponseImpl.fromJson;
 
   @override
-  @JsonKey(name: 'data')
-  List<Question> get questions;
+  QuestionData get data;
 
   /// Create a copy of PersonalResponse
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$PersonalResponseImplCopyWith<_$PersonalResponseImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+QuestionData _$QuestionDataFromJson(Map<String, dynamic> json) {
+  return _QuestionData.fromJson(json);
+}
+
+/// @nodoc
+mixin _$QuestionData {
+  List<Question> get questions => throw _privateConstructorUsedError;
+
+  /// Serializes this QuestionData to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of QuestionData
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $QuestionDataCopyWith<QuestionData> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $QuestionDataCopyWith<$Res> {
+  factory $QuestionDataCopyWith(
+          QuestionData value, $Res Function(QuestionData) then) =
+      _$QuestionDataCopyWithImpl<$Res, QuestionData>;
+  @useResult
+  $Res call({List<Question> questions});
+}
+
+/// @nodoc
+class _$QuestionDataCopyWithImpl<$Res, $Val extends QuestionData>
+    implements $QuestionDataCopyWith<$Res> {
+  _$QuestionDataCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of QuestionData
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? questions = null,
+  }) {
+    return _then(_value.copyWith(
+      questions: null == questions
+          ? _value.questions
+          : questions // ignore: cast_nullable_to_non_nullable
+              as List<Question>,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$QuestionDataImplCopyWith<$Res>
+    implements $QuestionDataCopyWith<$Res> {
+  factory _$$QuestionDataImplCopyWith(
+          _$QuestionDataImpl value, $Res Function(_$QuestionDataImpl) then) =
+      __$$QuestionDataImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<Question> questions});
+}
+
+/// @nodoc
+class __$$QuestionDataImplCopyWithImpl<$Res>
+    extends _$QuestionDataCopyWithImpl<$Res, _$QuestionDataImpl>
+    implements _$$QuestionDataImplCopyWith<$Res> {
+  __$$QuestionDataImplCopyWithImpl(
+      _$QuestionDataImpl _value, $Res Function(_$QuestionDataImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of QuestionData
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? questions = null,
+  }) {
+    return _then(_$QuestionDataImpl(
+      questions: null == questions
+          ? _value._questions
+          : questions // ignore: cast_nullable_to_non_nullable
+              as List<Question>,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$QuestionDataImpl implements _QuestionData {
+  _$QuestionDataImpl({required final List<Question> questions})
+      : _questions = questions;
+
+  factory _$QuestionDataImpl.fromJson(Map<String, dynamic> json) =>
+      _$$QuestionDataImplFromJson(json);
+
+  final List<Question> _questions;
+  @override
+  List<Question> get questions {
+    if (_questions is EqualUnmodifiableListView) return _questions;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_questions);
+  }
+
+  @override
+  String toString() {
+    return 'QuestionData(questions: $questions)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$QuestionDataImpl &&
+            const DeepCollectionEquality()
+                .equals(other._questions, _questions));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_questions));
+
+  /// Create a copy of QuestionData
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$QuestionDataImplCopyWith<_$QuestionDataImpl> get copyWith =>
+      __$$QuestionDataImplCopyWithImpl<_$QuestionDataImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$QuestionDataImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _QuestionData implements QuestionData {
+  factory _QuestionData({required final List<Question> questions}) =
+      _$QuestionDataImpl;
+
+  factory _QuestionData.fromJson(Map<String, dynamic> json) =
+      _$QuestionDataImpl.fromJson;
+
+  @override
+  List<Question> get questions;
+
+  /// Create a copy of QuestionData
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$QuestionDataImplCopyWith<_$QuestionDataImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 

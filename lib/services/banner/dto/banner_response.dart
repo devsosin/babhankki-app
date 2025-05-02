@@ -6,11 +6,21 @@ part 'banner_response.g.dart';
 @freezed
 class BannerResponse with _$BannerResponse {
   factory BannerResponse({
-    @JsonKey(name: 'data') required List<Banner> banners,
+    required BannerData data,
   }) = _BannerResponse;
 
   factory BannerResponse.fromJson(Map<String, dynamic> json) =>
       _$BannerResponseFromJson(json);
+}
+
+@freezed
+class BannerData with _$BannerData {
+  factory BannerData({
+    required List<Banner> banners,
+  }) = _BannerData;
+
+  factory BannerData.fromJson(Map<String, dynamic> json) =>
+      _$BannerDataFromJson(json);
 }
 
 @freezed

@@ -6,11 +6,21 @@ part 'interest_response.g.dart';
 @freezed
 class InterestResponse with _$InterestResponse {
   factory InterestResponse({
-    @JsonKey(name: 'data') required List<InterestCategory> categories,
+    required InterestData data,
   }) = _InterestResponse;
 
   factory InterestResponse.fromJson(Map<String, dynamic> json) =>
       _$InterestResponseFromJson(json);
+}
+
+@freezed
+class InterestData with _$InterestData {
+  factory InterestData({
+    required List<InterestCategory> interests,
+  }) = _InterestData;
+
+  factory InterestData.fromJson(Map<String, dynamic> json) =>
+      _$InterestDataFromJson(json);
 }
 
 @freezed

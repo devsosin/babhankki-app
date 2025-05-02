@@ -9,15 +9,25 @@ part of 'interest_response.dart';
 _$InterestResponseImpl _$$InterestResponseImplFromJson(
         Map<String, dynamic> json) =>
     _$InterestResponseImpl(
-      categories: (json['data'] as List<dynamic>)
-          .map((e) => InterestCategory.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      data: InterestData.fromJson(json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$InterestResponseImplToJson(
         _$InterestResponseImpl instance) =>
     <String, dynamic>{
-      'data': instance.categories.map((e) => e.toJson()).toList(),
+      'data': instance.data.toJson(),
+    };
+
+_$InterestDataImpl _$$InterestDataImplFromJson(Map<String, dynamic> json) =>
+    _$InterestDataImpl(
+      interests: (json['interests'] as List<dynamic>)
+          .map((e) => InterestCategory.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$$InterestDataImplToJson(_$InterestDataImpl instance) =>
+    <String, dynamic>{
+      'interests': instance.interests.map((e) => e.toJson()).toList(),
     };
 
 _$InterestCategoryImpl _$$InterestCategoryImplFromJson(
