@@ -12,6 +12,9 @@ class LoginRequest with _$LoginRequest {
     String? email,
     String? phone,
     String? accessToken,
+    String? name,
+    String? birth,
+    bool? gender,
   }) = _LoginRequest;
 
   factory LoginRequest.fromJson(Map<String, dynamic> json) =>

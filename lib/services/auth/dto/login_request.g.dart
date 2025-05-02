@@ -14,6 +14,9 @@ _$LoginRequestImpl _$$LoginRequestImplFromJson(Map<String, dynamic> json) =>
       email: json['email'] as String?,
       phone: json['phone'] as String?,
       accessToken: json['access_token'] as String?,
+      name: json['name'] as String?,
+      birth: json['birth'] as String?,
+      gender: json['gender'] as bool?,
     );
 
 Map<String, dynamic> _$$LoginRequestImplToJson(_$LoginRequestImpl instance) =>
@@ -24,4 +27,7 @@ Map<String, dynamic> _$$LoginRequestImplToJson(_$LoginRequestImpl instance) =>
       'email': instance.email,
       'phone': instance.phone,
       'access_token': instance.accessToken,
+      'name': instance.name,
+      'birth': instance.birth,
+      'gender': instance.gender,
     };

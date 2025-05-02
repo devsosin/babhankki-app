@@ -26,6 +26,9 @@ mixin _$LoginRequest {
   String? get email => throw _privateConstructorUsedError;
   String? get phone => throw _privateConstructorUsedError;
   String? get accessToken => throw _privateConstructorUsedError;
+  String? get name => throw _privateConstructorUsedError;
+  String? get birth => throw _privateConstructorUsedError;
+  bool? get gender => throw _privateConstructorUsedError;
 
   /// Serializes this LoginRequest to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -49,7 +52,10 @@ abstract class $LoginRequestCopyWith<$Res> {
       String loginType,
       String? email,
       String? phone,
-      String? accessToken});
+      String? accessToken,
+      String? name,
+      String? birth,
+      bool? gender});
 }
 
 /// @nodoc
@@ -73,6 +79,9 @@ class _$LoginRequestCopyWithImpl<$Res, $Val extends LoginRequest>
     Object? email = freezed,
     Object? phone = freezed,
     Object? accessToken = freezed,
+    Object? name = freezed,
+    Object? birth = freezed,
+    Object? gender = freezed,
   }) {
     return _then(_value.copyWith(
       username: null == username
@@ -99,6 +108,18 @@ class _$LoginRequestCopyWithImpl<$Res, $Val extends LoginRequest>
           ? _value.accessToken
           : accessToken // ignore: cast_nullable_to_non_nullable
               as String?,
+      name: freezed == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      birth: freezed == birth
+          ? _value.birth
+          : birth // ignore: cast_nullable_to_non_nullable
+              as String?,
+      gender: freezed == gender
+          ? _value.gender
+          : gender // ignore: cast_nullable_to_non_nullable
+              as bool?,
     ) as $Val);
   }
 }
@@ -117,7 +138,10 @@ abstract class _$$LoginRequestImplCopyWith<$Res>
       String loginType,
       String? email,
       String? phone,
-      String? accessToken});
+      String? accessToken,
+      String? name,
+      String? birth,
+      bool? gender});
 }
 
 /// @nodoc
@@ -139,6 +163,9 @@ class __$$LoginRequestImplCopyWithImpl<$Res>
     Object? email = freezed,
     Object? phone = freezed,
     Object? accessToken = freezed,
+    Object? name = freezed,
+    Object? birth = freezed,
+    Object? gender = freezed,
   }) {
     return _then(_$LoginRequestImpl(
       username: null == username
@@ -165,6 +192,18 @@ class __$$LoginRequestImplCopyWithImpl<$Res>
           ? _value.accessToken
           : accessToken // ignore: cast_nullable_to_non_nullable
               as String?,
+      name: freezed == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      birth: freezed == birth
+          ? _value.birth
+          : birth // ignore: cast_nullable_to_non_nullable
+              as String?,
+      gender: freezed == gender
+          ? _value.gender
+          : gender // ignore: cast_nullable_to_non_nullable
+              as bool?,
     ));
   }
 }
@@ -178,7 +217,10 @@ class _$LoginRequestImpl implements _LoginRequest {
       required this.loginType,
       this.email,
       this.phone,
-      this.accessToken});
+      this.accessToken,
+      this.name,
+      this.birth,
+      this.gender});
 
   factory _$LoginRequestImpl.fromJson(Map<String, dynamic> json) =>
       _$$LoginRequestImplFromJson(json);
@@ -195,10 +237,16 @@ class _$LoginRequestImpl implements _LoginRequest {
   final String? phone;
   @override
   final String? accessToken;
+  @override
+  final String? name;
+  @override
+  final String? birth;
+  @override
+  final bool? gender;
 
   @override
   String toString() {
-    return 'LoginRequest(username: $username, password: $password, loginType: $loginType, email: $email, phone: $phone, accessToken: $accessToken)';
+    return 'LoginRequest(username: $username, password: $password, loginType: $loginType, email: $email, phone: $phone, accessToken: $accessToken, name: $name, birth: $birth, gender: $gender)';
   }
 
   @override
@@ -215,13 +263,16 @@ class _$LoginRequestImpl implements _LoginRequest {
             (identical(other.email, email) || other.email == email) &&
             (identical(other.phone, phone) || other.phone == phone) &&
             (identical(other.accessToken, accessToken) ||
-                other.accessToken == accessToken));
+                other.accessToken == accessToken) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.birth, birth) || other.birth == birth) &&
+            (identical(other.gender, gender) || other.gender == gender));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, username, password, loginType, email, phone, accessToken);
+  int get hashCode => Object.hash(runtimeType, username, password, loginType,
+      email, phone, accessToken, name, birth, gender);
 
   /// Create a copy of LoginRequest
   /// with the given fields replaced by the non-null parameter values.
@@ -246,7 +297,10 @@ abstract class _LoginRequest implements LoginRequest {
       required final String loginType,
       final String? email,
       final String? phone,
-      final String? accessToken}) = _$LoginRequestImpl;
+      final String? accessToken,
+      final String? name,
+      final String? birth,
+      final bool? gender}) = _$LoginRequestImpl;
 
   factory _LoginRequest.fromJson(Map<String, dynamic> json) =
       _$LoginRequestImpl.fromJson;
@@ -263,6 +317,12 @@ abstract class _LoginRequest implements LoginRequest {
   String? get phone;
   @override
   String? get accessToken;
+  @override
+  String? get name;
+  @override
+  String? get birth;
+  @override
+  bool? get gender;
 
   /// Create a copy of LoginRequest
   /// with the given fields replaced by the non-null parameter values.

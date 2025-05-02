@@ -82,7 +82,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           email: userData['email'] ?? '',
           phone: userData['phone'] ?? '',
           accessToken: userData['accessToken'] ?? '',
+          name: userData['name'] ?? '',
+          birth: userData['birth'] ?? '',
+          gender: userData['gender'] ?? '', // print
         );
+
+        print('🔄 회원가입/로그인 요청: $request');
 
         print('🔄 서버 회원가입/로그인 시작');
         final response = await _authService?.login(request);
