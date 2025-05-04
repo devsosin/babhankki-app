@@ -9,15 +9,25 @@ part of 'personal_response.dart';
 _$PersonalResponseImpl _$$PersonalResponseImplFromJson(
         Map<String, dynamic> json) =>
     _$PersonalResponseImpl(
-      questions: (json['data'] as List<dynamic>)
-          .map((e) => Question.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      data: QuestionData.fromJson(json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$PersonalResponseImplToJson(
         _$PersonalResponseImpl instance) =>
     <String, dynamic>{
-      'data': instance.questions.map((e) => e.toJson()).toList(),
+      'data': instance.data.toJson(),
+    };
+
+_$QuestionDataImpl _$$QuestionDataImplFromJson(Map<String, dynamic> json) =>
+    _$QuestionDataImpl(
+      questions: (json['questions'] as List<dynamic>)
+          .map((e) => Question.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$$QuestionDataImplToJson(_$QuestionDataImpl instance) =>
+    <String, dynamic>{
+      'questions': instance.questions.map((e) => e.toJson()).toList(),
     };
 
 _$QuestionImpl _$$QuestionImplFromJson(Map<String, dynamic> json) =>

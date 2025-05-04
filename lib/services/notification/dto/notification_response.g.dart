@@ -9,15 +9,27 @@ part of 'notification_response.dart';
 _$NotificationResponseImpl _$$NotificationResponseImplFromJson(
         Map<String, dynamic> json) =>
     _$NotificationResponseImpl(
-      notifications: (json['data'] as List<dynamic>)
-          .map((e) => Notification.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      data: NotificationData.fromJson(json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$NotificationResponseImplToJson(
         _$NotificationResponseImpl instance) =>
     <String, dynamic>{
-      'data': instance.notifications.map((e) => e.toJson()).toList(),
+      'data': instance.data.toJson(),
+    };
+
+_$NotificationDataImpl _$$NotificationDataImplFromJson(
+        Map<String, dynamic> json) =>
+    _$NotificationDataImpl(
+      notifications: (json['notifications'] as List<dynamic>)
+          .map((e) => Notification.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$$NotificationDataImplToJson(
+        _$NotificationDataImpl instance) =>
+    <String, dynamic>{
+      'notifications': instance.notifications.map((e) => e.toJson()).toList(),
     };
 
 _$NotificationImpl _$$NotificationImplFromJson(Map<String, dynamic> json) =>

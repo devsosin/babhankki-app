@@ -20,8 +20,7 @@ UploadResponse _$UploadResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$UploadResponse {
-  @JsonKey(name: 'data')
-  List<PresignedUrl> get presignedUrls => throw _privateConstructorUsedError;
+  PresignedImage get data => throw _privateConstructorUsedError;
 
   /// Serializes this UploadResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -39,7 +38,9 @@ abstract class $UploadResponseCopyWith<$Res> {
           UploadResponse value, $Res Function(UploadResponse) then) =
       _$UploadResponseCopyWithImpl<$Res, UploadResponse>;
   @useResult
-  $Res call({@JsonKey(name: 'data') List<PresignedUrl> presignedUrls});
+  $Res call({PresignedImage data});
+
+  $PresignedImageCopyWith<$Res> get data;
 }
 
 /// @nodoc
@@ -57,14 +58,24 @@ class _$UploadResponseCopyWithImpl<$Res, $Val extends UploadResponse>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? presignedUrls = null,
+    Object? data = null,
   }) {
     return _then(_value.copyWith(
-      presignedUrls: null == presignedUrls
-          ? _value.presignedUrls
-          : presignedUrls // ignore: cast_nullable_to_non_nullable
-              as List<PresignedUrl>,
+      data: null == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as PresignedImage,
     ) as $Val);
+  }
+
+  /// Create a copy of UploadResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $PresignedImageCopyWith<$Res> get data {
+    return $PresignedImageCopyWith<$Res>(_value.data, (value) {
+      return _then(_value.copyWith(data: value) as $Val);
+    });
   }
 }
 
@@ -76,7 +87,10 @@ abstract class _$$UploadResponseImplCopyWith<$Res>
       __$$UploadResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({@JsonKey(name: 'data') List<PresignedUrl> presignedUrls});
+  $Res call({PresignedImage data});
+
+  @override
+  $PresignedImageCopyWith<$Res> get data;
 }
 
 /// @nodoc
@@ -92,13 +106,13 @@ class __$$UploadResponseImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? presignedUrls = null,
+    Object? data = null,
   }) {
     return _then(_$UploadResponseImpl(
-      presignedUrls: null == presignedUrls
-          ? _value._presignedUrls
-          : presignedUrls // ignore: cast_nullable_to_non_nullable
-              as List<PresignedUrl>,
+      data: null == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as PresignedImage,
     ));
   }
 }
@@ -106,25 +120,17 @@ class __$$UploadResponseImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$UploadResponseImpl implements _UploadResponse {
-  const _$UploadResponseImpl(
-      {@JsonKey(name: 'data') required final List<PresignedUrl> presignedUrls})
-      : _presignedUrls = presignedUrls;
+  const _$UploadResponseImpl({required this.data});
 
   factory _$UploadResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$UploadResponseImplFromJson(json);
 
-  final List<PresignedUrl> _presignedUrls;
   @override
-  @JsonKey(name: 'data')
-  List<PresignedUrl> get presignedUrls {
-    if (_presignedUrls is EqualUnmodifiableListView) return _presignedUrls;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_presignedUrls);
-  }
+  final PresignedImage data;
 
   @override
   String toString() {
-    return 'UploadResponse(presignedUrls: $presignedUrls)';
+    return 'UploadResponse(data: $data)';
   }
 
   @override
@@ -132,14 +138,12 @@ class _$UploadResponseImpl implements _UploadResponse {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$UploadResponseImpl &&
-            const DeepCollectionEquality()
-                .equals(other._presignedUrls, _presignedUrls));
+            (identical(other.data, data) || other.data == data));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(_presignedUrls));
+  int get hashCode => Object.hash(runtimeType, data);
 
   /// Create a copy of UploadResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -159,22 +163,179 @@ class _$UploadResponseImpl implements _UploadResponse {
 }
 
 abstract class _UploadResponse implements UploadResponse {
-  const factory _UploadResponse(
-      {@JsonKey(name: 'data')
-      required final List<PresignedUrl> presignedUrls}) = _$UploadResponseImpl;
+  const factory _UploadResponse({required final PresignedImage data}) =
+      _$UploadResponseImpl;
 
   factory _UploadResponse.fromJson(Map<String, dynamic> json) =
       _$UploadResponseImpl.fromJson;
 
   @override
-  @JsonKey(name: 'data')
-  List<PresignedUrl> get presignedUrls;
+  PresignedImage get data;
 
   /// Create a copy of UploadResponse
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$UploadResponseImplCopyWith<_$UploadResponseImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+PresignedImage _$PresignedImageFromJson(Map<String, dynamic> json) {
+  return _PresignedImage.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PresignedImage {
+  List<PresignedUrl> get presignedUrls => throw _privateConstructorUsedError;
+
+  /// Serializes this PresignedImage to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of PresignedImage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $PresignedImageCopyWith<PresignedImage> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PresignedImageCopyWith<$Res> {
+  factory $PresignedImageCopyWith(
+          PresignedImage value, $Res Function(PresignedImage) then) =
+      _$PresignedImageCopyWithImpl<$Res, PresignedImage>;
+  @useResult
+  $Res call({List<PresignedUrl> presignedUrls});
+}
+
+/// @nodoc
+class _$PresignedImageCopyWithImpl<$Res, $Val extends PresignedImage>
+    implements $PresignedImageCopyWith<$Res> {
+  _$PresignedImageCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of PresignedImage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? presignedUrls = null,
+  }) {
+    return _then(_value.copyWith(
+      presignedUrls: null == presignedUrls
+          ? _value.presignedUrls
+          : presignedUrls // ignore: cast_nullable_to_non_nullable
+              as List<PresignedUrl>,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$PresignedImageImplCopyWith<$Res>
+    implements $PresignedImageCopyWith<$Res> {
+  factory _$$PresignedImageImplCopyWith(_$PresignedImageImpl value,
+          $Res Function(_$PresignedImageImpl) then) =
+      __$$PresignedImageImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<PresignedUrl> presignedUrls});
+}
+
+/// @nodoc
+class __$$PresignedImageImplCopyWithImpl<$Res>
+    extends _$PresignedImageCopyWithImpl<$Res, _$PresignedImageImpl>
+    implements _$$PresignedImageImplCopyWith<$Res> {
+  __$$PresignedImageImplCopyWithImpl(
+      _$PresignedImageImpl _value, $Res Function(_$PresignedImageImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of PresignedImage
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? presignedUrls = null,
+  }) {
+    return _then(_$PresignedImageImpl(
+      presignedUrls: null == presignedUrls
+          ? _value._presignedUrls
+          : presignedUrls // ignore: cast_nullable_to_non_nullable
+              as List<PresignedUrl>,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PresignedImageImpl implements _PresignedImage {
+  const _$PresignedImageImpl({required final List<PresignedUrl> presignedUrls})
+      : _presignedUrls = presignedUrls;
+
+  factory _$PresignedImageImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PresignedImageImplFromJson(json);
+
+  final List<PresignedUrl> _presignedUrls;
+  @override
+  List<PresignedUrl> get presignedUrls {
+    if (_presignedUrls is EqualUnmodifiableListView) return _presignedUrls;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_presignedUrls);
+  }
+
+  @override
+  String toString() {
+    return 'PresignedImage(presignedUrls: $presignedUrls)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PresignedImageImpl &&
+            const DeepCollectionEquality()
+                .equals(other._presignedUrls, _presignedUrls));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType, const DeepCollectionEquality().hash(_presignedUrls));
+
+  /// Create a copy of PresignedImage
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PresignedImageImplCopyWith<_$PresignedImageImpl> get copyWith =>
+      __$$PresignedImageImplCopyWithImpl<_$PresignedImageImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PresignedImageImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _PresignedImage implements PresignedImage {
+  const factory _PresignedImage(
+      {required final List<PresignedUrl> presignedUrls}) = _$PresignedImageImpl;
+
+  factory _PresignedImage.fromJson(Map<String, dynamic> json) =
+      _$PresignedImageImpl.fromJson;
+
+  @override
+  List<PresignedUrl> get presignedUrls;
+
+  /// Create a copy of PresignedImage
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$PresignedImageImplCopyWith<_$PresignedImageImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 

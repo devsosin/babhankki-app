@@ -51,7 +51,7 @@ class _SurveyPageState extends ConsumerState<SurveyPage> {
     final personalQuestionResponse =
         await personalService.getPersonalQuestions();
     setState(() {
-      personalQuestions = personalQuestionResponse.questions;
+      personalQuestions = personalQuestionResponse.data.questions;
     });
   }
 

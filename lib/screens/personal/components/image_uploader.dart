@@ -41,8 +41,9 @@ class _ImageUploaderState extends ConsumerState<ImageUploader> {
     final uploadResponse =
         await uploadService.uploadFile(UploadRequest(fileName: file.path));
 
-    if (uploadResponse.presignedUrls.isNotEmpty) {
-      final response = await Dio().put(uploadResponse.presignedUrls.first.url,
+    if (uploadResponse.data.presignedUrls.isNotEmpty) {
+      final response = await Dio().put(
+          uploadResponse.data.presignedUrls.first.url,
           data: await file.readAsBytes());
 
       print('ㅁ response: ${response.statusCode}');
@@ -53,7 +54,7 @@ class _ImageUploaderState extends ConsumerState<ImageUploader> {
           getFileSize(file);
           isLoading = false;
         });
-        widget.onUploaded(uploadResponse.presignedUrls.first.url
+        widget.onUploaded(uploadResponse.data.presignedUrls.first.url
             .split('/')
             .last
             .split('?')

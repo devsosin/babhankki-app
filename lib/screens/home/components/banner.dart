@@ -35,7 +35,7 @@ class _BannerWidgetState extends ConsumerState<BannerWidget> {
     final bannerService = ref.read(bannerServiceProvider);
     final bannerResponse = await bannerService.getBanner();
     setState(() {
-      banners = bannerResponse?.banners ?? [];
+      banners = bannerResponse?.data.banners ?? [];
       totalPages = banners?.length ?? 0;
     });
   }

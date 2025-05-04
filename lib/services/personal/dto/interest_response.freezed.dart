@@ -20,8 +20,7 @@ InterestResponse _$InterestResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$InterestResponse {
-  @JsonKey(name: 'data')
-  List<InterestCategory> get categories => throw _privateConstructorUsedError;
+  InterestData get data => throw _privateConstructorUsedError;
 
   /// Serializes this InterestResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -39,7 +38,9 @@ abstract class $InterestResponseCopyWith<$Res> {
           InterestResponse value, $Res Function(InterestResponse) then) =
       _$InterestResponseCopyWithImpl<$Res, InterestResponse>;
   @useResult
-  $Res call({@JsonKey(name: 'data') List<InterestCategory> categories});
+  $Res call({InterestData data});
+
+  $InterestDataCopyWith<$Res> get data;
 }
 
 /// @nodoc
@@ -57,14 +58,24 @@ class _$InterestResponseCopyWithImpl<$Res, $Val extends InterestResponse>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? categories = null,
+    Object? data = null,
   }) {
     return _then(_value.copyWith(
-      categories: null == categories
-          ? _value.categories
-          : categories // ignore: cast_nullable_to_non_nullable
-              as List<InterestCategory>,
+      data: null == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as InterestData,
     ) as $Val);
+  }
+
+  /// Create a copy of InterestResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $InterestDataCopyWith<$Res> get data {
+    return $InterestDataCopyWith<$Res>(_value.data, (value) {
+      return _then(_value.copyWith(data: value) as $Val);
+    });
   }
 }
 
@@ -76,7 +87,10 @@ abstract class _$$InterestResponseImplCopyWith<$Res>
       __$$InterestResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({@JsonKey(name: 'data') List<InterestCategory> categories});
+  $Res call({InterestData data});
+
+  @override
+  $InterestDataCopyWith<$Res> get data;
 }
 
 /// @nodoc
@@ -92,13 +106,13 @@ class __$$InterestResponseImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? categories = null,
+    Object? data = null,
   }) {
     return _then(_$InterestResponseImpl(
-      categories: null == categories
-          ? _value._categories
-          : categories // ignore: cast_nullable_to_non_nullable
-              as List<InterestCategory>,
+      data: null == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as InterestData,
     ));
   }
 }
@@ -106,25 +120,17 @@ class __$$InterestResponseImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$InterestResponseImpl implements _InterestResponse {
-  _$InterestResponseImpl(
-      {@JsonKey(name: 'data') required final List<InterestCategory> categories})
-      : _categories = categories;
+  _$InterestResponseImpl({required this.data});
 
   factory _$InterestResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$InterestResponseImplFromJson(json);
 
-  final List<InterestCategory> _categories;
   @override
-  @JsonKey(name: 'data')
-  List<InterestCategory> get categories {
-    if (_categories is EqualUnmodifiableListView) return _categories;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_categories);
-  }
+  final InterestData data;
 
   @override
   String toString() {
-    return 'InterestResponse(categories: $categories)';
+    return 'InterestResponse(data: $data)';
   }
 
   @override
@@ -132,14 +138,12 @@ class _$InterestResponseImpl implements _InterestResponse {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$InterestResponseImpl &&
-            const DeepCollectionEquality()
-                .equals(other._categories, _categories));
+            (identical(other.data, data) || other.data == data));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(_categories));
+  int get hashCode => Object.hash(runtimeType, data);
 
   /// Create a copy of InterestResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -159,23 +163,178 @@ class _$InterestResponseImpl implements _InterestResponse {
 }
 
 abstract class _InterestResponse implements InterestResponse {
-  factory _InterestResponse(
-          {@JsonKey(name: 'data')
-          required final List<InterestCategory> categories}) =
+  factory _InterestResponse({required final InterestData data}) =
       _$InterestResponseImpl;
 
   factory _InterestResponse.fromJson(Map<String, dynamic> json) =
       _$InterestResponseImpl.fromJson;
 
   @override
-  @JsonKey(name: 'data')
-  List<InterestCategory> get categories;
+  InterestData get data;
 
   /// Create a copy of InterestResponse
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$InterestResponseImplCopyWith<_$InterestResponseImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+InterestData _$InterestDataFromJson(Map<String, dynamic> json) {
+  return _InterestData.fromJson(json);
+}
+
+/// @nodoc
+mixin _$InterestData {
+  List<InterestCategory> get interests => throw _privateConstructorUsedError;
+
+  /// Serializes this InterestData to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of InterestData
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $InterestDataCopyWith<InterestData> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $InterestDataCopyWith<$Res> {
+  factory $InterestDataCopyWith(
+          InterestData value, $Res Function(InterestData) then) =
+      _$InterestDataCopyWithImpl<$Res, InterestData>;
+  @useResult
+  $Res call({List<InterestCategory> interests});
+}
+
+/// @nodoc
+class _$InterestDataCopyWithImpl<$Res, $Val extends InterestData>
+    implements $InterestDataCopyWith<$Res> {
+  _$InterestDataCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of InterestData
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? interests = null,
+  }) {
+    return _then(_value.copyWith(
+      interests: null == interests
+          ? _value.interests
+          : interests // ignore: cast_nullable_to_non_nullable
+              as List<InterestCategory>,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$InterestDataImplCopyWith<$Res>
+    implements $InterestDataCopyWith<$Res> {
+  factory _$$InterestDataImplCopyWith(
+          _$InterestDataImpl value, $Res Function(_$InterestDataImpl) then) =
+      __$$InterestDataImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<InterestCategory> interests});
+}
+
+/// @nodoc
+class __$$InterestDataImplCopyWithImpl<$Res>
+    extends _$InterestDataCopyWithImpl<$Res, _$InterestDataImpl>
+    implements _$$InterestDataImplCopyWith<$Res> {
+  __$$InterestDataImplCopyWithImpl(
+      _$InterestDataImpl _value, $Res Function(_$InterestDataImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of InterestData
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? interests = null,
+  }) {
+    return _then(_$InterestDataImpl(
+      interests: null == interests
+          ? _value._interests
+          : interests // ignore: cast_nullable_to_non_nullable
+              as List<InterestCategory>,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$InterestDataImpl implements _InterestData {
+  _$InterestDataImpl({required final List<InterestCategory> interests})
+      : _interests = interests;
+
+  factory _$InterestDataImpl.fromJson(Map<String, dynamic> json) =>
+      _$$InterestDataImplFromJson(json);
+
+  final List<InterestCategory> _interests;
+  @override
+  List<InterestCategory> get interests {
+    if (_interests is EqualUnmodifiableListView) return _interests;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_interests);
+  }
+
+  @override
+  String toString() {
+    return 'InterestData(interests: $interests)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$InterestDataImpl &&
+            const DeepCollectionEquality()
+                .equals(other._interests, _interests));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_interests));
+
+  /// Create a copy of InterestData
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$InterestDataImplCopyWith<_$InterestDataImpl> get copyWith =>
+      __$$InterestDataImplCopyWithImpl<_$InterestDataImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$InterestDataImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _InterestData implements InterestData {
+  factory _InterestData({required final List<InterestCategory> interests}) =
+      _$InterestDataImpl;
+
+  factory _InterestData.fromJson(Map<String, dynamic> json) =
+      _$InterestDataImpl.fromJson;
+
+  @override
+  List<InterestCategory> get interests;
+
+  /// Create a copy of InterestData
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$InterestDataImplCopyWith<_$InterestDataImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 

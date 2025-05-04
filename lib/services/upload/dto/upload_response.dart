@@ -6,11 +6,21 @@ part 'upload_response.g.dart';
 @freezed
 class UploadResponse with _$UploadResponse {
   const factory UploadResponse({
-    @JsonKey(name: 'data') required List<PresignedUrl> presignedUrls,
+    required PresignedImage data,
   }) = _UploadResponse;
 
   factory UploadResponse.fromJson(Map<String, dynamic> json) =>
       _$UploadResponseFromJson(json);
+}
+
+@freezed
+class PresignedImage with _$PresignedImage {
+  const factory PresignedImage({
+    required List<PresignedUrl> presignedUrls,
+  }) = _PresignedImage;
+
+  factory PresignedImage.fromJson(Map<String, dynamic> json) =>
+      _$PresignedImageFromJson(json);
 }
 
 @freezed

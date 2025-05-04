@@ -40,7 +40,8 @@ class ProfileService {
         );
 
         if (response.statusCode == 200) {
-          return ProfileResponse.fromJson(response.data);
+          // 프로필 조회 체크
+          return ProfileResponse.fromJson(response.data['data']);
         } else {
           throw Exception(
               'Failed to connect to server: ${response.statusMessage}');

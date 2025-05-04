@@ -28,7 +28,7 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
     // page, size
     final notificationResponse = await notificationService.getNotifications();
     setState(() {
-      notifications = notificationResponse.notifications;
+      notifications = notificationResponse.data.notifications;
       print('알림 목록 : $notifications');
       if (notifications.isEmpty) {
         notifications = [

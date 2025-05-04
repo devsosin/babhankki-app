@@ -24,7 +24,6 @@ class Cookie with _$Cookie {
 @freezed
 class LoginData with _$LoginData {
   const factory LoginData({
-    required String message,
     required bool hasProfile,
   }) = _LoginData;
 

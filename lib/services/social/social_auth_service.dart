@@ -35,8 +35,14 @@ class SocialAuthService {
   //     return {
   //       'username': user.id.toString(),
   //       'nickname': user.kakaoAccount?.profile?.nickname ?? '사용자',
-  //       'email': user.kakaoAccount?.email ?? '',
+  //       'email': user.kakaoAccount?.email,
   //       'accessToken': token.accessToken,
+  //       'name': user.kakaoAccount?.name,
+  //       'birth':
+  //           '${user.kakaoAccount?.birthyear ?? ''}-${user.kakaoAccount?.birthday?.substring(0, 2) ?? ''}-${user.kakaoAccount?.birthday?.substring(2, 4) ?? ''}',
+  //       'gender': user.kakaoAccount?.gender?.name == 'female' ? false : true,
+  //       'phone': user.kakaoAccount?.phoneNumber,
+  //       'profileImage': user.kakaoAccount?.profile?.profileImageUrl ?? '',
   //       'login_type': 'kakao',
   //     };
   //   } catch (e) {
@@ -103,6 +109,9 @@ class SocialAuthService {
           'email': result.account.email,
           'phone': result.account.mobile,
           'accessToken': accessToken.accessToken,
+          'name': result.account.name,
+          'birth': '${result.account.birthyear}-${result.account.birthday}',
+          'gender': result.account.gender == 'M' ? true : false,
           'login_type': 'naver',
         };
       } else if (result.status == NaverLoginStatus.cancelledByUser) {

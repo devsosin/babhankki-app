@@ -35,7 +35,7 @@ class _InterestPageState extends ConsumerState<InterestPage> {
     interestService.getInterests().then((interests) {
       setState(() {
         print('interests : $interests');
-        _interests = interests.categories;
+        _interests = interests.data.interests;
       });
     });
   }
