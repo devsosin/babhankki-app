@@ -4,6 +4,7 @@ import 'package:babhankki_app/core/storage/local_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:babhankki_app/globals/config/theme/app_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:developer' as developer;
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -97,29 +98,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   }
 
   Future<void> checkLoginStatus() async {
-    // 로컬스토리지에서 토큰을 가져옵니다. (구현에 맞게 수정)
+    // 개발 단계에서는 항상 로그인 화면으로 이동
     await getLocalStorage();
-    String? token = await localStorage.getString('authorization');
 
-    if (token != null && token.isNotEmpty) {
-      try {
-        final profile = await profileService?.getProfile();
-        // 프로필이 없는 경우 프로필 생성 페이지로 이동
-        if (profile == null) {
-          context.go('/personal');
-          return;
-        } else {
-          context.go('/');
-          return;
-        }
-      } catch (e) {
-        print('인증 실패: $e');
-      }
-    }
+    // 로컬 스토리지에서 토큰 삭제
+    await localStorage.remove('authorization');
+    await localStorage.remove('refresh');
 
+    developer.log('개발 모드: 모든 로그인 정보가 초기화되었습니다', name: 'SplashScreen');
+
+    // 로그인 화면으로 이동
     context.go('/login');
-    // for test
-    // localStorage.remove('authorization');
   }
 
   @override

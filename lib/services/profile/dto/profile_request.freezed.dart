@@ -23,6 +23,7 @@ mixin _$ProfileRequest {
   String get nickname => throw _privateConstructorUsedError;
   String get regions => throw _privateConstructorUsedError;
   String get mbti => throw _privateConstructorUsedError;
+  @JsonKey(name: 'proof_key')
   String get proofKey => throw _privateConstructorUsedError;
 
   /// Serializes this ProfileRequest to a JSON map.
@@ -41,7 +42,11 @@ abstract class $ProfileRequestCopyWith<$Res> {
           ProfileRequest value, $Res Function(ProfileRequest) then) =
       _$ProfileRequestCopyWithImpl<$Res, ProfileRequest>;
   @useResult
-  $Res call({String nickname, String regions, String mbti, String proofKey});
+  $Res call(
+      {String nickname,
+      String regions,
+      String mbti,
+      @JsonKey(name: 'proof_key') String proofKey});
 }
 
 /// @nodoc
@@ -93,7 +98,11 @@ abstract class _$$ProfileRequestImplCopyWith<$Res>
       __$$ProfileRequestImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String nickname, String regions, String mbti, String proofKey});
+  $Res call(
+      {String nickname,
+      String regions,
+      String mbti,
+      @JsonKey(name: 'proof_key') String proofKey});
 }
 
 /// @nodoc
@@ -142,7 +151,7 @@ class _$ProfileRequestImpl implements _ProfileRequest {
       {required this.nickname,
       required this.regions,
       required this.mbti,
-      required this.proofKey});
+      @JsonKey(name: 'proof_key') required this.proofKey});
 
   factory _$ProfileRequestImpl.fromJson(Map<String, dynamic> json) =>
       _$$ProfileRequestImplFromJson(json);
@@ -154,6 +163,7 @@ class _$ProfileRequestImpl implements _ProfileRequest {
   @override
   final String mbti;
   @override
+  @JsonKey(name: 'proof_key')
   final String proofKey;
 
   @override
@@ -198,10 +208,11 @@ class _$ProfileRequestImpl implements _ProfileRequest {
 
 abstract class _ProfileRequest implements ProfileRequest {
   const factory _ProfileRequest(
-      {required final String nickname,
-      required final String regions,
-      required final String mbti,
-      required final String proofKey}) = _$ProfileRequestImpl;
+          {required final String nickname,
+          required final String regions,
+          required final String mbti,
+          @JsonKey(name: 'proof_key') required final String proofKey}) =
+      _$ProfileRequestImpl;
 
   factory _ProfileRequest.fromJson(Map<String, dynamic> json) =
       _$ProfileRequestImpl.fromJson;
@@ -213,6 +224,7 @@ abstract class _ProfileRequest implements ProfileRequest {
   @override
   String get mbti;
   @override
+  @JsonKey(name: 'proof_key')
   String get proofKey;
 
   /// Create a copy of ProfileRequest

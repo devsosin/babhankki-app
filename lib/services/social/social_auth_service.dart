@@ -1,6 +1,11 @@
 import 'package:kakao_flutter_sdk_user/kakao_flutter_sdk_user.dart';
 import 'dart:async';
-import 'package:flutter_naver_login/flutter_naver_login.dart';
+import 'package:naver_login_sdk/naver_login_sdk.dart';
+import 'dart:io';
+import 'dart:developer' as developer;
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
 
 class SocialAuthService {
   // 기존 카카오 로그인 메서드 (네이티브 SDK 사용)
@@ -54,15 +59,50 @@ class SocialAuthService {
   // 웹 기반 카카오 로그인 메서드 (웹뷰 사용)
   Future<Map<String, dynamic>> signInWithKakao() async {
     try {
-      print('카카오 웹 로그인 시작');
+      print('카카오 로그인 시작');
 
-      // 웹뷰를 통한 로그인 강제 사용
-      OAuthToken token = await UserApi.instance.loginWithKakaoAccount();
-      print('카카오 계정으로 로그인 성공 (웹뷰)');
+      OAuthToken token;
+
+      // iOS와 Android에 따라 다른 로그인 방식 사용
+      if (Platform.isIOS) {
+        print('iOS에서 카카오 계정으로 로그인 시도');
+        token = await UserApi.instance.loginWithKakaoAccount();
+      } else {
+        // Android에서는 설치 여부에 따라 다른 방식 사용
+        bool isInstalled = await isKakaoTalkInstalled();
+        print('카카오톡 설치 여부: $isInstalled');
+
+        if (isInstalled) {
+          try {
+            print('카카오톡 앱으로 로그인 시도');
+            token = await UserApi.instance.loginWithKakaoTalk();
+            print('카카오톡 앱으로 로그인 성공');
+          } catch (e) {
+            print('카카오톡 앱 로그인 실패, 계정으로 로그인 시도: $e');
+            token = await UserApi.instance.loginWithKakaoAccount();
+            print('카카오 계정으로 로그인 성공');
+          }
+        } else {
+          print('카카오톡 미설치, 계정으로 로그인 시도');
+          token = await UserApi.instance.loginWithKakaoAccount();
+          print('카카오 계정으로 로그인 성공');
+        }
+      }
 
       // 사용자 정보 요청
       User user = await UserApi.instance.me();
       print('카카오 사용자 정보 요청 성공: ${user.id}');
+
+      // 개발 모드: 사용자 정보를 반환한 후 자동으로 로그아웃 (선택적)
+      // 주석 처리를 해제하면 매번 로그인을 처음부터 할 수 있음
+      // Future.delayed(Duration(seconds: 1), () async {
+      //   try {
+      //     await signOutFromKakao();
+      //     print('개발 모드: 카카오 자동 로그아웃 완료');
+      //   } catch (e) {
+      //     print('개발 모드: 카카오 자동 로그아웃 실패: $e');
+      //   }
+      // });
 
       return {
         'username': user.id.toString(),
@@ -72,8 +112,8 @@ class SocialAuthService {
         'login_type': 'kakao',
       };
     } catch (e) {
-      print('❌ 카카오 웹 로그인 오류: $e');
-      throw Exception('카카오 웹 로그인 실패: $e');
+      print('❌ 카카오 로그인 오류: $e');
+      throw Exception('카카오 로그인 실패: $e');
     }
   }
 
@@ -89,50 +129,122 @@ class SocialAuthService {
 
   Future<Map<String, dynamic>> signInWithNaver() async {
     try {
-      print('네이버 로그인 시작');
+      developer.log('네이버 로그인 시작', name: 'SocialAuthService');
 
-      // 플러터 3.29에서 빌드 실패하는 이유, 라이브러리 코드 수정
-      // https://github.com/yoonjaepark/flutter_naver_login/pull/117/commits/0bcabac8dbd589e15e3bdd0db37b18fa42fe6802
-      // 네이버 로그인 시도
-      final result = await FlutterNaverLogin.logIn();
-      print('네이버 로그인 상태: ${result.status}');
+      final completer = Completer<Map<String, dynamic>>();
 
-      if (result.status == NaverLoginStatus.loggedIn) {
-        print('네이버 로그인 성공: ${result.account.id}');
+      NaverLoginSDK.authenticate(
+          callback: OAuthLoginCallback(onSuccess: () async {
+        developer.log('네이버 로그인 성공', name: 'SocialAuthService');
 
-        final accessToken = await FlutterNaverLogin.currentAccessToken;
-        print('네이버 액세스 토큰 획득 성공');
+        final accessToken = await NaverLoginSDK.getAccessToken();
+        final tokenType = await NaverLoginSDK.getTokenType();
 
-        return {
-          'username': result.account.id,
-          'nickname': result.account.name,
-          'email': result.account.email,
-          'phone': result.account.mobile,
-          'accessToken': accessToken.accessToken,
-          'name': result.account.name,
-          'birth': '${result.account.birthyear}-${result.account.birthday}',
-          'gender': result.account.gender == 'M' ? true : false,
-          'login_type': 'naver',
-        };
-      } else if (result.status == NaverLoginStatus.cancelledByUser) {
-        print('네이버 로그인 사용자 취소');
-        throw Exception('네이버 로그인이 취소되었습니다.');
-      } else {
-        print('네이버 로그인 실패');
-        throw Exception('네이버 로그인 실패: 알 수 없는 오류');
-      }
+        developer.log('네이버 액세스 토큰: $accessToken', name: 'SocialAuthService');
+
+        try {
+          // 네이버 API를 사용하여 사용자 정보 가져오기
+          final response = await http.get(
+            Uri.parse('https://openapi.naver.com/v1/nid/me'),
+            headers: {
+              'Authorization': '$tokenType $accessToken',
+            },
+          );
+
+          developer.log('네이버 프로필 API 응답: ${response.statusCode}',
+              name: 'SocialAuthService');
+
+          if (response.statusCode == 200) {
+            final Map<String, dynamic> profileData = jsonDecode(response.body);
+            developer.log('네이버 프로필 데이터: $profileData',
+                name: 'SocialAuthService');
+
+            if (profileData['resultcode'] == '00' &&
+                profileData['message'] == 'success') {
+              final userData = profileData['response'];
+
+              // 개발 모드: 사용자 정보를 반환한 후 자동으로 로그아웃 (선택적)
+              // 주석 처리를 해제하면 매번 로그인을 처음부터 할 수 있음
+              // Future.delayed(Duration(seconds: 1), () async {
+              //   try {
+              //     await signOutFromNaver();
+              //     developer.log('개발 모드: 네이버 자동 로그아웃 완료', name: 'SocialAuthService');
+              //   } catch (e) {
+              //     developer.log('개발 모드: 네이버 자동 로그아웃 실패: $e', name: 'SocialAuthService', error: e);
+              //   }
+              // });
+
+              completer.complete({
+                'accessToken': accessToken,
+                'tokenType': tokenType,
+                'login_type': 'naver',
+                'username': userData['id'] ?? '',
+                'email': userData['email'] ?? '',
+                'name': userData['name'] ?? '',
+                'phone': userData['mobile'] ?? '',
+                'profileImage': userData['profile_image'] ?? '',
+              });
+            } else {
+              developer.log('네이버 프로필 조회 실패: ${profileData['message']}',
+                  name: 'SocialAuthService');
+
+              // 프로필 조회 실패시에도 기본 정보라도 전달
+              completer.complete({
+                'accessToken': accessToken,
+                'tokenType': tokenType,
+                'login_type': 'naver',
+              });
+            }
+          } else {
+            developer.log('네이버 프로필 API 오류: ${response.statusCode}',
+                name: 'SocialAuthService');
+
+            // API 호출 실패시에도 기본 정보라도 전달
+            completer.complete({
+              'accessToken': accessToken,
+              'tokenType': tokenType,
+              'login_type': 'naver',
+            });
+          }
+        } catch (profileError) {
+          developer.log('네이버 프로필 조회 오류: $profileError',
+              name: 'SocialAuthService', error: profileError);
+
+          // 프로필 조회 오류시에도 기본 정보라도 전달
+          completer.complete({
+            'accessToken': accessToken,
+            'tokenType': tokenType,
+            'login_type': 'naver',
+          });
+        }
+      }, onFailure: (httpStatus, message) {
+        developer.log('네이버 로그인 실패: $httpStatus, $message',
+            name: 'SocialAuthService', error: message);
+        completer.completeError(Exception('네이버 로그인 실패: $message'));
+      }, onError: (errorCode, message) {
+        developer.log('네이버 로그인 오류: $errorCode, $message',
+            name: 'SocialAuthService', error: message);
+
+        if (message == 'naverapp_not_installed') {
+          developer.log('네이버 앱이 설치되어 있지 않습니다', name: 'SocialAuthService');
+        }
+
+        completer.completeError(Exception('네이버 로그인 오류: $message'));
+      }));
+
+      return completer.future;
     } catch (e) {
-      print('❌ 네이버 로그인 오류: $e');
+      developer.log('❌ 네이버 로그인 예외 발생: $e', name: 'SocialAuthService', error: e);
       throw Exception('네이버 로그인 실패: $e');
     }
   }
 
   Future<void> signOutFromNaver() async {
     try {
-      await FlutterNaverLogin.logOut();
-      print('네이버 로그아웃 성공');
+      NaverLoginSDK.logout();
+      developer.log('네이버 로그아웃 성공', name: 'SocialAuthService');
     } catch (e) {
-      print('네이버 로그아웃 실패: $e');
+      developer.log('네이버 로그아웃 실패: $e', name: 'SocialAuthService', error: e);
       throw Exception('네이버 로그아웃 실패: $e');
     }
   }

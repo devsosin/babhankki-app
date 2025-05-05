@@ -67,16 +67,18 @@
 		<string>kakaotalk</string>
 		<string>naversearchapp</string>
 		<string>naversearchthirdlogin</string>
+		<string>naveridlogin-sdk</string>
+		<string>naveridlogin</string>
 	</array>
 
 	<!-- naver configs -->
-    <key>naverServiceAppUrlScheme</key>
+    <key>NidUrlScheme</key>
     <string>babhankkiapp</string>
-	<key>naverConsumerKey</key>
+	<key>NidClientId</key>
 	<string>XequLQYaxiA4kOgCoXJc</string>
-	<key>naverConsumerSecret</key>
+	<key>NidClientSecret</key>
 	<string>rbV79pdcRj</string>
-	<key>naverServiceAppName</key>
+	<key>NidAppName</key>
 	<string>밥한끼</string>
 
 	<key>NSLocalNetworkUsageDescription</key>

@@ -59,8 +59,8 @@
     "edit": "프로필 편집",
     "image": "프로필 이미지",
     "name": "이름",
-    "mbti": "Mbti",
-    "bigFive": "Big-Five",
+    "MBTI": "MBTI",
+    "Big-Five": "Big-Five",
     "notEntered": "입력하지 않았습니다"
   },
   "home": {

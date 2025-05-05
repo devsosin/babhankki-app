@@ -7,10 +7,11 @@ part 'profile_response.g.dart';
 @freezed
 class ProfileResponse with _$ProfileResponse {
   const factory ProfileResponse({
-    required int userId,
+    @JsonKey(name: 'user_id') required int userId,
     required String nickname,
     required String regions,
-    required String imageKey,
+    @JsonKey(name: 'image_key') required String imageKey,
+    @JsonKey(name: 'proof_key') required String proofKey,
     required String mbti,
     required int score,
   }) = _ProfileResponse;
@@ -25,6 +26,7 @@ extension ProfileResponseExtension on ProfileResponse {
         nickname: nickname,
         regions: regions,
         imageKey: imageKey,
+        proofKey: proofKey,
         mbti: mbti,
         score: score,
       );

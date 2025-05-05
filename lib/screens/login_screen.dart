@@ -76,29 +76,53 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       try {
         print('🔄 회원가입/로그인 요청 생성');
         final request = LoginRequest(
-          username: userData['username']!,
-          password: '${userData['username']!}_${userData['login_type']!}',
-          loginType: userData['login_type']!,
-          email: userData['email'] ?? '',
-          phone: userData['phone'] ?? '',
-          accessToken: userData['accessToken'] ?? '',
-          name: userData['name'] ?? '',
-          birth: userData['birth'] ?? '',
-          gender: userData['gender'] ?? '', // print
-        );
+            username: userData['username']!,
+            password: '${userData['username']!}_${userData['login_type']!}',
+            loginType: userData['login_type']!,
+            email: userData['email'] ?? '',
+            phone: userData['phone'] ?? '',
+            accessToken: userData['accessToken'] ?? '');
 
         print('🔄 회원가입/로그인 요청: $request');
 
+        // null 체크 추가
+        if (_authService == null) {
+          print('⚠️ 서버 로그인 불가: authService가 초기화되지 않았습니다');
+          if (mounted) {
+            setState(() {
+              _currentLoginPlatform = provider;
+            });
+            // 홈 화면으로 이동
+            print('🏠 홈 화면으로 이동 (authService 없음)');
+            context.go('/');
+          }
+          return;
+        }
+
         print('🔄 서버 회원가입/로그인 시작');
-        final response = await _authService?.login(request);
-        print('✅ 서버 회원가입/로그인 완료');
+        final response = await _authService!.login(request);
+        print('✅ 서버 회원가입/로그인 완료: ${response.data.hasProfile}');
+
+        // 로컬 스토리지에 토큰 수동 저장 (테스트용)
+        try {
+          if (localStorage != null) {
+            localStorage!
+                .setString('authorization', response.cookie.authorization);
+            localStorage!.setString('refresh', response.cookie.refresh);
+            print('✅ 토큰 저장 완료');
+          } else {
+            print('⚠️ 토큰 저장 실패: localStorage가 null입니다');
+          }
+        } catch (storageError) {
+          print('⚠️ 토큰 저장 중 오류 발생: $storageError');
+        }
 
         if (mounted) {
           setState(() {
             _currentLoginPlatform = provider;
           });
           // 만약 프로필이 없다면, 프로필 생성 페이지로 이동
-          if (!response!.data.hasProfile) {
+          if (!response.data.hasProfile) {
             print('🏠 성향테스트 페이지로 이동');
             context.go('/personal');
           } else {
@@ -110,6 +134,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       } catch (e) {
         // 서버 통신 오류 발생 시에도 일단 로그인 성공으로 처리 (테스트 목적)
         print('⚠️ 서버 오류가 발생했지만, 로그인 처리를 진행합니다: $e');
+
+        // 테스트용 토큰 저장 (실제 서비스에서는 제거)
+        try {
+          if (localStorage != null) {
+            localStorage!.setString('authorization', 'Bearer test_token');
+            localStorage!.setString('refresh', 'test_refresh_token');
+            print('✅ 테스트 토큰 저장 완료');
+          } else {
+            print('⚠️ 테스트 토큰 저장 실패: localStorage가 null입니다');
+          }
+        } catch (storageError) {
+          print('⚠️ 테스트 토큰 저장 중 오류 발생: $storageError');
+        }
+
         if (mounted) {
           setState(() {
             _currentLoginPlatform = provider;
@@ -244,15 +282,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Column(
                       children: [
-                        _buildLoginButton(
-                          'login.google'.tr(),
-                          'assets/icons/google_logo.png',
-                          Colors.white,
-                          Colors.black,
-                          context,
-                          border: Border.all(color: Color(0xFFE0E0E0)),
-                        ),
-                        const SizedBox(height: 12),
+                        // _buildLoginButton(
+                        //   'login.google'.tr(),
+                        //   'assets/icons/google_logo.png',
+                        //   Colors.white,
+                        //   Colors.black,
+                        //   context,
+                        //   border: Border.all(color: Color(0xFFE0E0E0)),
+                        // ),
+                        // const SizedBox(height: 12),
                         _buildLoginButton(
                           'login.kakao'.tr(),
                           'assets/icons/kakao_logo.png',
@@ -275,15 +313,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               : () => _handleSocialLogin(context, 'naver'),
                         ),
                         const SizedBox(height: 12),
-                        _buildLoginButton(
-                          'login.phone'.tr(),
-                          'assets/icons/call_logo.png',
-                          Color(0xFF89715F),
-                          Colors.white,
-                          context,
-                          isPhone: true,
-                          onPressed: _isLoading ? null : null,
-                        ),
+                        // _buildLoginButton(
+                        //   'login.phone'.tr(),
+                        //   'assets/icons/call_logo.png',
+                        //   Color(0xFF89715F),
+                        //   Colors.white,
+                        //   context,
+                        //   isPhone: true,
+                        //   onPressed: _isLoading ? null : null,
+                        // ),
                         const SizedBox(height: 48),
                       ],
                     ),

@@ -28,9 +28,11 @@ require File.expand_path(File.join('packages', 'flutter_tools', 'bin', 'podhelpe
 flutter_ios_podfile_setup
 
 target 'Runner' do
-  use_frameworks!
+  use_modular_headers!
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+  pod 'naveridlogin-sdk-ios'
+  
   target 'RunnerTests' do
     inherit! :search_paths
   end
@@ -39,5 +41,18 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
+    
+    # iOS 배포 대상에 대한 설정
+    target.build_configurations.each do |config|
+      # Xcode 11의 기본 포드 배포 대상은 8.0입니다.
+      # 그러나 flutter에서는 이것이 9.0입니다.
+      # 여기서 11.0 이상으로 대상을 설정합니다.
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '13.0'
+      
+      # 코드 서명 설정 제거 (M1 맥 관련 문제 해결)
+      config.build_settings['EXPANDED_CODE_SIGN_IDENTITY'] = ""
+      config.build_settings['CODE_SIGNING_REQUIRED'] = "NO"
+      config.build_settings['CODE_SIGNING_ALLOWED'] = "NO"
+    end
   end
 end

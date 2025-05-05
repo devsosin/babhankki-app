@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:babhankki_app/globals/config/routes/app_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kakao_flutter_sdk_user/kakao_flutter_sdk_user.dart';
+import 'package:naver_login_sdk/naver_login_sdk.dart';
 import 'core/storage/local_storage.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -18,65 +19,57 @@ void main() async {
   } catch (e) {
     print("⚠️ 환경 변수 로드 실패: $e");
     // 기본값 설정
-    dotenv.env['NAVER_CLIENT_ID'] = '_YJrutn0v1mdwhxoIvQc';
-    dotenv.env['NAVER_CLIENT_SECRET'] = 'lwrW_Ew43o';
-    dotenv.env['NAVER_CLIENT_NAME'] = 'babhankki_app';
+    dotenv.env['NAVER_CLIENT_ID'] = 'XequLQYaxiA4kOgCoXJc';
+    dotenv.env['NAVER_CLIENT_SECRET'] = 'rbV79pdcRj';
+    dotenv.env['NAVER_CLIENT_NAME'] = '밥한끼';
     dotenv.env['SERVER_BASE_URL'] = 'http://13.125.166.80/api/v1';
     dotenv.env['KAKAO_APP_KEY'] = '61695bab91b39046a5f416abaf0f2e6a';
     print('⚠️ 기본 환경 변수 설정 완료');
   }
 
   // 카카오 SDK 초기화
-  try {
-    // 1. 앱 키 가져오기
-    String? kakaoAppKey = dotenv.env['KAKAO_APP_KEY'];
-    if (kakaoAppKey == null || kakaoAppKey.isEmpty) {
-      print('⚠️ 경고: 환경 변수에서 카카오 앱 키를 찾을 수 없습니다.');
-      // Info.plist에서 설정된 앱 키 사용
-      kakaoAppKey = '61695bab91b39046a5f416abaf0f2e6a';
-      print('⚠️ 하드코딩된 카카오 앱 키를 사용합니다: $kakaoAppKey');
-    }
+  KakaoSdk.init(
+    nativeAppKey: dotenv.env['KAKAO_APP_KEY'],
+  );
 
-    // 2. SDK 초기화
-    KakaoSdk.init(nativeAppKey: kakaoAppKey);
-    print('✅ 카카오 SDK 초기화 완료');
+  // 네이버 SDK 초기화
+  NaverLoginSDK.initialize(
+    clientId: dotenv.env['NAVER_CLIENT_ID'] ?? '',
+    clientSecret: dotenv.env['NAVER_CLIENT_SECRET'] ?? '',
+    clientName: dotenv.env['NAVER_CLIENT_NAME'] ?? '',
+    urlScheme: 'babhankkiapp', // iOS URL 스키마
+  );
 
-    // 3. 초기화 검증
-    try {
-      bool installed = await isKakaoTalkInstalled();
-      print('✅ 카카오톡 설치 여부 확인 성공: $installed');
-    } catch (e) {
-      print('⚠️ 카카오톡 설치 여부 확인 실패 (초기화 문제 가능성): $e');
-    }
-  } catch (e) {
-    print('❌ 카카오 SDK 초기화 실패: $e');
-  }
-
-  // 로컬스토리지 초기화
   await LocalStorage.getInstance();
 
-  runApp(ProviderScope(
-    child: EasyLocalization(
-      supportedLocales: const [
-        Locale('ko', 'KR'),
-        Locale('en', 'US'),
-      ],
+  // 개발 모드에서 토큰 초기화 (앱 시작 시마다 로그인 화면을 보여주기 위함)
+  final localStorage = await LocalStorage.getInstance();
+  await localStorage.remove('authorization');
+  await localStorage.remove('refresh');
+  print('✅ 개발 모드: 로그인 정보가 초기화되었습니다');
+
+  runApp(
+    EasyLocalization(
+      supportedLocales: const [Locale('ko', 'KR'), Locale('en', 'US')],
       path: 'assets/translations',
       fallbackLocale: const Locale('ko', 'KR'),
-      child: const MyApp(),
+      child: const ProviderScope(
+        child: MyApp(),
+      ),
     ),
-  ));
+  );
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
       title: '밥한끼',
-      // toggle 할 때 변경 필요
       theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,

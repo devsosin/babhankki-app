@@ -10,6 +10,7 @@ class Profile with _$Profile {
     String? nickname,
     String? regions,
     String? imageKey,
+    String? proofKey,
     String? mbti,
     required int score,
   }) = _Profile;

@@ -53,5 +53,14 @@
   },
   "meeting": {
     "apply": "Apply for Meeting"
+  },
+  "profile": {
+    "title": "Profile",
+    "edit": "Edit Profile",
+    "image": "Profile Image",
+    "name": "Name",
+    "MBTI": "MBTI",
+    "Big-Five": "Big-Five",
+    "notEntered": "Not entered"
   }
 }

@@ -31,12 +31,34 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> {
   }
 
   Future<void> _fetchMatchings() async {
-    final matchingService = ref.read(matchingServiceProvider);
-    final matchingResponse = await matchingService.getMatchings();
-    print('🔄 매칭 응답 : ${matchingResponse?.matchings}');
-    setState(() {
-      _matchings = matchingResponse?.matchings ?? [];
-    });
+    try {
+      final matchingService = ref.read(matchingServiceProvider);
+      final matchingResponse = await matchingService.getMatchings();
+
+      print('🔄 매칭 응답 처리: ${matchingResponse?.matchings?.length ?? 0}개 항목');
+
+      if (mounted) {
+        setState(() {
+          _matchings = matchingResponse?.matchings ?? [];
+        });
+      }
+    } catch (e) {
+      print('🔄 매칭 화면 데이터 조회 오류: $e');
+
+      if (mounted) {
+        setState(() {
+          _matchings = [];
+        });
+
+        // 옵션: 사용자에게 오류 알림
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('매칭 정보를 불러오는데 실패했습니다.'),
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+    }
   }
 
   Future<void> _applyMatching() async {
@@ -193,122 +215,130 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> {
                 SizedBox(height: 20),
                 // 매칭 리스트
                 Expanded(
-                  child: ListView.separated(
-                    padding: EdgeInsets.symmetric(horizontal: 20),
-                    itemCount: _matchings.length,
-                    separatorBuilder: (context, index) => Container(
-                      height: 3,
-                      color: Color(0xFFF5F4F5),
-                    ),
-                    itemBuilder: (context, index) {
-                      final matching = _matchings[index];
-                      return Container(
-                        height: 150,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              width: 120,
-                              height: 120,
-                              decoration: BoxDecoration(
-                                color:
-                                    index % 2 == 0 ? Colors.blue : Colors.red,
-                                borderRadius: BorderRadius.circular(5),
-                              ),
-                              child: Center(
-                                child: Image.network(
-                                  '${ApiConstants.cloudFrontUrl}${ApiConstants.imagePath}/raw/${matching.restaurant?.imageKey}',
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
-                            SizedBox(width: 23),
-                            Expanded(
-                              child: Column(
+                  child: _matchings.isEmpty
+                      ? _buildEmptyState()
+                      : ListView.separated(
+                          padding: EdgeInsets.symmetric(horizontal: 20),
+                          itemCount: _matchings.length,
+                          separatorBuilder: (context, index) => Container(
+                            height: 3,
+                            color: Color(0xFFF5F4F5),
+                          ),
+                          itemBuilder: (context, index) {
+                            final matching = _matchings[index];
+                            return Container(
+                              height: 150,
+                              child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 10, vertical: 3),
+                                    width: 120,
+                                    height: 120,
                                     decoration: BoxDecoration(
-                                      color: Color(0xFFFDEDEE),
-                                      borderRadius: BorderRadius.circular(30),
+                                      color: index % 2 == 0
+                                          ? Colors.blue
+                                          : Colors.red,
+                                      borderRadius: BorderRadius.circular(5),
                                     ),
-                                    child: Text(
-                                      '16명중 13명이 만족한',
-                                      style: TextStyle(
-                                        fontFamily: 'Pretendard',
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        color: Color(0xFFF33838),
+                                    child: Center(
+                                      child: Image.network(
+                                        '${ApiConstants.cloudFrontUrl}${ApiConstants.imagePath}/raw/${matching.restaurant?.imageKey}',
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
                                   ),
-                                  SizedBox(height: 10),
-                                  Text(
-                                    '강남구 저녁식사모임',
-                                    style: TextStyle(
-                                      fontFamily: 'Pretendard',
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w700,
-                                      color: Color(0xFF222B45),
-                                    ),
-                                  ),
-                                  Text(
-                                    '${matching.targetDt.year}.${matching.targetDt.month}.${matching.targetDt.day} 목 19:00',
-                                    style: TextStyle(
-                                      fontFamily: 'Pretendard',
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w400,
-                                      color: Color(0xFF9E9E9E),
-                                    ),
-                                  ),
-                                  SizedBox(height: 10),
-                                  Row(
-                                    children: [
-                                      Icon(Icons.people_outline,
-                                          size: 16, color: Color(0xFF9E9E9E)),
-                                      SizedBox(width: 7),
-                                      Text(
-                                        // 전체 참여자 수 연동 필요
-                                        '${0}/6',
-                                        style: TextStyle(
-                                          fontFamily: 'Pretendard',
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w400,
-                                          color: Color(0xFF9E9E9E),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Spacer(),
-                                  SizedBox(
-                                    width: double.infinity,
-                                    child: Row(
+                                  SizedBox(width: 23),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        Expanded(
-                                          flex: 7,
-                                          child: matching.isParticipated!
-                                              ? _buildCancelButton(matching.id)
-                                              : _buildApplyButton(matching.id),
+                                        Container(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 10, vertical: 3),
+                                          decoration: BoxDecoration(
+                                            color: Color(0xFFFDEDEE),
+                                            borderRadius:
+                                                BorderRadius.circular(30),
+                                          ),
+                                          child: Text(
+                                            '16명중 13명이 만족한',
+                                            style: TextStyle(
+                                              fontFamily: 'Pretendard',
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w600,
+                                              color: Color(0xFFF33838),
+                                            ),
+                                          ),
                                         ),
-                                        SizedBox(width: 7),
-                                        Expanded(
-                                          flex: 3,
-                                          child: _buildShareButton(),
+                                        SizedBox(height: 10),
+                                        Text(
+                                          '강남구 저녁식사모임',
+                                          style: TextStyle(
+                                            fontFamily: 'Pretendard',
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w700,
+                                            color: Color(0xFF222B45),
+                                          ),
                                         ),
+                                        Text(
+                                          '${matching.targetDt.year}.${matching.targetDt.month}.${matching.targetDt.day} 목 19:00',
+                                          style: TextStyle(
+                                            fontFamily: 'Pretendard',
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w400,
+                                            color: Color(0xFF9E9E9E),
+                                          ),
+                                        ),
+                                        SizedBox(height: 10),
+                                        Row(
+                                          children: [
+                                            Icon(Icons.people_outline,
+                                                size: 16,
+                                                color: Color(0xFF9E9E9E)),
+                                            SizedBox(width: 7),
+                                            Text(
+                                              // 전체 참여자 수 연동 필요
+                                              '${0}/6',
+                                              style: TextStyle(
+                                                fontFamily: 'Pretendard',
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w400,
+                                                color: Color(0xFF9E9E9E),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        Spacer(),
+                                        SizedBox(
+                                          width: double.infinity,
+                                          child: Row(
+                                            children: [
+                                              Expanded(
+                                                flex: 7,
+                                                child: matching.isParticipated!
+                                                    ? _buildCancelButton(
+                                                        matching.id)
+                                                    : _buildApplyButton(
+                                                        matching.id),
+                                              ),
+                                              SizedBox(width: 7),
+                                              Expanded(
+                                                flex: 3,
+                                                child: _buildShareButton(),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        SizedBox(height: 15),
                                       ],
                                     ),
                                   ),
-                                  SizedBox(height: 15),
                                 ],
                               ),
-                            ),
-                          ],
+                            );
+                          },
                         ),
-                      );
-                    },
-                  ),
                 ),
               ],
             ),
@@ -404,6 +434,42 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> {
         child: CustomBottomBar(
           currentIndex: _currentIndex,
         ),
+      ),
+    );
+  }
+
+  // 빈 상태 위젯 추가
+  Widget _buildEmptyState() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.calendar_today_outlined,
+            size: 48,
+            color: Color(0xFFE0E0E0),
+          ),
+          SizedBox(height: 16),
+          Text(
+            '조회 가능한 매칭이 없습니다',
+            style: TextStyle(
+              fontFamily: 'Pretendard',
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF757575),
+            ),
+          ),
+          SizedBox(height: 8),
+          Text(
+            '새로운 매칭이 생기면 알려드릴게요',
+            style: TextStyle(
+              fontFamily: 'Pretendard',
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              color: Color(0xFF9E9E9E),
+            ),
+          ),
+        ],
       ),
     );
   }

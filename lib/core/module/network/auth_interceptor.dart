@@ -95,7 +95,7 @@ class AuthInterceptor extends QueuedInterceptor {
           '${err.requestOptions.baseUrl}/auth/refresh',
           options: Options(
             headers: <String, String>{
-              'refresh': oldRefreshToken!,
+              'refresh': oldRefreshToken ?? '',
             },
           ),
         );

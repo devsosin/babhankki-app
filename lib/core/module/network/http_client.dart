@@ -24,6 +24,7 @@ class BabHanKkiHttpClient {
         connectTimeout: const Duration(seconds: 5),
         receiveTimeout: const Duration(seconds: 5),
         contentType: Headers.jsonContentType,
+        validateStatus: (status) => true,
       );
   }
 

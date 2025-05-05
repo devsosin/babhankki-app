@@ -38,28 +38,46 @@ class _ImageUploaderState extends ConsumerState<ImageUploader> {
       isLoading = true;
     });
     final uploadService = ref.read(uploadServiceProvider);
-    final uploadResponse =
-        await uploadService.uploadFile(UploadRequest(fileName: file.path));
+    try {
+      final uploadResponse =
+          await uploadService.uploadFile(UploadRequest(fileName: file.path));
 
-    if (uploadResponse.data.presignedUrls.isNotEmpty) {
-      final response = await Dio().put(
-          uploadResponse.data.presignedUrls.first.url,
-          data: await file.readAsBytes());
+      if (uploadResponse.data.presignedUrls.isNotEmpty) {
+        final presignedUrl = uploadResponse.data.presignedUrls.first;
+        final response =
+            await Dio().put(presignedUrl.url, data: await file.readAsBytes());
 
-      print('ㅁ response: ${response.statusCode}');
+        print('업로드 응답: ${response.statusCode}');
 
-      if (response.statusCode == 200) {
+        if (response.statusCode == 200) {
+          setState(() {
+            imagePath = file.path;
+            getFileSize(file);
+            isLoading = false;
+          });
+
+          // 여기서 이미지 키만 추출합니다
+          final imageKey = presignedUrl.url.split('/').last.split('?').first;
+          print('이미지 키: $imageKey');
+
+          widget.onUploaded(imageKey);
+        } else {
+          setState(() {
+            isLoading = false;
+          });
+          print('S3 업로드 실패: ${response.statusCode}');
+        }
+      } else {
         setState(() {
-          imagePath = file.path;
-          getFileSize(file);
           isLoading = false;
         });
-        widget.onUploaded(uploadResponse.data.presignedUrls.first.url
-            .split('/')
-            .last
-            .split('?')
-            .first);
+        print('프리사인드 URL을 받지 못했습니다');
       }
+    } catch (e) {
+      setState(() {
+        isLoading = false;
+      });
+      print('이미지 업로드 오류: $e');
     }
   }
 

@@ -24,6 +24,7 @@ mixin _$Profile {
   String? get nickname => throw _privateConstructorUsedError;
   String? get regions => throw _privateConstructorUsedError;
   String? get imageKey => throw _privateConstructorUsedError;
+  String? get proofKey => throw _privateConstructorUsedError;
   String? get mbti => throw _privateConstructorUsedError;
   int get score => throw _privateConstructorUsedError;
 
@@ -46,6 +47,7 @@ abstract class $ProfileCopyWith<$Res> {
       String? nickname,
       String? regions,
       String? imageKey,
+      String? proofKey,
       String? mbti,
       int score});
 }
@@ -69,6 +71,7 @@ class _$ProfileCopyWithImpl<$Res, $Val extends Profile>
     Object? nickname = freezed,
     Object? regions = freezed,
     Object? imageKey = freezed,
+    Object? proofKey = freezed,
     Object? mbti = freezed,
     Object? score = null,
   }) {
@@ -88,6 +91,10 @@ class _$ProfileCopyWithImpl<$Res, $Val extends Profile>
       imageKey: freezed == imageKey
           ? _value.imageKey
           : imageKey // ignore: cast_nullable_to_non_nullable
+              as String?,
+      proofKey: freezed == proofKey
+          ? _value.proofKey
+          : proofKey // ignore: cast_nullable_to_non_nullable
               as String?,
       mbti: freezed == mbti
           ? _value.mbti
@@ -113,6 +120,7 @@ abstract class _$$ProfileImplCopyWith<$Res> implements $ProfileCopyWith<$Res> {
       String? nickname,
       String? regions,
       String? imageKey,
+      String? proofKey,
       String? mbti,
       int score});
 }
@@ -134,6 +142,7 @@ class __$$ProfileImplCopyWithImpl<$Res>
     Object? nickname = freezed,
     Object? regions = freezed,
     Object? imageKey = freezed,
+    Object? proofKey = freezed,
     Object? mbti = freezed,
     Object? score = null,
   }) {
@@ -153,6 +162,10 @@ class __$$ProfileImplCopyWithImpl<$Res>
       imageKey: freezed == imageKey
           ? _value.imageKey
           : imageKey // ignore: cast_nullable_to_non_nullable
+              as String?,
+      proofKey: freezed == proofKey
+          ? _value.proofKey
+          : proofKey // ignore: cast_nullable_to_non_nullable
               as String?,
       mbti: freezed == mbti
           ? _value.mbti
@@ -174,6 +187,7 @@ class _$ProfileImpl implements _Profile {
       this.nickname,
       this.regions,
       this.imageKey,
+      this.proofKey,
       this.mbti,
       required this.score});
 
@@ -189,13 +203,15 @@ class _$ProfileImpl implements _Profile {
   @override
   final String? imageKey;
   @override
+  final String? proofKey;
+  @override
   final String? mbti;
   @override
   final int score;
 
   @override
   String toString() {
-    return 'Profile(userId: $userId, nickname: $nickname, regions: $regions, imageKey: $imageKey, mbti: $mbti, score: $score)';
+    return 'Profile(userId: $userId, nickname: $nickname, regions: $regions, imageKey: $imageKey, proofKey: $proofKey, mbti: $mbti, score: $score)';
   }
 
   @override
@@ -209,6 +225,8 @@ class _$ProfileImpl implements _Profile {
             (identical(other.regions, regions) || other.regions == regions) &&
             (identical(other.imageKey, imageKey) ||
                 other.imageKey == imageKey) &&
+            (identical(other.proofKey, proofKey) ||
+                other.proofKey == proofKey) &&
             (identical(other.mbti, mbti) || other.mbti == mbti) &&
             (identical(other.score, score) || other.score == score));
   }
@@ -216,7 +234,7 @@ class _$ProfileImpl implements _Profile {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
-      runtimeType, userId, nickname, regions, imageKey, mbti, score);
+      runtimeType, userId, nickname, regions, imageKey, proofKey, mbti, score);
 
   /// Create a copy of Profile
   /// with the given fields replaced by the non-null parameter values.
@@ -240,6 +258,7 @@ abstract class _Profile implements Profile {
       final String? nickname,
       final String? regions,
       final String? imageKey,
+      final String? proofKey,
       final String? mbti,
       required final int score}) = _$ProfileImpl;
 
@@ -253,6 +272,8 @@ abstract class _Profile implements Profile {
   String? get regions;
   @override
   String? get imageKey;
+  @override
+  String? get proofKey;
   @override
   String? get mbti;
   @override

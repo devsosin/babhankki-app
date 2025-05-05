@@ -136,7 +136,8 @@ class _MypageScreenState extends ConsumerState<MypageScreen> {
                                               Row(
                                                 children: [
                                                   Text(
-                                                    '최재진', // TODO: 실제 사용자 이름으로 변경
+                                                    _profile?.nickname ??
+                                                        '이름 없음',
                                                     style: TextStyle(
                                                       fontFamily: 'Pretendard',
                                                       fontSize: 16,
@@ -145,6 +146,19 @@ class _MypageScreenState extends ConsumerState<MypageScreen> {
                                                       height: 1.5,
                                                       letterSpacing: -0.0025,
                                                       color: Colors.black,
+                                                    ),
+                                                  ),
+                                                  SizedBox(width: 5),
+                                                  Text(
+                                                    _profile?.mbti ?? 'MBTI 없음',
+                                                    style: TextStyle(
+                                                      fontFamily: 'Pretendard',
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      height: 1.43,
+                                                      letterSpacing: -0.0025,
+                                                      color: Color(0xFF9E9E9E),
                                                     ),
                                                   ),
                                                   SizedBox(width: 5),
@@ -169,17 +183,6 @@ class _MypageScreenState extends ConsumerState<MypageScreen> {
                                                     ),
                                                   ),
                                                 ],
-                                              ),
-                                              Text(
-                                                _profile?.mbti ?? 'MBTI 없음',
-                                                style: TextStyle(
-                                                  fontFamily: 'Pretendard',
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.w400,
-                                                  height: 1.43,
-                                                  letterSpacing: -0.0025,
-                                                  color: Color(0xFF9E9E9E),
-                                                ),
                                               ),
                                             ],
                                           ),

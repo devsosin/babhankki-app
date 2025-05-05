@@ -76,11 +76,23 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
   Future<bool> saveProfile() async {
     final profileService = ref.read(profileServiceProvider);
     try {
+      // 이미지 키를 정확히 5자리로 제한 (서버 요구사항)
+      String limitedProofKey = s3Key;
+      if (s3Key.isNotEmpty) {
+        // UUID에서 하이픈 제거 후 알파벳과 숫자만 추출
+        final uuidPart = s3Key.split('.').first;
+        // 하이픈 제거
+        final cleanUuid = uuidPart.replaceAll('-', '');
+        // 처음 5자 추출
+        limitedProofKey = cleanUuid.substring(0, 5);
+        print('이미지 키 길이 제한 (정확히 5자): $s3Key -> $limitedProofKey');
+      }
+
       await profileService.createProfile(ProfileRequest(
           nickname: nickname,
           regions: selectedRegions.join(','),
           mbti: mbti,
-          proofKey: s3Key));
+          proofKey: limitedProofKey));
       return true;
     } catch (e) {
       print('프로필 저장 실패: $e');

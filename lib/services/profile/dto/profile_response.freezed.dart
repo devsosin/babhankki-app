@@ -20,10 +20,14 @@ ProfileResponse _$ProfileResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ProfileResponse {
+  @JsonKey(name: 'user_id')
   int get userId => throw _privateConstructorUsedError;
   String get nickname => throw _privateConstructorUsedError;
   String get regions => throw _privateConstructorUsedError;
+  @JsonKey(name: 'image_key')
   String get imageKey => throw _privateConstructorUsedError;
+  @JsonKey(name: 'proof_key')
+  String get proofKey => throw _privateConstructorUsedError;
   String get mbti => throw _privateConstructorUsedError;
   int get score => throw _privateConstructorUsedError;
 
@@ -44,10 +48,11 @@ abstract class $ProfileResponseCopyWith<$Res> {
       _$ProfileResponseCopyWithImpl<$Res, ProfileResponse>;
   @useResult
   $Res call(
-      {int userId,
+      {@JsonKey(name: 'user_id') int userId,
       String nickname,
       String regions,
-      String imageKey,
+      @JsonKey(name: 'image_key') String imageKey,
+      @JsonKey(name: 'proof_key') String proofKey,
       String mbti,
       int score});
 }
@@ -71,6 +76,7 @@ class _$ProfileResponseCopyWithImpl<$Res, $Val extends ProfileResponse>
     Object? nickname = null,
     Object? regions = null,
     Object? imageKey = null,
+    Object? proofKey = null,
     Object? mbti = null,
     Object? score = null,
   }) {
@@ -90,6 +96,10 @@ class _$ProfileResponseCopyWithImpl<$Res, $Val extends ProfileResponse>
       imageKey: null == imageKey
           ? _value.imageKey
           : imageKey // ignore: cast_nullable_to_non_nullable
+              as String,
+      proofKey: null == proofKey
+          ? _value.proofKey
+          : proofKey // ignore: cast_nullable_to_non_nullable
               as String,
       mbti: null == mbti
           ? _value.mbti
@@ -112,10 +122,11 @@ abstract class _$$ProfileResponseImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {int userId,
+      {@JsonKey(name: 'user_id') int userId,
       String nickname,
       String regions,
-      String imageKey,
+      @JsonKey(name: 'image_key') String imageKey,
+      @JsonKey(name: 'proof_key') String proofKey,
       String mbti,
       int score});
 }
@@ -137,6 +148,7 @@ class __$$ProfileResponseImplCopyWithImpl<$Res>
     Object? nickname = null,
     Object? regions = null,
     Object? imageKey = null,
+    Object? proofKey = null,
     Object? mbti = null,
     Object? score = null,
   }) {
@@ -157,6 +169,10 @@ class __$$ProfileResponseImplCopyWithImpl<$Res>
           ? _value.imageKey
           : imageKey // ignore: cast_nullable_to_non_nullable
               as String,
+      proofKey: null == proofKey
+          ? _value.proofKey
+          : proofKey // ignore: cast_nullable_to_non_nullable
+              as String,
       mbti: null == mbti
           ? _value.mbti
           : mbti // ignore: cast_nullable_to_non_nullable
@@ -173,10 +189,11 @@ class __$$ProfileResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ProfileResponseImpl implements _ProfileResponse {
   const _$ProfileResponseImpl(
-      {required this.userId,
+      {@JsonKey(name: 'user_id') required this.userId,
       required this.nickname,
       required this.regions,
-      required this.imageKey,
+      @JsonKey(name: 'image_key') required this.imageKey,
+      @JsonKey(name: 'proof_key') required this.proofKey,
       required this.mbti,
       required this.score});
 
@@ -184,13 +201,18 @@ class _$ProfileResponseImpl implements _ProfileResponse {
       _$$ProfileResponseImplFromJson(json);
 
   @override
+  @JsonKey(name: 'user_id')
   final int userId;
   @override
   final String nickname;
   @override
   final String regions;
   @override
+  @JsonKey(name: 'image_key')
   final String imageKey;
+  @override
+  @JsonKey(name: 'proof_key')
+  final String proofKey;
   @override
   final String mbti;
   @override
@@ -198,7 +220,7 @@ class _$ProfileResponseImpl implements _ProfileResponse {
 
   @override
   String toString() {
-    return 'ProfileResponse(userId: $userId, nickname: $nickname, regions: $regions, imageKey: $imageKey, mbti: $mbti, score: $score)';
+    return 'ProfileResponse(userId: $userId, nickname: $nickname, regions: $regions, imageKey: $imageKey, proofKey: $proofKey, mbti: $mbti, score: $score)';
   }
 
   @override
@@ -212,6 +234,8 @@ class _$ProfileResponseImpl implements _ProfileResponse {
             (identical(other.regions, regions) || other.regions == regions) &&
             (identical(other.imageKey, imageKey) ||
                 other.imageKey == imageKey) &&
+            (identical(other.proofKey, proofKey) ||
+                other.proofKey == proofKey) &&
             (identical(other.mbti, mbti) || other.mbti == mbti) &&
             (identical(other.score, score) || other.score == score));
   }
@@ -219,7 +243,7 @@ class _$ProfileResponseImpl implements _ProfileResponse {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
-      runtimeType, userId, nickname, regions, imageKey, mbti, score);
+      runtimeType, userId, nickname, regions, imageKey, proofKey, mbti, score);
 
   /// Create a copy of ProfileResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -240,10 +264,11 @@ class _$ProfileResponseImpl implements _ProfileResponse {
 
 abstract class _ProfileResponse implements ProfileResponse {
   const factory _ProfileResponse(
-      {required final int userId,
+      {@JsonKey(name: 'user_id') required final int userId,
       required final String nickname,
       required final String regions,
-      required final String imageKey,
+      @JsonKey(name: 'image_key') required final String imageKey,
+      @JsonKey(name: 'proof_key') required final String proofKey,
       required final String mbti,
       required final int score}) = _$ProfileResponseImpl;
 
@@ -251,13 +276,18 @@ abstract class _ProfileResponse implements ProfileResponse {
       _$ProfileResponseImpl.fromJson;
 
   @override
+  @JsonKey(name: 'user_id')
   int get userId;
   @override
   String get nickname;
   @override
   String get regions;
   @override
+  @JsonKey(name: 'image_key')
   String get imageKey;
+  @override
+  @JsonKey(name: 'proof_key')
+  String get proofKey;
   @override
   String get mbti;
   @override

@@ -12,6 +12,7 @@ _$ProfileImpl _$$ProfileImplFromJson(Map<String, dynamic> json) =>
       nickname: json['nickname'] as String?,
       regions: json['regions'] as String?,
       imageKey: json['image_key'] as String?,
+      proofKey: json['proof_key'] as String?,
       mbti: json['mbti'] as String?,
       score: (json['score'] as num).toInt(),
     );
@@ -22,6 +23,7 @@ Map<String, dynamic> _$$ProfileImplToJson(_$ProfileImpl instance) =>
       'nickname': instance.nickname,
       'regions': instance.regions,
       'image_key': instance.imageKey,
+      'proof_key': instance.proofKey,
       'mbti': instance.mbti,
       'score': instance.score,
     };
