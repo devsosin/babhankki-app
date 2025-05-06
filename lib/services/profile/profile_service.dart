@@ -1,5 +1,6 @@
 import 'package:babhankki_app/core/constants/api_constants.dart';
 import 'package:babhankki_app/core/module/network/http_client.dart';
+import 'package:babhankki_app/core/storage/local_storage.dart';
 import 'package:babhankki_app/services/profile/dto/profile_request.dart';
 import 'package:babhankki_app/services/profile/dto/profile_response.dart';
 import 'package:dio/dio.dart';
@@ -61,18 +62,41 @@ class ProfileService {
           developer.log('프로필 조회 응답: ${response.data}', name: 'ProfileService');
           return ProfileResponse.fromJson(response.data);
         } else {
-          throw Exception(
-              'Failed to connect to server: ${response.statusMessage}');
+          final errorMessage =
+              'Failed to connect to server: ${response.statusMessage}';
+          print('프로필 조회 실패: $errorMessage');
+
+          // 로컬 스토리지 초기화
+          final localStorage = await LocalStorage.getInstance();
+          await localStorage.handleProfileFetchFailure(errorMessage);
+
+          throw Exception(errorMessage);
         }
       } on DioException catch (e) {
-        print('프로필 가져오기 실패: ${e.response?.statusCode}');
-        // null
+        final errorMessage =
+            '프로필 가져오기 실패: ${e.response?.statusCode} - ${e.response?.data}';
+        print(errorMessage);
+
+        // 로컬 스토리지 초기화
+        final localStorage = await LocalStorage.getInstance();
+        await localStorage.handleProfileFetchFailure(errorMessage);
+
+        // 404 Not Found는 null 반환
         if (e.response?.statusCode == 404) {
           return null;
         }
+
+        throw Exception('Failed to connect to server: $e');
       }
     } catch (e) {
-      throw Exception('Failed to connect to server: $e');
+      final errorMessage = 'Failed to connect to server: $e';
+      print('프로필 조회 실패: $errorMessage');
+
+      // 로컬 스토리지 초기화
+      final localStorage = await LocalStorage.getInstance();
+      await localStorage.handleProfileFetchFailure(errorMessage);
+
+      throw Exception(errorMessage);
     }
   }
 

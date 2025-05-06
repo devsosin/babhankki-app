@@ -97,7 +97,8 @@ class _NearMatchingWidgetState extends ConsumerState<NearMatchingWidget> {
               borderRadius: BorderRadius.circular(10),
               child: _nearMatching != null
                   ? Image.network(
-                      '${ApiConstants.cloudFrontUrl}${ApiConstants.imagePath}/raw/${_nearMatching!.restaurant!.imageKey}',
+                      ApiConstants.getImageUrl(
+                          _nearMatching!.restaurant!.imageKey),
                       fit: BoxFit.fitWidth,
                       width: double.infinity,
                       height: 250,

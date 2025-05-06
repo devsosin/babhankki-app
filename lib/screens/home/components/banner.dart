@@ -61,7 +61,7 @@ class _BannerWidgetState extends ConsumerState<BannerWidget> {
               itemBuilder: (context, index) {
                 final banner = banners?[index];
                 return Image.network(
-                  '${ApiConstants.cloudFrontUrl}${ApiConstants.imagePath}/raw/${banner?.imageKey}',
+                  ApiConstants.getImageUrl(banner?.imageKey),
                   fit: BoxFit.cover,
                 );
               },
