@@ -7,6 +7,8 @@ import 'package:kakao_flutter_sdk_user/kakao_flutter_sdk_user.dart';
 import 'package:naver_login_sdk/naver_login_sdk.dart';
 import 'core/storage/local_storage.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,6 +40,11 @@ void main() async {
     clientSecret: dotenv.env['NAVER_CLIENT_SECRET'] ?? '',
     clientName: dotenv.env['NAVER_CLIENT_NAME'] ?? '',
     urlScheme: 'babhankkiapp', // iOS URL 스키마
+  );
+
+  // 파이어베이스 초기화
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
   );
 
   await LocalStorage.getInstance();

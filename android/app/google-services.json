@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "626312431690",
+    "project_id": "babhankki",
+    "storage_bucket": "babhankki.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:626312431690:android:3e54465c630fa7b9e63eb3",
+        "android_client_info": {
+          "package_name": "com.example.babhankki"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAmZ3dQwi8erAS_unZZXiqo9ZK_nXeQjsY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
