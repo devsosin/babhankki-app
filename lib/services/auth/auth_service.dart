@@ -73,16 +73,7 @@ class AuthService {
               } else {
                 responseData = response.data as Map<String, dynamic>;
               }
-
-              // 기본값 설정
-              bool hasProfile = false;
-              if (responseData.containsKey('has_profile')) {
-                hasProfile = responseData['has_profile'] is bool
-                    ? responseData['has_profile']
-                    : responseData['has_profile'] == 'true';
-              }
-
-              LoginData data = LoginData(hasProfile: hasProfile);
+              LoginData data = LoginData.fromJson(responseData['data']);
 
               return LoginResponse(
                 cookie: cookie,
