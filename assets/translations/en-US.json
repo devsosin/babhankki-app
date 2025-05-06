@@ -10,24 +10,20 @@
   },
   "onBoarding": [
     {
-      "title": "Matching Check",
-      "description": "Check the results of gender and extroversion"
+      "title": "Meeting List",
+      "description": "Select the restaurant you want to go to for a meeting"
     },
     {
-      "title": "Meeting Preparation",
-      "description": "Conveniently meet with Thursday, notification service"
+      "title": "Matching Data",
+      "description": "Check the personality of the people you will meet"
     },
     {
-      "title": "Meeting Progress",
-      "description": "Participate in 19:00, 3:3 dinner"
+      "title": "Content Room",
+      "description": "Enjoy the various contents prepared by BabhanKki"
     },
     {
-      "title": "Feedback Request",
-      "description": "Leave a satisfaction and re-matching request at 23:00"
-    },
-    {
-      "title": "Start",
-      "description": "Write a Google form and receive the first notification"
+      "title": "Start Babhankki",
+      "description": "Make a new story with dinner"
     }
   ],
   "button": {

@@ -14,7 +14,7 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   late PageController _pageController;
   int _currentPage = 0;
-  int _maxPage = 5;
+  int _maxPage = 4;
 
   @override
   void initState() {
