@@ -182,6 +182,8 @@ class SocialAuthService {
                 'email': userData['email'] ?? '',
                 'name': userData['name'] ?? '',
                 'phone': userData['mobile'] ?? '',
+                'gender': userData['gender'] == 'F' ? false : true,
+                'birth': '${userData['birthyear']}-${userData['birthday']}',
                 'profileImage': userData['profile_image'] ?? '',
               });
             } else {

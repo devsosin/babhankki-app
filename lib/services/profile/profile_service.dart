@@ -4,6 +4,7 @@ import 'package:babhankki_app/services/profile/dto/profile_request.dart';
 import 'package:babhankki_app/services/profile/dto/profile_response.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:developer' as developer;
 
 final profileServiceProvider = Provider<ProfileService>((ref) {
   return ProfileService(client: ref.watch(httpClientProvider));
@@ -57,7 +58,8 @@ class ProfileService {
 
         if (response.statusCode == 200) {
           // 프로필 조회 체크
-          return ProfileResponse.fromJson(response.data['data']);
+          developer.log('프로필 조회 응답: ${response.data}', name: 'ProfileService');
+          return ProfileResponse.fromJson(response.data);
         } else {
           throw Exception(
               'Failed to connect to server: ${response.statusMessage}');
