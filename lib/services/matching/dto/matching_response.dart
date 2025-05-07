@@ -40,10 +40,10 @@ class Matching with _$Matching {
   const factory Matching({
     required int id,
     required String status,
-    @JsonKey(name: 'is_participated') required bool? isParticipated,
-    @JsonKey(name: 'target_dt') required DateTime targetDt,
+    required bool? isParticipated,
+    required DateTime targetDt,
     required Restaurant? restaurant,
-    @JsonKey(name: 'chat_room') required ChatRoom? chatRoom,
+    required ContentRoom? room,
     required Review? review,
     List<dynamic>? participants,
   }) = _Matching;
@@ -65,14 +65,14 @@ class Review with _$Review {
 }
 
 @freezed
-class ChatRoom with _$ChatRoom {
-  const factory ChatRoom({
+class ContentRoom with _$ContentRoom {
+  const factory ContentRoom({
     required int id,
-    @JsonKey(name: 'created_at') required DateTime? createdAt,
-  }) = _ChatRoom;
+    required DateTime? createdAt,
+  }) = _ContentRoom;
 
-  factory ChatRoom.fromJson(Map<String, dynamic> json) =>
-      _$ChatRoomFromJson(json);
+  factory ContentRoom.fromJson(Map<String, dynamic> json) =>
+      _$ContentRoomFromJson(json);
 }
 
 @freezed

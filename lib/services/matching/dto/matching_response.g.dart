@@ -55,9 +55,9 @@ _$MatchingImpl _$$MatchingImplFromJson(Map<String, dynamic> json) =>
       restaurant: json['restaurant'] == null
           ? null
           : Restaurant.fromJson(json['restaurant'] as Map<String, dynamic>),
-      chatRoom: json['chat_room'] == null
+      room: json['room'] == null
           ? null
-          : ChatRoom.fromJson(json['chat_room'] as Map<String, dynamic>),
+          : ContentRoom.fromJson(json['room'] as Map<String, dynamic>),
       review: json['review'] == null
           ? null
           : Review.fromJson(json['review'] as Map<String, dynamic>),
@@ -71,7 +71,7 @@ Map<String, dynamic> _$$MatchingImplToJson(_$MatchingImpl instance) =>
       'is_participated': instance.isParticipated,
       'target_dt': instance.targetDt.toIso8601String(),
       'restaurant': instance.restaurant?.toJson(),
-      'chat_room': instance.chatRoom?.toJson(),
+      'room': instance.room?.toJson(),
       'review': instance.review?.toJson(),
       'participants': instance.participants,
     };
@@ -93,15 +93,15 @@ Map<String, dynamic> _$$ReviewImplToJson(_$ReviewImpl instance) =>
       'created_at': instance.createdAt?.toIso8601String(),
     };
 
-_$ChatRoomImpl _$$ChatRoomImplFromJson(Map<String, dynamic> json) =>
-    _$ChatRoomImpl(
+_$ContentRoomImpl _$$ContentRoomImplFromJson(Map<String, dynamic> json) =>
+    _$ContentRoomImpl(
       id: (json['id'] as num).toInt(),
       createdAt: json['created_at'] == null
           ? null
           : DateTime.parse(json['created_at'] as String),
     );
 
-Map<String, dynamic> _$$ChatRoomImplToJson(_$ChatRoomImpl instance) =>
+Map<String, dynamic> _$$ContentRoomImplToJson(_$ContentRoomImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'created_at': instance.createdAt?.toIso8601String(),

@@ -49,7 +49,7 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
           isParticipated: false,
           targetDt: DateTime.now(),
           restaurant: null,
-          chatRoom: null,
+          room: null,
           review: null,
         ),
       );
@@ -84,7 +84,7 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
     setState(() {
       _matchings = response?.data.matchings ?? [];
       _blueDotDays = _matchings
-          .where((matching) => matching.status == 'WAIT')
+          .where((matching) => matching.status != 'FINISH')
           .map((matching) => matching.targetDt)
           .toSet();
       _greenDotDays = _matchings
