@@ -7,6 +7,7 @@ import '../services/auth/auth_service.dart';
 import '../services/auth/dto/login_request.dart';
 import './phone_verification_screen.dart';
 import '../core/storage/local_storage.dart';
+import '../services/profile/profile_service.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -30,12 +31,42 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         _authService = ref.read(authServiceProvider);
+        _checkAlreadyLoggedIn();
       }
     });
   }
 
   Future<void> _getLocalStorage() async {
     localStorage = await LocalStorage.getInstance();
+  }
+
+  Future<void> _checkAlreadyLoggedIn() async {
+    if (localStorage != null && localStorage!.isLoggedIn()) {
+      // 이미 로그인된 상태라면 홈 화면으로 이동
+      final loginType = localStorage!.getString(LocalStorage.KEY_LOGIN_TYPE);
+      print('✅ 이미 로그인된 상태입니다: $loginType');
+
+      try {
+        // 프로필 정보 확인
+        final profileService = ref.read(profileServiceProvider);
+        final profile = await profileService.getProfile();
+
+        if (profile != null) {
+          // 프로필이 있으면 홈으로 이동
+          if (mounted) {
+            context.go('/');
+          }
+        } else {
+          // 프로필이 없으면 프로필 생성 페이지로 이동
+          if (mounted) {
+            context.go('/personal');
+          }
+        }
+      } catch (e) {
+        print('⚠️ 프로필 확인 중 오류 발생: $e');
+        // 오류 발생 시 로그인 화면에 머무름
+      }
+    }
   }
 
   Future<void> _handleSocialLogin(BuildContext context, String provider) async {
@@ -106,21 +137,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         final response = await _authService!.login(request);
         print('✅ 서버 회원가입/로그인 완료: ${response.data.hasProfile}');
 
-        // 로컬 스토리지에 토큰 수동 저장 (테스트용)
+        // 로컬 스토리지에 로그인 정보 저장
         try {
           if (localStorage != null) {
-            await Future.wait([
-              localStorage!
-                  .setString('authorization', response.cookie.authorization),
-              localStorage!.setString('refresh', response.cookie.refresh),
-            ]).then((_) {
-              print('✅ 토큰 저장 완료');
-            });
+            await localStorage!.saveLoginInfo(
+              authToken: response.cookie.authorization,
+              refreshToken: response.cookie.refresh,
+              loginType: userData['login_type']!,
+              userInfo: userData,
+            );
+            print('✅ 로그인 정보 저장 완료');
           } else {
-            print('⚠️ 토큰 저장 실패: localStorage가 null입니다');
+            print('⚠️ 로그인 정보 저장 실패: localStorage가 null입니다');
           }
         } catch (storageError) {
-          print('⚠️ 토큰 저장 중 오류 발생: $storageError');
+          print('⚠️ 로그인 정보 저장 중 오류 발생: $storageError');
         }
 
         if (mounted) {

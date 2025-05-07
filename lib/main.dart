@@ -40,21 +40,24 @@ void main() async {
     urlScheme: 'babhankkiapp', // iOS URL 스키마
   );
 
-  await LocalStorage.getInstance();
-
-  // 개발 모드에서 토큰 초기화 (앱 시작 시마다 로그인 화면을 보여주기 위함)
+  // 로컬 스토리지 초기화
   final localStorage = await LocalStorage.getInstance();
-  await localStorage.remove('authorization');
-  await localStorage.remove('refresh');
-  print('✅ 개발 모드: 로그인 정보가 초기화되었습니다');
+
+  // 로그인 상태 확인
+  final isLoggedIn = localStorage.isLoggedIn();
+  print('로그인 상태: ${isLoggedIn ? "로그인됨" : "로그인 필요"}');
+
+  // 개발 모드에서만 사용 (자동 로그인 비활성화) - 배포 시 주석 처리
+  // await localStorage.clearLoginInfo();
+  // print('✅ 개발 모드: 로그인 정보가 초기화되었습니다');
 
   runApp(
-    EasyLocalization(
-      supportedLocales: const [Locale('ko', 'KR'), Locale('en', 'US')],
-      path: 'assets/translations',
-      fallbackLocale: const Locale('ko', 'KR'),
-      child: const ProviderScope(
-        child: MyApp(),
+    ProviderScope(
+      child: EasyLocalization(
+        supportedLocales: const [Locale('ko', 'KR')],
+        path: 'assets/translations',
+        fallbackLocale: const Locale('ko', 'KR'),
+        child: const MyApp(),
       ),
     ),
   );
