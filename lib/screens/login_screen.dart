@@ -12,6 +12,7 @@ import './phone_verification_screen.dart';
 import '../core/storage/local_storage.dart';
 import '../core/module/device_info/device_info_service.dart';
 import '../services/profile/profile_service.dart';
+
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({Key? key}) : super(key: key);
 
@@ -156,13 +157,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           await _pushService!.createPushToken(pushTokenRequest);
         }
 
-        // 로컬 스토리지에 토큰 수동 저장 (테스트용)
-        try {
-          if (localStorage != null) {
-            await localStorage!
-                .setString('authorization', response.cookie.authorization);
-            await localStorage!.setString('refresh', response.cookie.refresh);
-            print('✅ 토큰 저장 완료');
         // 로컬 스토리지에 로그인 정보 저장
         try {
           if (localStorage != null) {
