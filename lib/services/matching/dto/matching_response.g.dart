@@ -9,15 +9,29 @@ part of 'matching_response.dart';
 _$MatchingResponseImpl _$$MatchingResponseImplFromJson(
         Map<String, dynamic> json) =>
     _$MatchingResponseImpl(
-      matchings: (json['data'] as List<dynamic>)
-          .map((e) => Matching.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      data: MatchingData.fromJson(json['data'] as Map<String, dynamic>),
+      message: json['message'] as String?,
+      timestamp: json['timestamp'] as String?,
     );
 
 Map<String, dynamic> _$$MatchingResponseImplToJson(
         _$MatchingResponseImpl instance) =>
     <String, dynamic>{
-      'data': instance.matchings.map((e) => e.toJson()).toList(),
+      'data': instance.data.toJson(),
+      'message': instance.message,
+      'timestamp': instance.timestamp,
+    };
+
+_$MatchingDataImpl _$$MatchingDataImplFromJson(Map<String, dynamic> json) =>
+    _$MatchingDataImpl(
+      matchings: (json['matchings'] as List<dynamic>)
+          .map((e) => Matching.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$$MatchingDataImplToJson(_$MatchingDataImpl instance) =>
+    <String, dynamic>{
+      'matchings': instance.matchings.map((e) => e.toJson()).toList(),
     };
 
 _$MatchingDetailResponseImpl _$$MatchingDetailResponseImplFromJson(
@@ -47,6 +61,7 @@ _$MatchingImpl _$$MatchingImplFromJson(Map<String, dynamic> json) =>
       review: json['review'] == null
           ? null
           : Review.fromJson(json['review'] as Map<String, dynamic>),
+      participants: json['participants'] as List<dynamic>?,
     );
 
 Map<String, dynamic> _$$MatchingImplToJson(_$MatchingImpl instance) =>
@@ -58,6 +73,7 @@ Map<String, dynamic> _$$MatchingImplToJson(_$MatchingImpl instance) =>
       'restaurant': instance.restaurant?.toJson(),
       'chat_room': instance.chatRoom?.toJson(),
       'review': instance.review?.toJson(),
+      'participants': instance.participants,
     };
 
 _$ReviewImpl _$$ReviewImplFromJson(Map<String, dynamic> json) => _$ReviewImpl(

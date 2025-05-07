@@ -16,4 +16,23 @@ class ApiConstants {
 
   // 에러 코드
   static const String invalidInput = 'INVALID_INPUT';
+
+  // 이미지 URL 생성 헬퍼 메서드
+  static String getImageUrl(String? imageKey) {
+    if (imageKey == null || imageKey.isEmpty) {
+      print('imageKey가 없습니다.');
+      return ''; // 이미지 키가 없을 경우 빈 문자열 반환
+    }
+
+    // imageKey가 http 또는 https로 시작하는 경우 전체 URL로 간주
+    if (imageKey.startsWith('http://') || imageKey.startsWith('https://')) {
+      print('imageKey가 http 또는 https로 시작합니다.');
+      return imageKey;
+    }
+    print('imageKey: $imageKey');
+    print('${cloudFrontUrl}$imagePath/raw/$imageKey');
+
+    // CloudFront URL과 이미지 경로를 결합하여 /image/raw/키 형식으로 반환
+    return '$cloudFrontUrl$imagePath/raw/$imageKey';
+  }
 }

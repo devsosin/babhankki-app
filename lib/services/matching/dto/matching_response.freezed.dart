@@ -20,8 +20,9 @@ MatchingResponse _$MatchingResponseFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$MatchingResponse {
-  @JsonKey(name: 'data')
-  List<Matching> get matchings => throw _privateConstructorUsedError;
+  MatchingData get data => throw _privateConstructorUsedError;
+  String? get message => throw _privateConstructorUsedError;
+  String? get timestamp => throw _privateConstructorUsedError;
 
   /// Serializes this MatchingResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -39,7 +40,9 @@ abstract class $MatchingResponseCopyWith<$Res> {
           MatchingResponse value, $Res Function(MatchingResponse) then) =
       _$MatchingResponseCopyWithImpl<$Res, MatchingResponse>;
   @useResult
-  $Res call({@JsonKey(name: 'data') List<Matching> matchings});
+  $Res call({MatchingData data, String? message, String? timestamp});
+
+  $MatchingDataCopyWith<$Res> get data;
 }
 
 /// @nodoc
@@ -57,14 +60,34 @@ class _$MatchingResponseCopyWithImpl<$Res, $Val extends MatchingResponse>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? matchings = null,
+    Object? data = null,
+    Object? message = freezed,
+    Object? timestamp = freezed,
   }) {
     return _then(_value.copyWith(
-      matchings: null == matchings
-          ? _value.matchings
-          : matchings // ignore: cast_nullable_to_non_nullable
-              as List<Matching>,
+      data: null == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as MatchingData,
+      message: freezed == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String?,
+      timestamp: freezed == timestamp
+          ? _value.timestamp
+          : timestamp // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
+  }
+
+  /// Create a copy of MatchingResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $MatchingDataCopyWith<$Res> get data {
+    return $MatchingDataCopyWith<$Res>(_value.data, (value) {
+      return _then(_value.copyWith(data: value) as $Val);
+    });
   }
 }
 
@@ -76,7 +99,10 @@ abstract class _$$MatchingResponseImplCopyWith<$Res>
       __$$MatchingResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({@JsonKey(name: 'data') List<Matching> matchings});
+  $Res call({MatchingData data, String? message, String? timestamp});
+
+  @override
+  $MatchingDataCopyWith<$Res> get data;
 }
 
 /// @nodoc
@@ -92,13 +118,23 @@ class __$$MatchingResponseImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? matchings = null,
+    Object? data = null,
+    Object? message = freezed,
+    Object? timestamp = freezed,
   }) {
     return _then(_$MatchingResponseImpl(
-      matchings: null == matchings
-          ? _value._matchings
-          : matchings // ignore: cast_nullable_to_non_nullable
-              as List<Matching>,
+      data: null == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as MatchingData,
+      message: freezed == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String?,
+      timestamp: freezed == timestamp
+          ? _value.timestamp
+          : timestamp // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -107,24 +143,21 @@ class __$$MatchingResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$MatchingResponseImpl implements _MatchingResponse {
   const _$MatchingResponseImpl(
-      {@JsonKey(name: 'data') required final List<Matching> matchings})
-      : _matchings = matchings;
+      {required this.data, this.message, this.timestamp});
 
   factory _$MatchingResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$MatchingResponseImplFromJson(json);
 
-  final List<Matching> _matchings;
   @override
-  @JsonKey(name: 'data')
-  List<Matching> get matchings {
-    if (_matchings is EqualUnmodifiableListView) return _matchings;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_matchings);
-  }
+  final MatchingData data;
+  @override
+  final String? message;
+  @override
+  final String? timestamp;
 
   @override
   String toString() {
-    return 'MatchingResponse(matchings: $matchings)';
+    return 'MatchingResponse(data: $data, message: $message, timestamp: $timestamp)';
   }
 
   @override
@@ -132,14 +165,15 @@ class _$MatchingResponseImpl implements _MatchingResponse {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$MatchingResponseImpl &&
-            const DeepCollectionEquality()
-                .equals(other._matchings, _matchings));
+            (identical(other.data, data) || other.data == data) &&
+            (identical(other.message, message) || other.message == message) &&
+            (identical(other.timestamp, timestamp) ||
+                other.timestamp == timestamp));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_matchings));
+  int get hashCode => Object.hash(runtimeType, data, message, timestamp);
 
   /// Create a copy of MatchingResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -160,21 +194,183 @@ class _$MatchingResponseImpl implements _MatchingResponse {
 
 abstract class _MatchingResponse implements MatchingResponse {
   const factory _MatchingResponse(
-          {@JsonKey(name: 'data') required final List<Matching> matchings}) =
-      _$MatchingResponseImpl;
+      {required final MatchingData data,
+      final String? message,
+      final String? timestamp}) = _$MatchingResponseImpl;
 
   factory _MatchingResponse.fromJson(Map<String, dynamic> json) =
       _$MatchingResponseImpl.fromJson;
 
   @override
-  @JsonKey(name: 'data')
-  List<Matching> get matchings;
+  MatchingData get data;
+  @override
+  String? get message;
+  @override
+  String? get timestamp;
 
   /// Create a copy of MatchingResponse
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$MatchingResponseImplCopyWith<_$MatchingResponseImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+MatchingData _$MatchingDataFromJson(Map<String, dynamic> json) {
+  return _MatchingData.fromJson(json);
+}
+
+/// @nodoc
+mixin _$MatchingData {
+  List<Matching> get matchings => throw _privateConstructorUsedError;
+
+  /// Serializes this MatchingData to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of MatchingData
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $MatchingDataCopyWith<MatchingData> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $MatchingDataCopyWith<$Res> {
+  factory $MatchingDataCopyWith(
+          MatchingData value, $Res Function(MatchingData) then) =
+      _$MatchingDataCopyWithImpl<$Res, MatchingData>;
+  @useResult
+  $Res call({List<Matching> matchings});
+}
+
+/// @nodoc
+class _$MatchingDataCopyWithImpl<$Res, $Val extends MatchingData>
+    implements $MatchingDataCopyWith<$Res> {
+  _$MatchingDataCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of MatchingData
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? matchings = null,
+  }) {
+    return _then(_value.copyWith(
+      matchings: null == matchings
+          ? _value.matchings
+          : matchings // ignore: cast_nullable_to_non_nullable
+              as List<Matching>,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$MatchingDataImplCopyWith<$Res>
+    implements $MatchingDataCopyWith<$Res> {
+  factory _$$MatchingDataImplCopyWith(
+          _$MatchingDataImpl value, $Res Function(_$MatchingDataImpl) then) =
+      __$$MatchingDataImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({List<Matching> matchings});
+}
+
+/// @nodoc
+class __$$MatchingDataImplCopyWithImpl<$Res>
+    extends _$MatchingDataCopyWithImpl<$Res, _$MatchingDataImpl>
+    implements _$$MatchingDataImplCopyWith<$Res> {
+  __$$MatchingDataImplCopyWithImpl(
+      _$MatchingDataImpl _value, $Res Function(_$MatchingDataImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of MatchingData
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? matchings = null,
+  }) {
+    return _then(_$MatchingDataImpl(
+      matchings: null == matchings
+          ? _value._matchings
+          : matchings // ignore: cast_nullable_to_non_nullable
+              as List<Matching>,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$MatchingDataImpl implements _MatchingData {
+  const _$MatchingDataImpl({required final List<Matching> matchings})
+      : _matchings = matchings;
+
+  factory _$MatchingDataImpl.fromJson(Map<String, dynamic> json) =>
+      _$$MatchingDataImplFromJson(json);
+
+  final List<Matching> _matchings;
+  @override
+  List<Matching> get matchings {
+    if (_matchings is EqualUnmodifiableListView) return _matchings;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_matchings);
+  }
+
+  @override
+  String toString() {
+    return 'MatchingData(matchings: $matchings)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MatchingDataImpl &&
+            const DeepCollectionEquality()
+                .equals(other._matchings, _matchings));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_matchings));
+
+  /// Create a copy of MatchingData
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MatchingDataImplCopyWith<_$MatchingDataImpl> get copyWith =>
+      __$$MatchingDataImplCopyWithImpl<_$MatchingDataImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$MatchingDataImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _MatchingData implements MatchingData {
+  const factory _MatchingData({required final List<Matching> matchings}) =
+      _$MatchingDataImpl;
+
+  factory _MatchingData.fromJson(Map<String, dynamic> json) =
+      _$MatchingDataImpl.fromJson;
+
+  @override
+  List<Matching> get matchings;
+
+  /// Create a copy of MatchingData
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MatchingDataImplCopyWith<_$MatchingDataImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -363,11 +559,15 @@ Matching _$MatchingFromJson(Map<String, dynamic> json) {
 mixin _$Matching {
   int get id => throw _privateConstructorUsedError;
   String get status => throw _privateConstructorUsedError;
+  @JsonKey(name: 'is_participated')
   bool? get isParticipated => throw _privateConstructorUsedError;
+  @JsonKey(name: 'target_dt')
   DateTime get targetDt => throw _privateConstructorUsedError;
   Restaurant? get restaurant => throw _privateConstructorUsedError;
+  @JsonKey(name: 'chat_room')
   ChatRoom? get chatRoom => throw _privateConstructorUsedError;
   Review? get review => throw _privateConstructorUsedError;
+  List<dynamic>? get participants => throw _privateConstructorUsedError;
 
   /// Serializes this Matching to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -387,11 +587,12 @@ abstract class $MatchingCopyWith<$Res> {
   $Res call(
       {int id,
       String status,
-      bool? isParticipated,
-      DateTime targetDt,
+      @JsonKey(name: 'is_participated') bool? isParticipated,
+      @JsonKey(name: 'target_dt') DateTime targetDt,
       Restaurant? restaurant,
-      ChatRoom? chatRoom,
-      Review? review});
+      @JsonKey(name: 'chat_room') ChatRoom? chatRoom,
+      Review? review,
+      List<dynamic>? participants});
 
   $RestaurantCopyWith<$Res>? get restaurant;
   $ChatRoomCopyWith<$Res>? get chatRoom;
@@ -420,6 +621,7 @@ class _$MatchingCopyWithImpl<$Res, $Val extends Matching>
     Object? restaurant = freezed,
     Object? chatRoom = freezed,
     Object? review = freezed,
+    Object? participants = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -450,6 +652,10 @@ class _$MatchingCopyWithImpl<$Res, $Val extends Matching>
           ? _value.review
           : review // ignore: cast_nullable_to_non_nullable
               as Review?,
+      participants: freezed == participants
+          ? _value.participants
+          : participants // ignore: cast_nullable_to_non_nullable
+              as List<dynamic>?,
     ) as $Val);
   }
 
@@ -507,11 +713,12 @@ abstract class _$$MatchingImplCopyWith<$Res>
   $Res call(
       {int id,
       String status,
-      bool? isParticipated,
-      DateTime targetDt,
+      @JsonKey(name: 'is_participated') bool? isParticipated,
+      @JsonKey(name: 'target_dt') DateTime targetDt,
       Restaurant? restaurant,
-      ChatRoom? chatRoom,
-      Review? review});
+      @JsonKey(name: 'chat_room') ChatRoom? chatRoom,
+      Review? review,
+      List<dynamic>? participants});
 
   @override
   $RestaurantCopyWith<$Res>? get restaurant;
@@ -541,6 +748,7 @@ class __$$MatchingImplCopyWithImpl<$Res>
     Object? restaurant = freezed,
     Object? chatRoom = freezed,
     Object? review = freezed,
+    Object? participants = freezed,
   }) {
     return _then(_$MatchingImpl(
       id: null == id
@@ -571,6 +779,10 @@ class __$$MatchingImplCopyWithImpl<$Res>
           ? _value.review
           : review // ignore: cast_nullable_to_non_nullable
               as Review?,
+      participants: freezed == participants
+          ? _value._participants
+          : participants // ignore: cast_nullable_to_non_nullable
+              as List<dynamic>?,
     ));
   }
 }
@@ -581,11 +793,13 @@ class _$MatchingImpl implements _Matching {
   const _$MatchingImpl(
       {required this.id,
       required this.status,
-      required this.isParticipated,
-      required this.targetDt,
+      @JsonKey(name: 'is_participated') required this.isParticipated,
+      @JsonKey(name: 'target_dt') required this.targetDt,
       required this.restaurant,
-      required this.chatRoom,
-      required this.review});
+      @JsonKey(name: 'chat_room') required this.chatRoom,
+      required this.review,
+      final List<dynamic>? participants})
+      : _participants = participants;
 
   factory _$MatchingImpl.fromJson(Map<String, dynamic> json) =>
       _$$MatchingImplFromJson(json);
@@ -595,19 +809,31 @@ class _$MatchingImpl implements _Matching {
   @override
   final String status;
   @override
+  @JsonKey(name: 'is_participated')
   final bool? isParticipated;
   @override
+  @JsonKey(name: 'target_dt')
   final DateTime targetDt;
   @override
   final Restaurant? restaurant;
   @override
+  @JsonKey(name: 'chat_room')
   final ChatRoom? chatRoom;
   @override
   final Review? review;
+  final List<dynamic>? _participants;
+  @override
+  List<dynamic>? get participants {
+    final value = _participants;
+    if (value == null) return null;
+    if (_participants is EqualUnmodifiableListView) return _participants;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
 
   @override
   String toString() {
-    return 'Matching(id: $id, status: $status, isParticipated: $isParticipated, targetDt: $targetDt, restaurant: $restaurant, chatRoom: $chatRoom, review: $review)';
+    return 'Matching(id: $id, status: $status, isParticipated: $isParticipated, targetDt: $targetDt, restaurant: $restaurant, chatRoom: $chatRoom, review: $review, participants: $participants)';
   }
 
   @override
@@ -625,13 +851,23 @@ class _$MatchingImpl implements _Matching {
                 other.restaurant == restaurant) &&
             (identical(other.chatRoom, chatRoom) ||
                 other.chatRoom == chatRoom) &&
-            (identical(other.review, review) || other.review == review));
+            (identical(other.review, review) || other.review == review) &&
+            const DeepCollectionEquality()
+                .equals(other._participants, _participants));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, status, isParticipated,
-      targetDt, restaurant, chatRoom, review);
+  int get hashCode => Object.hash(
+      runtimeType,
+      id,
+      status,
+      isParticipated,
+      targetDt,
+      restaurant,
+      chatRoom,
+      review,
+      const DeepCollectionEquality().hash(_participants));
 
   /// Create a copy of Matching
   /// with the given fields replaced by the non-null parameter values.
@@ -653,11 +889,12 @@ abstract class _Matching implements Matching {
   const factory _Matching(
       {required final int id,
       required final String status,
-      required final bool? isParticipated,
-      required final DateTime targetDt,
+      @JsonKey(name: 'is_participated') required final bool? isParticipated,
+      @JsonKey(name: 'target_dt') required final DateTime targetDt,
       required final Restaurant? restaurant,
-      required final ChatRoom? chatRoom,
-      required final Review? review}) = _$MatchingImpl;
+      @JsonKey(name: 'chat_room') required final ChatRoom? chatRoom,
+      required final Review? review,
+      final List<dynamic>? participants}) = _$MatchingImpl;
 
   factory _Matching.fromJson(Map<String, dynamic> json) =
       _$MatchingImpl.fromJson;
@@ -667,15 +904,20 @@ abstract class _Matching implements Matching {
   @override
   String get status;
   @override
+  @JsonKey(name: 'is_participated')
   bool? get isParticipated;
   @override
+  @JsonKey(name: 'target_dt')
   DateTime get targetDt;
   @override
   Restaurant? get restaurant;
   @override
+  @JsonKey(name: 'chat_room')
   ChatRoom? get chatRoom;
   @override
   Review? get review;
+  @override
+  List<dynamic>? get participants;
 
   /// Create a copy of Matching
   /// with the given fields replaced by the non-null parameter values.
@@ -692,8 +934,10 @@ Review _$ReviewFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$Review {
   int get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'prefer_id')
   int get preferId => throw _privateConstructorUsedError;
   String get feedback => throw _privateConstructorUsedError;
+  @JsonKey(name: 'created_at')
   DateTime? get createdAt => throw _privateConstructorUsedError;
 
   /// Serializes this Review to a JSON map.
@@ -710,7 +954,11 @@ abstract class $ReviewCopyWith<$Res> {
   factory $ReviewCopyWith(Review value, $Res Function(Review) then) =
       _$ReviewCopyWithImpl<$Res, Review>;
   @useResult
-  $Res call({int id, int preferId, String feedback, DateTime? createdAt});
+  $Res call(
+      {int id,
+      @JsonKey(name: 'prefer_id') int preferId,
+      String feedback,
+      @JsonKey(name: 'created_at') DateTime? createdAt});
 }
 
 /// @nodoc
@@ -761,7 +1009,11 @@ abstract class _$$ReviewImplCopyWith<$Res> implements $ReviewCopyWith<$Res> {
       __$$ReviewImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, int preferId, String feedback, DateTime? createdAt});
+  $Res call(
+      {int id,
+      @JsonKey(name: 'prefer_id') int preferId,
+      String feedback,
+      @JsonKey(name: 'created_at') DateTime? createdAt});
 }
 
 /// @nodoc
@@ -808,9 +1060,9 @@ class __$$ReviewImplCopyWithImpl<$Res>
 class _$ReviewImpl implements _Review {
   const _$ReviewImpl(
       {required this.id,
-      required this.preferId,
+      @JsonKey(name: 'prefer_id') required this.preferId,
       required this.feedback,
-      required this.createdAt});
+      @JsonKey(name: 'created_at') required this.createdAt});
 
   factory _$ReviewImpl.fromJson(Map<String, dynamic> json) =>
       _$$ReviewImplFromJson(json);
@@ -818,10 +1070,12 @@ class _$ReviewImpl implements _Review {
   @override
   final int id;
   @override
+  @JsonKey(name: 'prefer_id')
   final int preferId;
   @override
   final String feedback;
   @override
+  @JsonKey(name: 'created_at')
   final DateTime? createdAt;
 
   @override
@@ -866,20 +1120,23 @@ class _$ReviewImpl implements _Review {
 
 abstract class _Review implements Review {
   const factory _Review(
-      {required final int id,
-      required final int preferId,
-      required final String feedback,
-      required final DateTime? createdAt}) = _$ReviewImpl;
+          {required final int id,
+          @JsonKey(name: 'prefer_id') required final int preferId,
+          required final String feedback,
+          @JsonKey(name: 'created_at') required final DateTime? createdAt}) =
+      _$ReviewImpl;
 
   factory _Review.fromJson(Map<String, dynamic> json) = _$ReviewImpl.fromJson;
 
   @override
   int get id;
   @override
+  @JsonKey(name: 'prefer_id')
   int get preferId;
   @override
   String get feedback;
   @override
+  @JsonKey(name: 'created_at')
   DateTime? get createdAt;
 
   /// Create a copy of Review
@@ -897,6 +1154,7 @@ ChatRoom _$ChatRoomFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$ChatRoom {
   int get id => throw _privateConstructorUsedError;
+  @JsonKey(name: 'created_at')
   DateTime? get createdAt => throw _privateConstructorUsedError;
 
   /// Serializes this ChatRoom to a JSON map.
@@ -914,7 +1172,7 @@ abstract class $ChatRoomCopyWith<$Res> {
   factory $ChatRoomCopyWith(ChatRoom value, $Res Function(ChatRoom) then) =
       _$ChatRoomCopyWithImpl<$Res, ChatRoom>;
   @useResult
-  $Res call({int id, DateTime? createdAt});
+  $Res call({int id, @JsonKey(name: 'created_at') DateTime? createdAt});
 }
 
 /// @nodoc
@@ -956,7 +1214,7 @@ abstract class _$$ChatRoomImplCopyWith<$Res>
       __$$ChatRoomImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, DateTime? createdAt});
+  $Res call({int id, @JsonKey(name: 'created_at') DateTime? createdAt});
 }
 
 /// @nodoc
@@ -991,7 +1249,8 @@ class __$$ChatRoomImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$ChatRoomImpl implements _ChatRoom {
-  const _$ChatRoomImpl({required this.id, required this.createdAt});
+  const _$ChatRoomImpl(
+      {required this.id, @JsonKey(name: 'created_at') required this.createdAt});
 
   factory _$ChatRoomImpl.fromJson(Map<String, dynamic> json) =>
       _$$ChatRoomImplFromJson(json);
@@ -999,6 +1258,7 @@ class _$ChatRoomImpl implements _ChatRoom {
   @override
   final int id;
   @override
+  @JsonKey(name: 'created_at')
   final DateTime? createdAt;
 
   @override
@@ -1038,8 +1298,9 @@ class _$ChatRoomImpl implements _ChatRoom {
 
 abstract class _ChatRoom implements ChatRoom {
   const factory _ChatRoom(
-      {required final int id,
-      required final DateTime? createdAt}) = _$ChatRoomImpl;
+          {required final int id,
+          @JsonKey(name: 'created_at') required final DateTime? createdAt}) =
+      _$ChatRoomImpl;
 
   factory _ChatRoom.fromJson(Map<String, dynamic> json) =
       _$ChatRoomImpl.fromJson;
@@ -1047,6 +1308,7 @@ abstract class _ChatRoom implements ChatRoom {
   @override
   int get id;
   @override
+  @JsonKey(name: 'created_at')
   DateTime? get createdAt;
 
   /// Create a copy of ChatRoom
@@ -1065,7 +1327,9 @@ Restaurant _$RestaurantFromJson(Map<String, dynamic> json) {
 mixin _$Restaurant {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'map_key')
   String get mapKey => throw _privateConstructorUsedError;
+  @JsonKey(name: 'image_key')
   String get imageKey => throw _privateConstructorUsedError;
   String get city => throw _privateConstructorUsedError;
   String get region => throw _privateConstructorUsedError;
@@ -1089,8 +1353,8 @@ abstract class $RestaurantCopyWith<$Res> {
   $Res call(
       {int id,
       String name,
-      String mapKey,
-      String imageKey,
+      @JsonKey(name: 'map_key') String mapKey,
+      @JsonKey(name: 'image_key') String imageKey,
       String city,
       String region});
 }
@@ -1157,8 +1421,8 @@ abstract class _$$RestaurantImplCopyWith<$Res>
   $Res call(
       {int id,
       String name,
-      String mapKey,
-      String imageKey,
+      @JsonKey(name: 'map_key') String mapKey,
+      @JsonKey(name: 'image_key') String imageKey,
       String city,
       String region});
 }
@@ -1218,8 +1482,8 @@ class _$RestaurantImpl implements _Restaurant {
   const _$RestaurantImpl(
       {required this.id,
       required this.name,
-      required this.mapKey,
-      required this.imageKey,
+      @JsonKey(name: 'map_key') required this.mapKey,
+      @JsonKey(name: 'image_key') required this.imageKey,
       required this.city,
       required this.region});
 
@@ -1231,8 +1495,10 @@ class _$RestaurantImpl implements _Restaurant {
   @override
   final String name;
   @override
+  @JsonKey(name: 'map_key')
   final String mapKey;
   @override
+  @JsonKey(name: 'image_key')
   final String imageKey;
   @override
   final String city;
@@ -1283,8 +1549,8 @@ abstract class _Restaurant implements Restaurant {
   const factory _Restaurant(
       {required final int id,
       required final String name,
-      required final String mapKey,
-      required final String imageKey,
+      @JsonKey(name: 'map_key') required final String mapKey,
+      @JsonKey(name: 'image_key') required final String imageKey,
       required final String city,
       required final String region}) = _$RestaurantImpl;
 
@@ -1296,8 +1562,10 @@ abstract class _Restaurant implements Restaurant {
   @override
   String get name;
   @override
+  @JsonKey(name: 'map_key')
   String get mapKey;
   @override
+  @JsonKey(name: 'image_key')
   String get imageKey;
   @override
   String get city;
