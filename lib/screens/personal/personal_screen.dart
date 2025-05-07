@@ -43,11 +43,10 @@ class _PersonalScreenState extends ConsumerState<PersonalScreen> {
   void nextPage() {
     setState(() {
       pageIndex++;
-      if (pageIndex == 4) {
-        Future.wait([
-          localStorage.remove('interestTest'),
-          localStorage.remove('personalTest'),
-        ]).then((_) {
+      if (pageIndex == 3) {
+        localStorage.remove('personalTest');
+      } else if (pageIndex == 4) {
+        localStorage.remove('interestTest').then((_) {
           // 성향테스트 종료 후 온보딩 페이지 이동
           context.go('/onboarding');
         });

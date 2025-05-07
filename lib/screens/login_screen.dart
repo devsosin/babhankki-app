@@ -129,13 +129,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         // 로컬 스토리지에 토큰 수동 저장 (테스트용)
         try {
           if (localStorage != null) {
-            await Future.wait([
-              localStorage!
-                  .setString('authorization', response.cookie.authorization),
-              localStorage!.setString('refresh', response.cookie.refresh),
-            ]).then((_) {
-              print('✅ 토큰 저장 완료');
-            });
+            await localStorage!
+                .setString('authorization', response.cookie.authorization);
+            await localStorage!.setString('refresh', response.cookie.refresh);
+            print('✅ 토큰 저장 완료');
           } else {
             print('⚠️ 토큰 저장 실패: localStorage가 null입니다');
           }
@@ -164,8 +161,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         // 테스트용 토큰 저장 (실제 서비스에서는 제거)
         try {
           if (localStorage != null) {
-            localStorage!.setString('authorization', 'Bearer test_token');
-            localStorage!.setString('refresh', 'test_refresh_token');
+            await localStorage!.setString('authorization', 'Bearer test_token');
+            await localStorage!.setString('refresh', 'test_refresh_token');
             print('✅ 테스트 토큰 저장 완료');
           } else {
             print('⚠️ 테스트 토큰 저장 실패: localStorage가 null입니다');
