@@ -6,11 +6,21 @@ part 'matching_response.g.dart';
 @freezed
 class MatchingResponse with _$MatchingResponse {
   const factory MatchingResponse({
-    @JsonKey(name: 'data') required List<Matching> matchings,
+    required MatchingData data,
   }) = _MatchingResponse;
 
   factory MatchingResponse.fromJson(Map<String, dynamic> json) =>
       _$MatchingResponseFromJson(json);
+}
+
+@freezed
+class MatchingData with _$MatchingData {
+  const factory MatchingData({
+    required List<Matching> matchings,
+  }) = _MatchingData;
+
+  factory MatchingData.fromJson(Map<String, dynamic> json) =>
+      _$MatchingDataFromJson(json);
 }
 
 @freezed
@@ -31,7 +41,7 @@ class Matching with _$Matching {
     required bool? isParticipated,
     required DateTime targetDt,
     required Restaurant? restaurant,
-    required ChatRoom? chatRoom,
+    required ContentRoom? room,
     required Review? review,
   }) = _Matching;
 
@@ -52,14 +62,14 @@ class Review with _$Review {
 }
 
 @freezed
-class ChatRoom with _$ChatRoom {
-  const factory ChatRoom({
+class ContentRoom with _$ContentRoom {
+  const factory ContentRoom({
     required int id,
     required DateTime? createdAt,
-  }) = _ChatRoom;
+  }) = _ContentRoom;
 
-  factory ChatRoom.fromJson(Map<String, dynamic> json) =>
-      _$ChatRoomFromJson(json);
+  factory ContentRoom.fromJson(Map<String, dynamic> json) =>
+      _$ContentRoomFromJson(json);
 }
 
 @freezed

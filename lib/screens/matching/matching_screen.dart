@@ -35,11 +35,11 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> {
       final matchingService = ref.read(matchingServiceProvider);
       final matchingResponse = await matchingService.getMatchings();
 
-      print('🔄 매칭 응답 처리: ${matchingResponse?.matchings?.length ?? 0}개 항목');
+      print('🔄 매칭 응답 처리: ${matchingResponse?.data.matchings.length ?? 0}개 항목');
 
       if (mounted) {
         setState(() {
-          _matchings = matchingResponse?.matchings ?? [];
+          _matchings = matchingResponse?.data.matchings ?? [];
         });
       }
     } catch (e) {

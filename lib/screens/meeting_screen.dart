@@ -49,7 +49,7 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
           isParticipated: false,
           targetDt: DateTime.now(),
           restaurant: null,
-          chatRoom: null,
+          room: null,
           review: null,
         ),
       );
@@ -80,11 +80,11 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
     print('🔄 월 변경 : $year, $month');
     final matchingService = ref.read(matchingServiceProvider);
     final response = await matchingService.getMatchingsWithYm(year, month);
-    print('🔄 매칭 응답 : ${response?.matchings}');
+    print('🔄 매칭 응답 : ${response?.data.matchings}');
     setState(() {
-      _matchings = response?.matchings ?? [];
+      _matchings = response?.data.matchings ?? [];
       _blueDotDays = _matchings
-          .where((matching) => matching.status == 'WAIT')
+          .where((matching) => matching.status != 'FINISH')
           .map((matching) => matching.targetDt)
           .toSet();
       _greenDotDays = _matchings
