@@ -27,9 +27,7 @@ class MatchingService {
       }
     } catch (e) {
       print('매칭 조회 오류: $e');
-
-      // 에러 발생 시 빈 배열로 처리
-      return MatchingResponse.fromJson({'data': []});
+      throw Exception('Failed to connect to server: $e');
     }
   }
 
@@ -42,7 +40,6 @@ class MatchingService {
           '🔄 년/월 매칭 응답 구조: ${response.data.runtimeType}, 데이터: ${response.data}');
 
       if (response.statusCode == 200) {
-        // 응답이 Map 타입인 경우, 'data' 키를 확인하고 처리
         return MatchingResponse.fromJson(response.data);
       } else {
         print('년/월 매칭 조회 실패: ${response.statusCode} - ${response.data}');
@@ -51,9 +48,7 @@ class MatchingService {
       }
     } catch (e) {
       print('년/월 매칭 조회 오류: $e');
-
-      // 에러 발생 시 빈 배열로 처리
-      return MatchingResponse.fromJson({'data': []});
+      throw Exception('Failed to connect to server: $e');
     }
   }
 
@@ -65,23 +60,14 @@ class MatchingService {
           '🔄 가까운 매칭 응답 구조: ${response.data.runtimeType}, 데이터: ${response.data}');
 
       if (response.statusCode == 200) {
-        // 응답이 Map 타입인 경우, 'data' 키를 확인하고 처리
-        if (response.data is Map<String, dynamic>) {
-          Map<String, dynamic> data = response.data as Map<String, dynamic>;
-
-          // 'data' 키가 있고 Map 타입이면 정상적으로 처리
-          if (data.containsKey('data') &&
-              data['data'] is Map<String, dynamic>) {
-            return MatchingDetailResponse.fromJson(data);
-          }
-
-          // 'data' 키가 있지만 Map이 아닌 경우 또는 'data' 키가 없는 경우
+        if (response.data is Map<String, dynamic> &&
+            response.data.containsKey('data') &&
+            response.data['data'] != null) {
+          return MatchingDetailResponse.fromJson(response.data);
+        } else {
           print('가까운 매칭 정보가 없습니다. null을 반환합니다.');
           return null;
         }
-
-        // 그 외의 경우는 기존 방식대로 처리 (에러 가능성 있음)
-        return MatchingDetailResponse.fromJson(response.data);
       } else {
         print('가까운 매칭 조회 실패: ${response.statusCode} - ${response.data}');
         return null;

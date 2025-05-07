@@ -7,6 +7,8 @@ part 'matching_response.g.dart';
 class MatchingResponse with _$MatchingResponse {
   const factory MatchingResponse({
     required MatchingData data,
+    String? message,
+    String? timestamp,
   }) = _MatchingResponse;
 
   factory MatchingResponse.fromJson(Map<String, dynamic> json) =>
@@ -43,6 +45,7 @@ class Matching with _$Matching {
     required Restaurant? restaurant,
     required ContentRoom? room,
     required Review? review,
+    List<dynamic>? participants,
   }) = _Matching;
 
   factory Matching.fromJson(Map<String, dynamic> json) =>
@@ -53,9 +56,9 @@ class Matching with _$Matching {
 class Review with _$Review {
   const factory Review({
     required int id,
-    required int preferId,
+    @JsonKey(name: 'prefer_id') required int preferId,
     required String feedback,
-    required DateTime? createdAt,
+    @JsonKey(name: 'created_at') required DateTime? createdAt,
   }) = _Review;
 
   factory Review.fromJson(Map<String, dynamic> json) => _$ReviewFromJson(json);
@@ -77,8 +80,8 @@ class Restaurant with _$Restaurant {
   const factory Restaurant({
     required int id,
     required String name,
-    required String mapKey,
-    required String imageKey,
+    @JsonKey(name: 'map_key') required String mapKey,
+    @JsonKey(name: 'image_key') required String imageKey,
     required String city,
     required String region,
   }) = _Restaurant;

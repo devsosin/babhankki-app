@@ -10,12 +10,16 @@ _$MatchingResponseImpl _$$MatchingResponseImplFromJson(
         Map<String, dynamic> json) =>
     _$MatchingResponseImpl(
       data: MatchingData.fromJson(json['data'] as Map<String, dynamic>),
+      message: json['message'] as String?,
+      timestamp: json['timestamp'] as String?,
     );
 
 Map<String, dynamic> _$$MatchingResponseImplToJson(
         _$MatchingResponseImpl instance) =>
     <String, dynamic>{
       'data': instance.data.toJson(),
+      'message': instance.message,
+      'timestamp': instance.timestamp,
     };
 
 _$MatchingDataImpl _$$MatchingDataImplFromJson(Map<String, dynamic> json) =>
@@ -57,6 +61,7 @@ _$MatchingImpl _$$MatchingImplFromJson(Map<String, dynamic> json) =>
       review: json['review'] == null
           ? null
           : Review.fromJson(json['review'] as Map<String, dynamic>),
+      participants: json['participants'] as List<dynamic>?,
     );
 
 Map<String, dynamic> _$$MatchingImplToJson(_$MatchingImpl instance) =>
@@ -68,6 +73,7 @@ Map<String, dynamic> _$$MatchingImplToJson(_$MatchingImpl instance) =>
       'restaurant': instance.restaurant?.toJson(),
       'room': instance.room?.toJson(),
       'review': instance.review?.toJson(),
+      'participants': instance.participants,
     };
 
 _$ReviewImpl _$$ReviewImplFromJson(Map<String, dynamic> json) => _$ReviewImpl(
