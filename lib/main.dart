@@ -7,6 +7,8 @@ import 'package:kakao_flutter_sdk_user/kakao_flutter_sdk_user.dart';
 import 'package:naver_login_sdk/naver_login_sdk.dart';
 import 'core/storage/local_storage.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -39,8 +41,16 @@ void main() async {
     clientName: dotenv.env['NAVER_CLIENT_NAME'] ?? '',
     urlScheme: 'babhankkiapp', // iOS URL 스키마
   );
+  // 파이어베이스 초기화
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
+  await LocalStorage.getInstance();
+
+  // 개발 모드에서 토큰 초기화 (앱 시작 시마다 로그인 화면을 보여주기 위함)
   // 로컬 스토리지 초기화
+
   final localStorage = await LocalStorage.getInstance();
 
   // 로그인 상태 확인

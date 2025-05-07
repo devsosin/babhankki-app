@@ -9,7 +9,7 @@ class ProfileRequest with _$ProfileRequest {
     required String nickname,
     required String regions,
     required String mbti,
-    @JsonKey(name: 'proof_key') required String proofKey,
+    required String proofKey,
   }) = _ProfileRequest;
 
   factory ProfileRequest.fromJson(Map<String, dynamic> json) =>
