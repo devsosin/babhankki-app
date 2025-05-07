@@ -30,39 +30,6 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
     setState(() {
       notifications = notificationResponse.data.notifications;
       print('알림 목록 : $notifications');
-      if (notifications.isEmpty) {
-        notifications = [
-          notification.Notification(
-            id: 1,
-            notiType: "CONTENT",
-            content: "포춘 쿠키 메시지를 확인하세요",
-            // 컨텐츠 룸 화면으로
-            link: "/",
-            imageKey: "💌",
-            readAt: null,
-            createdAt: DateTime.now(),
-          ),
-          notification.Notification(
-            id: 2,
-            notiType: "GUIDE",
-            content: "모임 세부 정보를 확인하세요",
-            // home? (nearby)
-            link: "/meeting",
-            imageKey: "📢",
-            readAt: null,
-            createdAt: DateTime.now(),
-          ),
-          notification.Notification(
-            id: 3,
-            notiType: "OPEN",
-            content: "이번주 신규 모임을 신청하세요!",
-            link: "/matching",
-            imageKey: "🎉",
-            readAt: DateTime.now(),
-            createdAt: DateTime.now(),
-          ),
-        ];
-      }
     });
   }
 

@@ -31,27 +31,18 @@ class NotificationCard extends StatelessWidget {
     }
   }
 
-  String notiTypeToTitle(String notiType) {
-    switch (notiType) {
-      case 'CONTENT':
-        return '콘텐츠 오픈';
-      case 'GUIDE':
-        return '모임 안내';
-      case 'OPEN':
-        return '모임 오픈';
-      default:
-        return '';
-    }
-  }
-
   String notiTypeToIcon(String notiType) {
     switch (notiType) {
-      case 'CONTENT':
-        return '💌';
-      case 'GUIDE':
+      case String() when notiType.startsWith('CONTENT'):
+        return '🎉';
+      case 'SEAT':
         return '📢';
       case 'OPEN':
         return '🎉';
+      case 'CONFIRM':
+        return '💌';
+      case 'FINISH':
+        return '📢';
       default:
         return '';
     }
@@ -91,7 +82,7 @@ class NotificationCard extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            notiTypeToTitle(targetNotification.notiType),
+                            targetNotification.title,
                             style: TextStyle(
                               fontFamily: 'Pretendard',
                               fontSize: 14,
