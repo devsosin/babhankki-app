@@ -49,8 +49,10 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
           isParticipated: false,
           targetDt: DateTime.now(),
           restaurant: null,
-          room: null,
-          review: null,
+          roomId: null,
+          reviewId: null,
+          genders: [],
+          interests: [],
         ),
       );
     });

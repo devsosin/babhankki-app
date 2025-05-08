@@ -43,9 +43,11 @@ class Matching with _$Matching {
     required bool? isParticipated,
     required DateTime targetDt,
     required Restaurant? restaurant,
-    required ContentRoom? room,
-    required Review? review,
-    List<dynamic>? participants,
+    required int? roomId,
+    required int? reviewId,
+    List<bool>? genders,
+    List<String>? interests,
+    // List<dynamic>? participants,
   }) = _Matching;
 
   factory Matching.fromJson(Map<String, dynamic> json) =>
@@ -53,35 +55,12 @@ class Matching with _$Matching {
 }
 
 @freezed
-class Review with _$Review {
-  const factory Review({
-    required int id,
-    @JsonKey(name: 'prefer_id') required int preferId,
-    required String feedback,
-    @JsonKey(name: 'created_at') required DateTime? createdAt,
-  }) = _Review;
-
-  factory Review.fromJson(Map<String, dynamic> json) => _$ReviewFromJson(json);
-}
-
-@freezed
-class ContentRoom with _$ContentRoom {
-  const factory ContentRoom({
-    required int id,
-    required DateTime? createdAt,
-  }) = _ContentRoom;
-
-  factory ContentRoom.fromJson(Map<String, dynamic> json) =>
-      _$ContentRoomFromJson(json);
-}
-
-@freezed
 class Restaurant with _$Restaurant {
   const factory Restaurant({
     required int id,
     required String name,
-    @JsonKey(name: 'map_key') required String mapKey,
-    @JsonKey(name: 'image_key') required String imageKey,
+    required String mapKey,
+    required String imageKey,
     required String city,
     required String region,
   }) = _Restaurant;
