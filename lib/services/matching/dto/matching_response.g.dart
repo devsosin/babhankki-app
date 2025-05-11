@@ -55,13 +55,13 @@ _$MatchingImpl _$$MatchingImplFromJson(Map<String, dynamic> json) =>
       restaurant: json['restaurant'] == null
           ? null
           : Restaurant.fromJson(json['restaurant'] as Map<String, dynamic>),
-      room: json['room'] == null
-          ? null
-          : ContentRoom.fromJson(json['room'] as Map<String, dynamic>),
-      review: json['review'] == null
-          ? null
-          : Review.fromJson(json['review'] as Map<String, dynamic>),
-      participants: json['participants'] as List<dynamic>?,
+      roomId: (json['room_id'] as num?)?.toInt(),
+      reviewId: (json['review_id'] as num?)?.toInt(),
+      genders:
+          (json['genders'] as List<dynamic>?)?.map((e) => e as bool).toList(),
+      interests: (json['interests'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
     );
 
 Map<String, dynamic> _$$MatchingImplToJson(_$MatchingImpl instance) =>
@@ -71,40 +71,10 @@ Map<String, dynamic> _$$MatchingImplToJson(_$MatchingImpl instance) =>
       'is_participated': instance.isParticipated,
       'target_dt': instance.targetDt.toIso8601String(),
       'restaurant': instance.restaurant?.toJson(),
-      'room': instance.room?.toJson(),
-      'review': instance.review?.toJson(),
-      'participants': instance.participants,
-    };
-
-_$ReviewImpl _$$ReviewImplFromJson(Map<String, dynamic> json) => _$ReviewImpl(
-      id: (json['id'] as num).toInt(),
-      preferId: (json['prefer_id'] as num).toInt(),
-      feedback: json['feedback'] as String,
-      createdAt: json['created_at'] == null
-          ? null
-          : DateTime.parse(json['created_at'] as String),
-    );
-
-Map<String, dynamic> _$$ReviewImplToJson(_$ReviewImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'prefer_id': instance.preferId,
-      'feedback': instance.feedback,
-      'created_at': instance.createdAt?.toIso8601String(),
-    };
-
-_$ContentRoomImpl _$$ContentRoomImplFromJson(Map<String, dynamic> json) =>
-    _$ContentRoomImpl(
-      id: (json['id'] as num).toInt(),
-      createdAt: json['created_at'] == null
-          ? null
-          : DateTime.parse(json['created_at'] as String),
-    );
-
-Map<String, dynamic> _$$ContentRoomImplToJson(_$ContentRoomImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'created_at': instance.createdAt?.toIso8601String(),
+      'room_id': instance.roomId,
+      'review_id': instance.reviewId,
+      'genders': instance.genders,
+      'interests': instance.interests,
     };
 
 _$RestaurantImpl _$$RestaurantImplFromJson(Map<String, dynamic> json) =>
