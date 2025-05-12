@@ -13,6 +13,7 @@ class ApiConstants {
   static const String requestCode = '/auth/request-code';
   static const String verify = '/auth/verify';
   static const String pushToken = '/push';
+  static const String room = '/room';
 
   // 에러 코드
   static const String invalidInput = 'INVALID_INPUT';

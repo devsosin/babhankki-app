@@ -53,6 +53,11 @@ class AppTheme {
           fontWeight: FontWeight.w400,
           color: Color(0xFF222222),
         ),
+        labelSmall: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w400,
+          color: Color(0xFF222222),
+        ),
       ),
     );
   }

@@ -1,0 +1,49 @@
+import 'package:babhankki_app/core/constants/api_constants.dart';
+import 'package:babhankki_app/core/module/network/http_client.dart';
+import 'package:babhankki_app/services/room/dto/room_response.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:developer' as developer;
+
+final roomServiceProvider = Provider<RoomService>((ref) {
+  return RoomService(client: ref.watch(httpClientProvider));
+});
+
+class RoomService {
+  final Dio _clientProvider;
+
+  RoomService({required Dio client}) : _clientProvider = client;
+
+  Future<RoomResponse> getRoom(int roomId) async {
+    try {
+      print('방 조회 요청: $roomId');
+
+      final response = await _clientProvider.get(
+        ApiConstants.room + '/$roomId',
+      );
+
+      print('방 조회 응답: ${response.statusCode} - 데이터: ${response.data}');
+
+      if (response.statusCode == 200) {
+        print('방 조회 성공');
+        return RoomResponse.fromJson(response.data);
+      } else {
+        print('방 조회 실패: ${response.statusCode} - ${response.data}');
+        throw Exception(
+            'Failed to connect to server: ${response.statusMessage}');
+      }
+    } on DioException catch (e) {
+      print(
+          '방 조회 실패 (DioException): ${e.response?.statusCode} - ${e.response?.data}');
+      // 상세 에러 정보 출력
+      if (e.response != null) {
+        print('에러 응답 데이터: ${e.response!.data}');
+        print('에러 응답 헤더: ${e.response!.headers}');
+      }
+      throw Exception('Failed to connect to server: $e');
+    } catch (e) {
+      print('방 조회 실패 (기타 오류): $e');
+      throw Exception('Failed to connect to server: $e');
+    }
+  }
+}
