@@ -28,3 +28,27 @@ Map<String, dynamic> _$$SelsoImplToJson(_$SelsoImpl instance) =>
       'id': instance.id,
       'is_open': instance.isOpen,
     };
+
+_$SelsoAnswerResponseImpl _$$SelsoAnswerResponseImplFromJson(
+        Map<String, dynamic> json) =>
+    _$SelsoAnswerResponseImpl(
+      data: SelsoAnswer.fromJson(json['data'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$$SelsoAnswerResponseImplToJson(
+        _$SelsoAnswerResponseImpl instance) =>
+    <String, dynamic>{
+      'data': instance.data.toJson(),
+    };
+
+_$SelsoAnswerImpl _$$SelsoAnswerImplFromJson(Map<String, dynamic> json) =>
+    _$SelsoAnswerImpl(
+      answer: json['answer'] as String,
+      id: (json['id'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$$SelsoAnswerImplToJson(_$SelsoAnswerImpl instance) =>
+    <String, dynamic>{
+      'answer': instance.answer,
+      'id': instance.id,
+    };

@@ -23,3 +23,24 @@ class Selso with _$Selso {
 
   factory Selso.fromJson(Map<String, dynamic> json) => _$SelsoFromJson(json);
 }
+
+@freezed
+class SelsoAnswerResponse with _$SelsoAnswerResponse {
+  const factory SelsoAnswerResponse({
+    required SelsoAnswer data,
+  }) = _SelsoAnswerResponse;
+
+  factory SelsoAnswerResponse.fromJson(Map<String, dynamic> json) =>
+      _$SelsoAnswerResponseFromJson(json);
+}
+
+@freezed
+class SelsoAnswer with _$SelsoAnswer {
+  const factory SelsoAnswer({
+    required String answer,
+    required int id,
+  }) = _SelsoAnswer;
+
+  factory SelsoAnswer.fromJson(Map<String, dynamic> json) =>
+      _$SelsoAnswerFromJson(json);
+}

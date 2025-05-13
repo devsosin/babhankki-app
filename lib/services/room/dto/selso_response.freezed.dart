@@ -369,3 +369,336 @@ abstract class _Selso implements Selso {
   _$$SelsoImplCopyWith<_$SelsoImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
+
+SelsoAnswerResponse _$SelsoAnswerResponseFromJson(Map<String, dynamic> json) {
+  return _SelsoAnswerResponse.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SelsoAnswerResponse {
+  SelsoAnswer get data => throw _privateConstructorUsedError;
+
+  /// Serializes this SelsoAnswerResponse to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SelsoAnswerResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SelsoAnswerResponseCopyWith<SelsoAnswerResponse> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SelsoAnswerResponseCopyWith<$Res> {
+  factory $SelsoAnswerResponseCopyWith(
+          SelsoAnswerResponse value, $Res Function(SelsoAnswerResponse) then) =
+      _$SelsoAnswerResponseCopyWithImpl<$Res, SelsoAnswerResponse>;
+  @useResult
+  $Res call({SelsoAnswer data});
+
+  $SelsoAnswerCopyWith<$Res> get data;
+}
+
+/// @nodoc
+class _$SelsoAnswerResponseCopyWithImpl<$Res, $Val extends SelsoAnswerResponse>
+    implements $SelsoAnswerResponseCopyWith<$Res> {
+  _$SelsoAnswerResponseCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SelsoAnswerResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? data = null,
+  }) {
+    return _then(_value.copyWith(
+      data: null == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as SelsoAnswer,
+    ) as $Val);
+  }
+
+  /// Create a copy of SelsoAnswerResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $SelsoAnswerCopyWith<$Res> get data {
+    return $SelsoAnswerCopyWith<$Res>(_value.data, (value) {
+      return _then(_value.copyWith(data: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$SelsoAnswerResponseImplCopyWith<$Res>
+    implements $SelsoAnswerResponseCopyWith<$Res> {
+  factory _$$SelsoAnswerResponseImplCopyWith(_$SelsoAnswerResponseImpl value,
+          $Res Function(_$SelsoAnswerResponseImpl) then) =
+      __$$SelsoAnswerResponseImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({SelsoAnswer data});
+
+  @override
+  $SelsoAnswerCopyWith<$Res> get data;
+}
+
+/// @nodoc
+class __$$SelsoAnswerResponseImplCopyWithImpl<$Res>
+    extends _$SelsoAnswerResponseCopyWithImpl<$Res, _$SelsoAnswerResponseImpl>
+    implements _$$SelsoAnswerResponseImplCopyWith<$Res> {
+  __$$SelsoAnswerResponseImplCopyWithImpl(_$SelsoAnswerResponseImpl _value,
+      $Res Function(_$SelsoAnswerResponseImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of SelsoAnswerResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? data = null,
+  }) {
+    return _then(_$SelsoAnswerResponseImpl(
+      data: null == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as SelsoAnswer,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SelsoAnswerResponseImpl implements _SelsoAnswerResponse {
+  const _$SelsoAnswerResponseImpl({required this.data});
+
+  factory _$SelsoAnswerResponseImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SelsoAnswerResponseImplFromJson(json);
+
+  @override
+  final SelsoAnswer data;
+
+  @override
+  String toString() {
+    return 'SelsoAnswerResponse(data: $data)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SelsoAnswerResponseImpl &&
+            (identical(other.data, data) || other.data == data));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, data);
+
+  /// Create a copy of SelsoAnswerResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SelsoAnswerResponseImplCopyWith<_$SelsoAnswerResponseImpl> get copyWith =>
+      __$$SelsoAnswerResponseImplCopyWithImpl<_$SelsoAnswerResponseImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SelsoAnswerResponseImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _SelsoAnswerResponse implements SelsoAnswerResponse {
+  const factory _SelsoAnswerResponse({required final SelsoAnswer data}) =
+      _$SelsoAnswerResponseImpl;
+
+  factory _SelsoAnswerResponse.fromJson(Map<String, dynamic> json) =
+      _$SelsoAnswerResponseImpl.fromJson;
+
+  @override
+  SelsoAnswer get data;
+
+  /// Create a copy of SelsoAnswerResponse
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SelsoAnswerResponseImplCopyWith<_$SelsoAnswerResponseImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SelsoAnswer _$SelsoAnswerFromJson(Map<String, dynamic> json) {
+  return _SelsoAnswer.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SelsoAnswer {
+  String get answer => throw _privateConstructorUsedError;
+  int get id => throw _privateConstructorUsedError;
+
+  /// Serializes this SelsoAnswer to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SelsoAnswer
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SelsoAnswerCopyWith<SelsoAnswer> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SelsoAnswerCopyWith<$Res> {
+  factory $SelsoAnswerCopyWith(
+          SelsoAnswer value, $Res Function(SelsoAnswer) then) =
+      _$SelsoAnswerCopyWithImpl<$Res, SelsoAnswer>;
+  @useResult
+  $Res call({String answer, int id});
+}
+
+/// @nodoc
+class _$SelsoAnswerCopyWithImpl<$Res, $Val extends SelsoAnswer>
+    implements $SelsoAnswerCopyWith<$Res> {
+  _$SelsoAnswerCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SelsoAnswer
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? answer = null,
+    Object? id = null,
+  }) {
+    return _then(_value.copyWith(
+      answer: null == answer
+          ? _value.answer
+          : answer // ignore: cast_nullable_to_non_nullable
+              as String,
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$SelsoAnswerImplCopyWith<$Res>
+    implements $SelsoAnswerCopyWith<$Res> {
+  factory _$$SelsoAnswerImplCopyWith(
+          _$SelsoAnswerImpl value, $Res Function(_$SelsoAnswerImpl) then) =
+      __$$SelsoAnswerImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({String answer, int id});
+}
+
+/// @nodoc
+class __$$SelsoAnswerImplCopyWithImpl<$Res>
+    extends _$SelsoAnswerCopyWithImpl<$Res, _$SelsoAnswerImpl>
+    implements _$$SelsoAnswerImplCopyWith<$Res> {
+  __$$SelsoAnswerImplCopyWithImpl(
+      _$SelsoAnswerImpl _value, $Res Function(_$SelsoAnswerImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of SelsoAnswer
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? answer = null,
+    Object? id = null,
+  }) {
+    return _then(_$SelsoAnswerImpl(
+      answer: null == answer
+          ? _value.answer
+          : answer // ignore: cast_nullable_to_non_nullable
+              as String,
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SelsoAnswerImpl implements _SelsoAnswer {
+  const _$SelsoAnswerImpl({required this.answer, required this.id});
+
+  factory _$SelsoAnswerImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SelsoAnswerImplFromJson(json);
+
+  @override
+  final String answer;
+  @override
+  final int id;
+
+  @override
+  String toString() {
+    return 'SelsoAnswer(answer: $answer, id: $id)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SelsoAnswerImpl &&
+            (identical(other.answer, answer) || other.answer == answer) &&
+            (identical(other.id, id) || other.id == id));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, answer, id);
+
+  /// Create a copy of SelsoAnswer
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SelsoAnswerImplCopyWith<_$SelsoAnswerImpl> get copyWith =>
+      __$$SelsoAnswerImplCopyWithImpl<_$SelsoAnswerImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SelsoAnswerImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _SelsoAnswer implements SelsoAnswer {
+  const factory _SelsoAnswer(
+      {required final String answer,
+      required final int id}) = _$SelsoAnswerImpl;
+
+  factory _SelsoAnswer.fromJson(Map<String, dynamic> json) =
+      _$SelsoAnswerImpl.fromJson;
+
+  @override
+  String get answer;
+  @override
+  int get id;
+
+  /// Create a copy of SelsoAnswer
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SelsoAnswerImplCopyWith<_$SelsoAnswerImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

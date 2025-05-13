@@ -25,8 +25,9 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
   @override
   void initState() {
     super.initState();
-    _getRoomInfo();
-    _getProfile();
+    _getProfile().then((_) {
+      _getRoomInfo();
+    });
   }
 
   // room info 조회
@@ -130,8 +131,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                         // selso -> 자기소개 퀴즈 없을 시 자기소개 퀴즈 등록 페이지로 이동
                         switch (e) {
                           case 'selso':
-                            context.go(
-                                '/room/${widget.roomId}/selso/user/${_myProfile?.userId}');
+                            context.go('/room/${widget.roomId}/$e');
                           case 'question':
                             context.go('/room/${widget.roomId}/$e');
                           case 'secret':

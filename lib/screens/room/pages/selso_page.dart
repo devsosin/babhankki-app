@@ -13,17 +13,15 @@ import 'package:go_router/go_router.dart';
 
 class SelsoPage extends ConsumerStatefulWidget {
   final int roomId;
-  final int userId;
 
-  SelsoPage({required this.roomId, required this.userId});
+  SelsoPage({required this.roomId});
 
   @override
   ConsumerState<SelsoPage> createState() => _SelsoPageState();
 }
 
 class _SelsoPageState extends ConsumerState<SelsoPage> {
-  Selso? _selso;
-  bool _isMySelso = true;
+  Map<int, Selso> _userSelso = {};
   Room? _currentRoom;
   Profile? _myProfile;
 
@@ -31,7 +29,6 @@ class _SelsoPageState extends ConsumerState<SelsoPage> {
   void initState() {
     super.initState();
     fetchRoom();
-    fetchSelso();
     fetchMyProfile();
     // createselsopage가 pop 되어서 상태 변화 감지되면 fetchSelso 호출
   }
@@ -58,21 +55,28 @@ class _SelsoPageState extends ConsumerState<SelsoPage> {
     });
   }
 
-  Future<void> fetchSelso() async {
+  Future<void> fetchSelso(int userId) async {
+    // 이미 데이터가 있는 경우 다시 요청하지 않음
+    if (_userSelso.containsKey(userId)) {
+      return;
+    }
+
     final selsoService = ref.read(selsoServiceProvider);
 
     try {
-      final selso = await selsoService.getSelso(widget.roomId, widget.userId);
+      final selso = await selsoService.getSelso(widget.roomId, userId);
       setState(() {
-        _selso = selso.data;
+        _userSelso[userId] = selso.data;
       });
     } catch (e) {
-      _isMySelso
-          ? Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => CreateSelsoPage(roomId: widget.roomId)))
-          : print(e);
+      if (userId == _myProfile?.userId) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => CreateSelsoPage(roomId: widget.roomId),
+          ),
+        );
+      }
     }
   }
 
@@ -86,17 +90,86 @@ class _SelsoPageState extends ConsumerState<SelsoPage> {
     }
 
     final userId = int.parse(filteredNumbers);
-    return GestureDetector(
-      onTap: () {
-        print('userId: $userId');
-      },
-      child: Container(
-        width: 82,
-        height: 100,
-        child: Center(
-          child: Text(userId.toString()),
+
+    // 이미 데이터가 있는 경우 FutureBuilder 없이 바로 위젯 반환
+    if (_userSelso.containsKey(userId)) {
+      return GestureDetector(
+        onTap: () {
+          context.go('/room/${widget.roomId}/selso/user/$userId/$index');
+        },
+        child: Container(
+          width: 82,
+          height: 100,
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.primary,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Center(
+            child: Text(
+              index.toString() + (userId == _myProfile?.userId ? '\n(본인)' : ''),
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: Colors.white,
+                  ),
+              textAlign: TextAlign.center,
+            ),
+          ),
         ),
-      ),
+      );
+    }
+
+    return FutureBuilder(
+      future: fetchSelso(userId),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return Container(
+            width: 82,
+            height: 100,
+            decoration: BoxDecoration(
+              color: Colors.grey[300],
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
+        }
+        return GestureDetector(
+          onTap: () {
+            if (_userSelso.containsKey(userId)) {
+              context.go('/room/${widget.roomId}/selso/user/$userId/$index');
+            }
+          },
+          child: Container(
+            width: 82,
+            height: 100,
+            decoration: BoxDecoration(
+              // 없으면 흰색, 테두리 primary
+              color: _userSelso.containsKey(userId)
+                  ? Theme.of(context).colorScheme.primary
+                  : Theme.of(context).colorScheme.surface,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                color: _userSelso.containsKey(userId)
+                    ? Theme.of(context).colorScheme.surface
+                    : Theme.of(context).colorScheme.primary,
+              ),
+            ),
+            child: Center(
+              child: Text(
+                index.toString() +
+                    (_userSelso.containsKey(userId) ? '' : '\n(미등록)') +
+                    (userId == _myProfile?.userId ? '\n(본인)' : ''),
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: _userSelso.containsKey(userId)
+                          ? Theme.of(context).colorScheme.surface
+                          : Theme.of(context).colorScheme.primary,
+                    ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -104,7 +177,7 @@ class _SelsoPageState extends ConsumerState<SelsoPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('자기소개 퀴즈'),
+        title: Text('자기소개 퀴즈', textAlign: TextAlign.center),
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Color(0xFF262627)),
           onPressed: () => context.go('/room/${widget.roomId}'),
@@ -138,7 +211,7 @@ class _SelsoPageState extends ConsumerState<SelsoPage> {
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
               Text(
-                '${_currentRoom?.numbers[_myProfile!.userId.toString()]}번',
+                '${_currentRoom?.numbers[_myProfile?.userId.toString() ?? '']}번',
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       color: Theme.of(context).colorScheme.primary,
                     ),
@@ -152,24 +225,30 @@ class _SelsoPageState extends ConsumerState<SelsoPage> {
           SizedBox(
             height: 48.0,
           ),
-          Text('게임을 진행할 메이트를 선택하세요'),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              _buildMateButton(1),
-              _buildMateButton(2),
-              _buildMateButton(3),
-            ],
+          Text(
+            '게임을 진행할 메이트를 선택하세요',
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: Color(0xFF757575),
+                  fontWeight: FontWeight.bold,
+                ),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              _buildMateButton(4),
-              _buildMateButton(5),
-              _buildMateButton(6),
-            ],
+          SizedBox(
+            height: 20,
+          ),
+          // flexwrap row 3, row 3 align left
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 36.0),
+            child: Wrap(
+              spacing: 10.0, // 가로 간격
+              runSpacing: 5.0, // 세로 간격
+              alignment: WrapAlignment.start,
+              children: [
+                ...List.generate(
+                  _currentRoom?.numbers.length ?? 0,
+                  (index) => _buildMateButton(index + 1),
+                ),
+              ],
+            ),
           ),
         ],
       ),

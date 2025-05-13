@@ -1,3 +1,4 @@
+import 'package:babhankki_app/screens/room/pages/selso_detail_page.dart';
 import 'package:babhankki_app/screens/room/pages/selso_page.dart';
 import 'package:go_router/go_router.dart';
 import 'package:babhankki_app/screens/home/home_screen.dart';
@@ -59,10 +60,17 @@ class AppRouter {
         ),
       ),
       GoRoute(
-        path: '/room/:roomId/selso/user/:userId',
+        path: '/room/:roomId/selso',
         builder: (context, state) => SelsoPage(
           roomId: int.parse(state.pathParameters['roomId']!),
+        ),
+      ),
+      GoRoute(
+        path: '/room/:roomId/selso/user/:userId/:indexId',
+        builder: (context, state) => SelsoDetailPage(
+          roomId: int.parse(state.pathParameters['roomId']!),
           userId: int.parse(state.pathParameters['userId']!),
+          indexId: int.parse(state.pathParameters['indexId']!),
         ),
       ),
     ],

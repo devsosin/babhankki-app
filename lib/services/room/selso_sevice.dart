@@ -67,4 +67,47 @@ class SelsoService {
       throw Exception('Failed to connect to server: $e');
     }
   }
+
+  Future<void> createAnswer(int roomId, int quizId, String answer) async {
+    try {
+      print('자기소개 퀴즈 답변 생성 요청: $roomId, $quizId, $answer');
+      final response = await _clientProvider.post(
+        ApiConstants.room + '/$roomId/selso/$quizId/vote',
+        data: {
+          'answer': answer,
+        },
+      );
+
+      if (response.statusCode == 200) {
+        print('자기소개 퀴즈 답변 성공');
+      } else {
+        print('자기소개 퀴즈 답변 실패: ${response.statusCode} - ${response.data}');
+        throw Exception(
+            'Failed to connect to server: ${response.statusMessage}');
+      }
+    } catch (e) {
+      print('자기소개 퀴즈 답변 실패: $e');
+      throw Exception('Failed to connect to server: $e');
+    }
+  }
+
+  Future<SelsoAnswerResponse> getAnswer(int roomId, int quizId) async {
+    try {
+      final response = await _clientProvider.get(
+        ApiConstants.room + '/$roomId/selso/$quizId/vote',
+      );
+
+      if (response.statusCode == 200) {
+        print('자기소개 퀴즈 답변 조회 성공');
+        return SelsoAnswerResponse.fromJson(response.data);
+      } else {
+        print('자기소개 퀴즈 답변 조회 실패: ${response.statusCode} - ${response.data}');
+        throw Exception(
+            'Failed to connect to server: ${response.statusMessage}');
+      }
+    } catch (e) {
+      print('자기소개 퀴즈 답변 조회 실패: $e');
+      throw Exception('Failed to connect to server: $e');
+    }
+  }
 }
