@@ -1,3 +1,4 @@
+import 'package:babhankki_app/screens/content_room_screen.dart';
 import 'package:babhankki_app/screens/home/home_screen.dart';
 import 'package:babhankki_app/screens/matching/matching_screen.dart';
 import 'package:babhankki_app/screens/meeting_screen.dart';
@@ -48,6 +49,12 @@ class AppRouter {
       GoRoute(
         path: '/personal',
         builder: (context, state) => PersonalScreen(),
+      ),
+      GoRoute(
+        path: '/content-room',
+        builder: (context, state) => ContentRoomScreen(
+          userId: state.uri.queryParameters['userId'],
+        ),
       ),
     ],
   );
