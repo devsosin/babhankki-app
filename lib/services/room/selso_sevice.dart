@@ -24,7 +24,7 @@ class SelsoService {
 
       if (response.statusCode == 201) {
         print('자기소개 퀴즈 생성 성공');
-        return response.data['id'];
+        return response.data['selso_quiz_id'];
       } else {
         print('자기소개 퀴즈 생성 실패: ${response.statusCode} - ${response.data}');
         throw Exception(
@@ -81,7 +81,7 @@ class SelsoService {
 
       if (response.statusCode == 201) {
         print('자기소개 퀴즈 답변 성공');
-        return response.data['id'];
+        return response.data['selso_vote_id'];
       } else {
         print('자기소개 퀴즈 답변 실패: ${response.statusCode} - ${response.data}');
         throw Exception(

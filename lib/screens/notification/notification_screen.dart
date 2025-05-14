@@ -93,21 +93,6 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
           },
         ),
       ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.3),
-              blurRadius: 1,
-              offset: Offset(0, -1),
-            ),
-          ],
-        ),
-        child: CustomBottomBar(
-          currentIndex: _currentIndex,
-        ),
-      ),
     );
   }
 }

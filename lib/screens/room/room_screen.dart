@@ -129,15 +129,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                       text: _changeContentName(e),
                       onPressed: () {
                         // selso -> 자기소개 퀴즈 없을 시 자기소개 퀴즈 등록 페이지로 이동
-                        switch (e) {
-                          case 'selso':
-                            context.go('/room/${widget.roomId}/$e');
-                          case 'question':
-                            context.go('/room/${widget.roomId}/$e');
-                          case 'secret':
-                            context.go('/room/${widget.roomId}/$e');
-                        }
-
+                        context.go('/room/${widget.roomId}/$e');
                         print("선택된 컨텐츠 : $e");
                       },
                       backgroundColor: Theme.of(context).colorScheme.surface,

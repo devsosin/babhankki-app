@@ -169,129 +169,125 @@ class SelsoDetailPageState extends ConsumerState<SelsoDetailPage> {
       body: Padding(
         padding: EdgeInsets.all(20),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
-          spacing: 10.0,
           children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 20),
-                  child: Text(
-                    '${widget.indexId}번님의 거짓은?',
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                Image.asset(
-                  // isOpen이 true면, 정답 상황에 따라 아이콘 전달
-                  _selso?.isOpen == true
-                      // 본인이면 검사 x, 내 정답이면 동그라미, 아니면 x
-                      ? widget.userId == widget.currentUserId
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 20),
+              child: Text(
+                '${widget.indexId}번님의 거짓은?',
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            Image.asset(
+              // isOpen이 true면, 정답 상황에 따라 아이콘 전달
+              _selso?.isOpen == true
+                  // 본인이면 검사 x, 내 정답이면 동그라미, 아니면 x
+                  ? widget.userId == widget.currentUserId
+                      ? 'assets/icons/correct.png'
+                      : _selso?.answer[_selsoAnswer?.answer] == false
                           ? 'assets/icons/correct.png'
-                          : _selso?.answer[_selsoAnswer?.answer] == false
-                              ? 'assets/icons/correct.png'
-                              : 'assets/icons/wrong.png'
-                      : 'assets/icons/thinking-face.gif',
-                  width: 140,
-                  height: 140,
-                ),
-                SizedBox(
-                  height: 48,
-                ),
-                if (_selso?.answer != null)
-                  Column(
-                    spacing: 20.0,
-                    children: [
-                      ..._selso!.answer.entries.map(
-                        (entry) => ResponsiveButton(
-                          text: entry.key,
-                          onPressed: () {
-                            if (_selso?.isOpen == true) {
-                              return;
-                            }
-                            if (widget.userId == widget.currentUserId) {
-                              return;
-                            }
+                          : 'assets/icons/wrong.png'
+                  : 'assets/icons/thinking-face.gif',
+              width: 140,
+              height: 140,
+            ),
+            SizedBox(
+              height: 48,
+            ),
+            if (_selso?.answer != null)
+              Column(
+                spacing: 20.0,
+                children: [
+                  ..._selso!.answer.entries.map(
+                    (entry) => ResponsiveButton(
+                      text: entry.key,
+                      onPressed: () {
+                        if (_selso?.isOpen == true) {
+                          return;
+                        }
+                        if (widget.userId == widget.currentUserId) {
+                          return;
+                        }
 
-                            setState(() {
-                              _answer = entry.key;
-                            });
+                        setState(() {
+                          _answer = entry.key;
+                        });
+                      },
+                      height: 58,
+                      backgroundColor: getBackgroundColor(entry.key),
+                      borderColor: getBorderColor(entry.key),
+                      textColor: Colors.black,
+                    ),
+                  ),
+                ],
+              ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: Container(
+        padding: EdgeInsets.all(20.0),
+        child: _selso?.isOpen == true
+            ? ResponsiveButton(
+                text: '확인',
+                onPressed: () {
+                  Navigator.pop(context, _selso);
+                },
+                height: 58,
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                textColor: Theme.of(context).colorScheme.surface,
+              )
+            : widget.userId == widget.currentUserId
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    spacing: 10.0,
+                    children: [
+                      Expanded(
+                        child: ResponsiveButton(
+                          text: '수정하기',
+                          onPressed: () {
+                            // 생성하기 페이지 (생성 = 수정)
+                            print('수정');
                           },
                           height: 58,
-                          backgroundColor: getBackgroundColor(entry.key),
-                          borderColor: getBorderColor(entry.key),
-                          textColor: Colors.black,
+                          backgroundColor:
+                              Theme.of(context).colorScheme.primary,
+                          textColor: Theme.of(context).colorScheme.surface,
+                        ),
+                      ),
+                      Expanded(
+                        child: ResponsiveButton(
+                          text: '정답공개',
+                          onPressed: () {
+                            updateSelso();
+                          },
+                          height: 58,
+                          backgroundColor:
+                              Theme.of(context).colorScheme.primary,
+                          textColor: Theme.of(context).colorScheme.surface,
                         ),
                       ),
                     ],
-                  ),
-              ],
-            ),
-            _selso?.isOpen == true
-                ? ResponsiveButton(
-                    text: '확인',
+                  )
+                : ResponsiveButton(
+                    text: '선택하기',
                     onPressed: () {
-                      Navigator.pop(context, _selso);
+                      print(_answer);
+                      if (_answer != null) {
+                        createAnswer(_answer!);
+                      }
                     },
                     height: 58,
-                    backgroundColor: Theme.of(context).colorScheme.primary,
-                    textColor: Theme.of(context).colorScheme.surface,
-                  )
-                : widget.userId == widget.currentUserId
-                    ? Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        spacing: 10.0,
-                        children: [
-                          Expanded(
-                            child: ResponsiveButton(
-                              text: '수정하기',
-                              onPressed: () {
-                                // 생성하기 페이지 (생성 = 수정)
-                                print('수정');
-                              },
-                              height: 58,
-                              backgroundColor:
-                                  Theme.of(context).colorScheme.primary,
-                              textColor: Theme.of(context).colorScheme.surface,
-                            ),
-                          ),
-                          Expanded(
-                            child: ResponsiveButton(
-                              text: '정답공개',
-                              onPressed: () {
-                                updateSelso();
-                              },
-                              height: 58,
-                              backgroundColor:
-                                  Theme.of(context).colorScheme.primary,
-                              textColor: Theme.of(context).colorScheme.surface,
-                            ),
-                          ),
-                        ],
-                      )
-                    : ResponsiveButton(
-                        text: '선택하기',
-                        onPressed: () {
-                          print(_answer);
-                          if (_answer != null) {
-                            createAnswer(_answer!);
-                          }
-                        },
-                        height: 58,
-                        backgroundColor: _answer == null
-                            ? Theme.of(context).colorScheme.surface
-                            : Theme.of(context).colorScheme.primary,
-                        textColor: _answer == null
-                            ? Theme.of(context).colorScheme.primary
-                            : Theme.of(context).colorScheme.surface,
-                      ),
-          ],
-        ),
+                    backgroundColor: _answer == null
+                        ? Theme.of(context).colorScheme.surface
+                        : Theme.of(context).colorScheme.primary,
+                    textColor: _answer == null
+                        ? Theme.of(context).colorScheme.primary
+                        : Theme.of(context).colorScheme.surface,
+                  ),
       ),
     );
   }

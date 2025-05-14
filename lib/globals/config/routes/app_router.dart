@@ -1,3 +1,5 @@
+import 'package:babhankki_app/screens/room/pages/question_page.dart';
+import 'package:babhankki_app/screens/room/pages/secret_page.dart';
 import 'package:go_router/go_router.dart';
 import 'package:babhankki_app/screens/home/home_screen.dart';
 import 'package:babhankki_app/screens/matching/matching_screen.dart';
@@ -61,6 +63,18 @@ class AppRouter {
       GoRoute(
         path: '/room/:roomId/selso',
         builder: (context, state) => SelsoPage(
+          roomId: int.parse(state.pathParameters['roomId']!),
+        ),
+      ),
+      GoRoute(
+        path: '/room/:roomId/secret',
+        builder: (context, state) => SecretPage(
+          roomId: int.parse(state.pathParameters['roomId']!),
+        ),
+      ),
+      GoRoute(
+        path: '/room/:roomId/question',
+        builder: (context, state) => QuestionPage(
           roomId: int.parse(state.pathParameters['roomId']!),
         ),
       ),
