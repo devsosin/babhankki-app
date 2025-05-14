@@ -28,7 +28,7 @@ class Notification with _$Notification {
   const factory Notification({
     required int id,
     required String notiType,
-    // title 추가
+    required String title,
     required String content,
     required String link,
     String? imageKey,

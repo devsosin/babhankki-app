@@ -47,14 +47,7 @@ class _MatchingScreenState extends ConsumerState<MatchingScreen> {
 
       if (mounted) {
         setState(() {
-          // 변경 불가능한 리스트를 새 리스트로 복사하여 할당
-          _matchings =
-              List<Matching>.from(matchingResponse?.data.matchings ?? []);
-
-          // 날짜 기준으로 정렬
-          if (_matchings.isNotEmpty) {
-            _matchings.sort((a, b) => a.targetDt.compareTo(b.targetDt));
-          }
+          _matchings = matchingResponse?.data.matchings ?? [];
         });
       }
     } catch (e) {

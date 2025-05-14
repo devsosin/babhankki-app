@@ -1,3 +1,6 @@
+import 'package:babhankki_app/services/push/dto/push_request.dart';
+import 'package:babhankki_app/services/push/push_service.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +11,7 @@ import '../services/auth/auth_service.dart';
 import '../services/auth/dto/login_request.dart';
 import './phone_verification_screen.dart';
 import '../core/storage/local_storage.dart';
+import '../core/module/device_info/device_info_service.dart';
 import '../services/profile/profile_service.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -20,10 +24,12 @@ class LoginScreen extends ConsumerStatefulWidget {
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   final SocialAuthService _socialAuthService = SocialAuthService();
   AuthService? _authService;
+  DeviceInfoService? _deviceInfoService;
   bool _isLoading = false;
   String? _errorMessage;
   String? _currentLoginPlatform;
   LocalStorage? localStorage;
+  PushService? _pushService;
 
   @override
   void initState() {
@@ -32,6 +38,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         _authService = ref.read(authServiceProvider);
+        _deviceInfoService = ref.read(deviceInfoServiceProvider);
+        _pushService = ref.read(pushServiceProvider);
         _checkAlreadyLoggedIn();
       }
     });
@@ -138,6 +146,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         final response = await _authService!.login(request);
         print('✅ 서버 회원가입/로그인 완료: ${response.data.hasProfile}');
         print('✅ 전체 응답 데이터: ${response.data}');
+
+        // 로그인 후에 푸시 알림 토큰 저장
+        final deviceId = await _deviceInfoService!.getDeviceId();
+        final fcmToken = await FirebaseMessaging.instance.getToken();
+
+        if (deviceId != null && fcmToken != null) {
+          final pushTokenRequest = PushTokenRequest(
+            token: fcmToken,
+            deviceId: deviceId,
+          );
+          await _pushService!.createPushToken(pushTokenRequest);
+        }
 
         // 로컬 스토리지에 로그인 정보 저장
         try {

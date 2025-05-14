@@ -1,4 +1,5 @@
 import 'package:babhankki_app/screens/home/components/near_matching.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -22,6 +23,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   void initState() {
     super.initState();
     developer.log('HomeScreen - Current Index: $_currentIndex');
+    _requestNotificationPermission();
+  }
+
+  Future<void> _requestNotificationPermission() async {
+    print('🔄 푸시 알림 권한 요청');
+    FirebaseMessaging messaging = FirebaseMessaging.instance;
+
+    NotificationSettings settings = await messaging.requestPermission(
+      alert: true,
+      badge: true,
+      sound: true,
+    );
+
+    print('✅ 푸시 알림 권한 요청 결과: ${settings.authorizationStatus}');
   }
 
   @override

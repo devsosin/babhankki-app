@@ -12,11 +12,8 @@ class ApiConstants {
   static const String profile = '/profile';
   static const String requestCode = '/auth/request-code';
   static const String verify = '/auth/verify';
-<<<<<<< Updated upstream
-=======
   static const String pushToken = '/push';
   static const String fileUpload = '/file';
->>>>>>> Stashed changes
 
   // 에러 코드
   static const String invalidInput = 'INVALID_INPUT';

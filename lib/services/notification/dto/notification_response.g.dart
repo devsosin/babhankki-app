@@ -36,6 +36,7 @@ _$NotificationImpl _$$NotificationImplFromJson(Map<String, dynamic> json) =>
     _$NotificationImpl(
       id: (json['id'] as num).toInt(),
       notiType: json['noti_type'] as String,
+      title: json['title'] as String,
       content: json['content'] as String,
       link: json['link'] as String,
       imageKey: json['image_key'] as String?,
@@ -51,6 +52,7 @@ Map<String, dynamic> _$$NotificationImplToJson(_$NotificationImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'noti_type': instance.notiType,
+      'title': instance.title,
       'content': instance.content,
       'link': instance.link,
       'image_key': instance.imageKey,

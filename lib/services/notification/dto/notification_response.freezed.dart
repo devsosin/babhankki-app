@@ -350,7 +350,8 @@ Notification _$NotificationFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$Notification {
   int get id => throw _privateConstructorUsedError;
-  String get notiType => throw _privateConstructorUsedError; // title 추가
+  String get notiType => throw _privateConstructorUsedError;
+  String get title => throw _privateConstructorUsedError;
   String get content => throw _privateConstructorUsedError;
   String get link => throw _privateConstructorUsedError;
   String? get imageKey => throw _privateConstructorUsedError;
@@ -376,6 +377,7 @@ abstract class $NotificationCopyWith<$Res> {
   $Res call(
       {int id,
       String notiType,
+      String title,
       String content,
       String link,
       String? imageKey,
@@ -400,6 +402,7 @@ class _$NotificationCopyWithImpl<$Res, $Val extends Notification>
   $Res call({
     Object? id = null,
     Object? notiType = null,
+    Object? title = null,
     Object? content = null,
     Object? link = null,
     Object? imageKey = freezed,
@@ -414,6 +417,10 @@ class _$NotificationCopyWithImpl<$Res, $Val extends Notification>
       notiType: null == notiType
           ? _value.notiType
           : notiType // ignore: cast_nullable_to_non_nullable
+              as String,
+      title: null == title
+          ? _value.title
+          : title // ignore: cast_nullable_to_non_nullable
               as String,
       content: null == content
           ? _value.content
@@ -450,6 +457,7 @@ abstract class _$$NotificationImplCopyWith<$Res>
   $Res call(
       {int id,
       String notiType,
+      String title,
       String content,
       String link,
       String? imageKey,
@@ -472,6 +480,7 @@ class __$$NotificationImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? notiType = null,
+    Object? title = null,
     Object? content = null,
     Object? link = null,
     Object? imageKey = freezed,
@@ -486,6 +495,10 @@ class __$$NotificationImplCopyWithImpl<$Res>
       notiType: null == notiType
           ? _value.notiType
           : notiType // ignore: cast_nullable_to_non_nullable
+              as String,
+      title: null == title
+          ? _value.title
+          : title // ignore: cast_nullable_to_non_nullable
               as String,
       content: null == content
           ? _value.content
@@ -517,6 +530,7 @@ class _$NotificationImpl implements _Notification {
   const _$NotificationImpl(
       {required this.id,
       required this.notiType,
+      required this.title,
       required this.content,
       required this.link,
       this.imageKey,
@@ -530,7 +544,8 @@ class _$NotificationImpl implements _Notification {
   final int id;
   @override
   final String notiType;
-// title 추가
+  @override
+  final String title;
   @override
   final String content;
   @override
@@ -544,7 +559,7 @@ class _$NotificationImpl implements _Notification {
 
   @override
   String toString() {
-    return 'Notification(id: $id, notiType: $notiType, content: $content, link: $link, imageKey: $imageKey, readAt: $readAt, createdAt: $createdAt)';
+    return 'Notification(id: $id, notiType: $notiType, title: $title, content: $content, link: $link, imageKey: $imageKey, readAt: $readAt, createdAt: $createdAt)';
   }
 
   @override
@@ -555,6 +570,7 @@ class _$NotificationImpl implements _Notification {
             (identical(other.id, id) || other.id == id) &&
             (identical(other.notiType, notiType) ||
                 other.notiType == notiType) &&
+            (identical(other.title, title) || other.title == title) &&
             (identical(other.content, content) || other.content == content) &&
             (identical(other.link, link) || other.link == link) &&
             (identical(other.imageKey, imageKey) ||
@@ -566,8 +582,8 @@ class _$NotificationImpl implements _Notification {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, id, notiType, content, link, imageKey, readAt, createdAt);
+  int get hashCode => Object.hash(runtimeType, id, notiType, title, content,
+      link, imageKey, readAt, createdAt);
 
   /// Create a copy of Notification
   /// with the given fields replaced by the non-null parameter values.
@@ -589,6 +605,7 @@ abstract class _Notification implements Notification {
   const factory _Notification(
       {required final int id,
       required final String notiType,
+      required final String title,
       required final String content,
       required final String link,
       final String? imageKey,
@@ -601,7 +618,9 @@ abstract class _Notification implements Notification {
   @override
   int get id;
   @override
-  String get notiType; // title 추가
+  String get notiType;
+  @override
+  String get title;
   @override
   String get content;
   @override
