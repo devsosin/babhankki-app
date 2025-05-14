@@ -11,9 +11,13 @@ class SelsoDetailPage extends ConsumerStatefulWidget {
   final int roomId;
   final int userId;
   final int indexId;
+  final int currentUserId;
 
   SelsoDetailPage(
-      {required this.roomId, required this.userId, required this.indexId});
+      {required this.roomId,
+      required this.userId,
+      required this.indexId,
+      required this.currentUserId});
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() {
@@ -73,7 +77,12 @@ class SelsoDetailPageState extends ConsumerState<SelsoDetailPage> {
   Future<void> createAnswer(String answer) async {
     final selsoService = ref.read(selsoServiceProvider);
     try {
-      await selsoService.createAnswer(widget.roomId, _selso!.id, answer);
+      final id =
+          await selsoService.createAnswer(widget.roomId, _selso!.id, answer);
+      setState(() {
+        _selsoAnswer = SelsoAnswer(answer: answer, id: id);
+        _answer = answer;
+      });
       // 1초마다 정답 공개했는지 fetchSelso 다시 실행 -> isOpen 체크
       Timer.periodic(Duration(seconds: 1), (timer) {
         fetchSelso().then((value) {
@@ -85,8 +94,66 @@ class SelsoDetailPageState extends ConsumerState<SelsoDetailPage> {
     } catch (e) {
       print(e);
     }
+  }
 
-    // 다시 들어왔을 때도 체크해야함 -> 내 정답
+  Future<void> updateSelso() async {
+    final selsoService = ref.read(selsoServiceProvider);
+    print('updateSelso 호출 ${widget.roomId} ${_selso!.id}');
+    await selsoService.updateSelso(widget.roomId, _selso!.id);
+    fetchSelso();
+  }
+
+  Color getBorderColor(String key) {
+    // key는 현재 문장
+    final isCorrect = _selso?.answer[_selsoAnswer?.answer] == false;
+    final myAnswer = _selsoAnswer?.answer;
+
+    if (_selso?.isOpen == true) {
+      if (widget.userId == widget.currentUserId ||
+          _selso?.answer[key] == false) {
+        return Color(0xFF2196F3);
+      }
+      if (key == myAnswer) {
+        if (isCorrect) {
+          return Color(0xFF2196F3);
+        } else {
+          return Color(0xFFF33838);
+        }
+      }
+    } else {
+      if (key == myAnswer || _answer == key) {
+        // primary
+        return Theme.of(context).colorScheme.primary;
+      }
+    }
+
+    return Theme.of(context).colorScheme.surface;
+  }
+
+  Color getBackgroundColor(String key) {
+    final isCorrect = _selso?.answer[_selsoAnswer?.answer] == false;
+    final myAnswer = _selsoAnswer?.answer;
+
+    if (_selso?.isOpen == true) {
+      if (widget.userId == widget.currentUserId ||
+          _selso?.answer[key] == false) {
+        return Color(0xFFE9F5FE);
+      }
+      if (key == myAnswer) {
+        if (isCorrect) {
+          return Color(0xFFE9F5FE);
+        } else {
+          return Color(0xFFFEECEC);
+        }
+      }
+    } else {
+      if (key == myAnswer || _answer == key) {
+        // primary
+        return Theme.of(context).colorScheme.primary;
+      }
+    }
+
+    return Theme.of(context).colorScheme.surface;
   }
 
   @override
@@ -96,7 +163,7 @@ class SelsoDetailPageState extends ConsumerState<SelsoDetailPage> {
         title: Text('자기소개 퀴즈', textAlign: TextAlign.center),
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Color(0xFF262627)),
-          onPressed: () => context.go('/room/${widget.roomId}/selso'),
+          onPressed: () => Navigator.pop(context, _selso),
         ),
       ),
       body: Padding(
@@ -121,69 +188,108 @@ class SelsoDetailPageState extends ConsumerState<SelsoDetailPage> {
                   height: 20,
                 ),
                 Image.asset(
-                  'assets/icons/thinking-face.gif',
+                  // isOpen이 true면, 정답 상황에 따라 아이콘 전달
+                  _selso?.isOpen == true
+                      // 본인이면 검사 x, 내 정답이면 동그라미, 아니면 x
+                      ? widget.userId == widget.currentUserId
+                          ? 'assets/icons/correct.png'
+                          : _selso?.answer[_selsoAnswer?.answer] == false
+                              ? 'assets/icons/correct.png'
+                              : 'assets/icons/wrong.png'
+                      : 'assets/icons/thinking-face.gif',
                   width: 140,
                   height: 140,
                 ),
                 SizedBox(
-                  height: 20,
+                  height: 48,
                 ),
                 if (_selso?.answer != null)
-                  ..._selso!.answer.entries.map(
-                    (entry) => ResponsiveButton(
-                      text: entry.key,
-                      onPressed: () {
-                        setState(() {
-                          _answer = entry.key;
-                        });
-                      },
-                      height: 58,
-                      backgroundColor: entry.key == _selsoAnswer?.answer
-                          ? Color(0xFFE9F5FE)
-                          : Theme.of(context).colorScheme.surface,
-                      borderColor: entry.key == _selsoAnswer?.answer
-                          ? Color(0xFF2196F3)
-                          : _answer == entry.key
-                              ? Theme.of(context).colorScheme.primary
-                              : Theme.of(context).colorScheme.surface,
-                      textColor: Colors.black,
-                    ),
+                  Column(
+                    spacing: 20.0,
+                    children: [
+                      ..._selso!.answer.entries.map(
+                        (entry) => ResponsiveButton(
+                          text: entry.key,
+                          onPressed: () {
+                            if (_selso?.isOpen == true) {
+                              return;
+                            }
+                            if (widget.userId == widget.currentUserId) {
+                              return;
+                            }
+
+                            setState(() {
+                              _answer = entry.key;
+                            });
+                          },
+                          height: 58,
+                          backgroundColor: getBackgroundColor(entry.key),
+                          borderColor: getBorderColor(entry.key),
+                          textColor: Colors.black,
+                        ),
+                      ),
+                    ],
                   ),
               ],
             ),
-            widget.userId == 1
-                ? Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      ResponsiveButton(
-                        text: '수정하기',
-                        onPressed: () {},
-                        backgroundColor: Theme.of(context).colorScheme.primary,
-                        textColor: Theme.of(context).colorScheme.surface,
-                      ),
-                      ResponsiveButton(
-                        text: '정답공개',
-                        onPressed: () {},
-                        backgroundColor: Theme.of(context).colorScheme.primary,
-                        textColor: Theme.of(context).colorScheme.surface,
-                      ),
-                    ],
-                  )
-                : ResponsiveButton(
-                    text: '선택하기',
+            _selso?.isOpen == true
+                ? ResponsiveButton(
+                    text: '확인',
                     onPressed: () {
-                      print(_answer);
-                      if (_answer != null) {
-                        createAnswer(_answer!);
-                      }
+                      Navigator.pop(context, _selso);
                     },
-                    backgroundColor: _answer == null
-                        ? Theme.of(context).colorScheme.surface
-                        : Theme.of(context).colorScheme.primary,
-                    textColor: _answer == null
-                        ? Theme.of(context).colorScheme.primary
-                        : Theme.of(context).colorScheme.surface,
-                  ),
+                    height: 58,
+                    backgroundColor: Theme.of(context).colorScheme.primary,
+                    textColor: Theme.of(context).colorScheme.surface,
+                  )
+                : widget.userId == widget.currentUserId
+                    ? Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        spacing: 10.0,
+                        children: [
+                          Expanded(
+                            child: ResponsiveButton(
+                              text: '수정하기',
+                              onPressed: () {
+                                // 생성하기 페이지 (생성 = 수정)
+                                print('수정');
+                              },
+                              height: 58,
+                              backgroundColor:
+                                  Theme.of(context).colorScheme.primary,
+                              textColor: Theme.of(context).colorScheme.surface,
+                            ),
+                          ),
+                          Expanded(
+                            child: ResponsiveButton(
+                              text: '정답공개',
+                              onPressed: () {
+                                updateSelso();
+                              },
+                              height: 58,
+                              backgroundColor:
+                                  Theme.of(context).colorScheme.primary,
+                              textColor: Theme.of(context).colorScheme.surface,
+                            ),
+                          ),
+                        ],
+                      )
+                    : ResponsiveButton(
+                        text: '선택하기',
+                        onPressed: () {
+                          print(_answer);
+                          if (_answer != null) {
+                            createAnswer(_answer!);
+                          }
+                        },
+                        height: 58,
+                        backgroundColor: _answer == null
+                            ? Theme.of(context).colorScheme.surface
+                            : Theme.of(context).colorScheme.primary,
+                        textColor: _answer == null
+                            ? Theme.of(context).colorScheme.primary
+                            : Theme.of(context).colorScheme.surface,
+                      ),
           ],
         ),
       ),

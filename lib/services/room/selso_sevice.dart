@@ -15,7 +15,7 @@ class SelsoService {
 
   SelsoService({required Dio client}) : _clientProvider = client;
 
-  Future<void> createSelso(int roomId, SelsoRequest request) async {
+  Future<int> createSelso(int roomId, SelsoRequest request) async {
     try {
       final response = await _clientProvider.post(
         ApiConstants.room + '/$roomId/selso',
@@ -24,6 +24,7 @@ class SelsoService {
 
       if (response.statusCode == 201) {
         print('자기소개 퀴즈 생성 성공');
+        return response.data['id'];
       } else {
         print('자기소개 퀴즈 생성 실패: ${response.statusCode} - ${response.data}');
         throw Exception(
@@ -68,7 +69,7 @@ class SelsoService {
     }
   }
 
-  Future<void> createAnswer(int roomId, int quizId, String answer) async {
+  Future<int> createAnswer(int roomId, int quizId, String answer) async {
     try {
       print('자기소개 퀴즈 답변 생성 요청: $roomId, $quizId, $answer');
       final response = await _clientProvider.post(
@@ -78,8 +79,9 @@ class SelsoService {
         },
       );
 
-      if (response.statusCode == 200) {
+      if (response.statusCode == 201) {
         print('자기소개 퀴즈 답변 성공');
+        return response.data['id'];
       } else {
         print('자기소개 퀴즈 답변 실패: ${response.statusCode} - ${response.data}');
         throw Exception(
@@ -107,6 +109,29 @@ class SelsoService {
       }
     } catch (e) {
       print('자기소개 퀴즈 답변 조회 실패: $e');
+      throw Exception('Failed to connect to server: $e');
+    }
+  }
+
+  Future<void> updateSelso(int roomId, int quizId) async {
+    try {
+      final response = await _clientProvider.put(
+        ApiConstants.room + '/$roomId/selso/$quizId',
+      );
+
+      if (response.statusCode == 200) {
+        print('자기소개 퀴즈 수정 성공');
+      } else {
+        print('자기소개 퀴즈 수정 실패: ${response.statusCode} - ${response.data}');
+        throw Exception(
+            'Failed to connect to server: ${response.statusMessage}');
+      }
+    } catch (e) {
+      if (e is DioException) {
+        print('자기소개 퀴즈 수정 실패: ${e.response?.statusCode} - ${e.response?.data}');
+      } else {
+        print('자기소개 퀴즈 수정 실패: $e');
+      }
       throw Exception('Failed to connect to server: $e');
     }
   }

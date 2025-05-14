@@ -1,6 +1,7 @@
 import 'package:babhankki_app/core/constants/api_constants.dart';
 import 'package:babhankki_app/models/profile/profile.dart';
 import 'package:babhankki_app/screens/room/pages/create_selso_page.dart';
+import 'package:babhankki_app/screens/room/pages/selso_detail_page.dart';
 import 'package:babhankki_app/services/profile/dto/profile_response.dart';
 import 'package:babhankki_app/services/profile/profile_service.dart';
 import 'package:babhankki_app/services/room/dto/room_response.dart';
@@ -21,16 +22,18 @@ class SelsoPage extends ConsumerStatefulWidget {
 }
 
 class _SelsoPageState extends ConsumerState<SelsoPage> {
-  Map<int, Selso> _userSelso = {};
+  Map<int, Selso?> _userSelso = {};
   Room? _currentRoom;
   Profile? _myProfile;
 
   @override
   void initState() {
     super.initState();
-    fetchRoom();
-    fetchMyProfile();
-    // createselsopage가 pop 되어서 상태 변화 감지되면 fetchSelso 호출
+    Future.wait([
+      fetchMyProfile(),
+      fetchRoom(),
+      fetchSelsoList(),
+    ]);
   }
 
   @override
@@ -55,29 +58,40 @@ class _SelsoPageState extends ConsumerState<SelsoPage> {
     });
   }
 
-  Future<void> fetchSelso(int userId) async {
+  Future<void> fetchSelsoList() async {
     // 이미 데이터가 있는 경우 다시 요청하지 않음
-    if (_userSelso.containsKey(userId)) {
+    if (_userSelso.isNotEmpty) {
       return;
     }
 
     final selsoService = ref.read(selsoServiceProvider);
 
-    try {
-      final selso = await selsoService.getSelso(widget.roomId, userId);
-      setState(() {
-        _userSelso[userId] = selso.data;
-      });
-    } catch (e) {
-      if (userId == _myProfile?.userId) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => CreateSelsoPage(roomId: widget.roomId),
-          ),
-        );
+    Map<int, Selso?> userSelso = {};
+
+    for (var userId in _currentRoom?.numbers.keys.toList() ?? []) {
+      userId = int.parse(userId);
+      try {
+        final selso = await selsoService.getSelso(widget.roomId, userId);
+        userSelso[userId] = selso.data;
+      } catch (e) {
+        if (userId == _myProfile?.userId) {
+          final data = await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => CreateSelsoPage(roomId: widget.roomId),
+            ),
+          );
+          if (data != null) {
+            userSelso[userId] = data;
+          }
+        }
+        userSelso[userId] = null;
       }
     }
+
+    setState(() {
+      _userSelso = userSelso;
+    });
   }
 
   Widget _buildMateButton(int index) {
@@ -92,84 +106,58 @@ class _SelsoPageState extends ConsumerState<SelsoPage> {
     final userId = int.parse(filteredNumbers);
 
     // 이미 데이터가 있는 경우 FutureBuilder 없이 바로 위젯 반환
-    if (_userSelso.containsKey(userId)) {
-      return GestureDetector(
-        onTap: () {
-          context.go('/room/${widget.roomId}/selso/user/$userId/$index');
-        },
-        child: Container(
-          width: 82,
-          height: 100,
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primary,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Center(
-            child: Text(
-              index.toString() + (userId == _myProfile?.userId ? '\n(본인)' : ''),
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Colors.white,
-                  ),
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ),
-      );
-    }
+    print('_userSelso[userId]: ${_userSelso[userId]}');
 
-    return FutureBuilder(
-      future: fetchSelso(userId),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return Container(
-            width: 82,
-            height: 100,
-            decoration: BoxDecoration(
-              color: Colors.grey[300],
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Center(
-              child: CircularProgressIndicator(),
+    return GestureDetector(
+      onTap: () async {
+        if (_userSelso[userId] != null) {
+          final result = await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => SelsoDetailPage(
+                roomId: widget.roomId,
+                userId: userId,
+                indexId: index,
+                currentUserId: _myProfile?.userId ?? 0,
+              ),
             ),
           );
+          setState(() {
+            _userSelso[userId] = result;
+          });
         }
-        return GestureDetector(
-          onTap: () {
-            if (_userSelso.containsKey(userId)) {
-              context.go('/room/${widget.roomId}/selso/user/$userId/$index');
-            }
-          },
-          child: Container(
-            width: 82,
-            height: 100,
-            decoration: BoxDecoration(
-              // 없으면 흰색, 테두리 primary
-              color: _userSelso.containsKey(userId)
-                  ? Theme.of(context).colorScheme.primary
-                  : Theme.of(context).colorScheme.surface,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: _userSelso.containsKey(userId)
-                    ? Theme.of(context).colorScheme.surface
-                    : Theme.of(context).colorScheme.primary,
-              ),
-            ),
-            child: Center(
-              child: Text(
-                index.toString() +
-                    (_userSelso.containsKey(userId) ? '' : '\n(미등록)') +
-                    (userId == _myProfile?.userId ? '\n(본인)' : ''),
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: _userSelso.containsKey(userId)
-                          ? Theme.of(context).colorScheme.surface
-                          : Theme.of(context).colorScheme.primary,
-                    ),
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ),
-        );
       },
+      child: Container(
+        width: 82,
+        height: 100,
+        decoration: BoxDecoration(
+          color: _userSelso[userId] == null
+              ? Theme.of(context).colorScheme.surface
+              : _userSelso[userId]!.isOpen
+                  ? Color(0xFFE0E0E0)
+                  : Theme.of(context).colorScheme.primary,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: _userSelso[userId] == null
+                ? Theme.of(context).colorScheme.primary
+                : Colors.transparent,
+          ),
+        ),
+        child: Center(
+          child: Text(
+            index.toString() +
+                (_userSelso[userId] != null ? '' : '\n(미등록)') +
+                (userId == _myProfile?.userId ? '\n(본인)' : ''),
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                color: _userSelso[userId] != null
+                    ? _userSelso[userId]!.isOpen
+                        ? Color(0xFF9E9E9E)
+                        : Theme.of(context).colorScheme.surface
+                    : Theme.of(context).colorScheme.primary),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ),
     );
   }
 
@@ -238,16 +226,22 @@ class _SelsoPageState extends ConsumerState<SelsoPage> {
           // flexwrap row 3, row 3 align left
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 36.0),
-            child: Wrap(
-              spacing: 10.0, // 가로 간격
-              runSpacing: 5.0, // 세로 간격
-              alignment: WrapAlignment.start,
-              children: [
-                ...List.generate(
-                  _currentRoom?.numbers.length ?? 0,
-                  (index) => _buildMateButton(index + 1),
-                ),
-              ],
+            child: FutureBuilder(
+              future: fetchSelsoList(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.done) {
+                  return Wrap(
+                    spacing: 10.0, // 가로 간격
+                    runSpacing: 5.0, // 세로 간격
+                    alignment: WrapAlignment.start,
+                    children: List.generate(
+                      _currentRoom?.numbers.length ?? 0,
+                      (index) => _buildMateButton(index + 1),
+                    ),
+                  );
+                }
+                return Container();
+              },
             ),
           ),
         ],

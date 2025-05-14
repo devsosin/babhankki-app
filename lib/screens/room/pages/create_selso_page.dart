@@ -1,6 +1,7 @@
 import 'package:babhankki_app/components/responsive_button.dart';
 import 'package:babhankki_app/components/responsive_text_field.dart';
 import 'package:babhankki_app/services/room/dto/selso_request.dart';
+import 'package:babhankki_app/services/room/dto/selso_response.dart';
 import 'package:babhankki_app/services/room/selso_sevice.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -34,6 +35,8 @@ class CreateSelsoPageState extends ConsumerState<CreateSelsoPage> {
     super.dispose();
   }
 
+  // 이미 있는 경우 수정으로
+
   Future<void> _createSelso() async {
     final selsoService = ref.read(selsoServiceProvider);
     final request = SelsoRequest(
@@ -46,7 +49,13 @@ class CreateSelsoPageState extends ConsumerState<CreateSelsoPage> {
 
     if (_isSendable) {
       await selsoService.createSelso(widget.roomId, request).then((value) {
-        Navigator.pop(context);
+        Navigator.pop(
+            context,
+            Selso(answer: {
+              _truth1Controller.text: true,
+              _truth2Controller.text: true,
+              _lieController.text: false,
+            }, id: value, isOpen: false));
       });
     }
   }
@@ -55,6 +64,17 @@ class CreateSelsoPageState extends ConsumerState<CreateSelsoPage> {
     if (_truth1Controller.text.isEmpty ||
         _truth2Controller.text.isEmpty ||
         _lieController.text.isEmpty) {
+      return false;
+    }
+    if (_truth1Controller.text == _truth2Controller.text ||
+        _truth1Controller.text == _lieController.text ||
+        _truth2Controller.text == _lieController.text) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('같은 문구를 입력할 수 없습니다.'),
+        ),
+      );
+
       return false;
     }
     return true;
