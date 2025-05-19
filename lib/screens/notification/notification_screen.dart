@@ -60,13 +60,7 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
         centerTitle: true,
         title: Text(
           "알림",
-          style: TextStyle(
-            fontFamily: 'Pretendard',
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            height: 22 / 16,
-            color: Colors.black,
-          ),
+          style: Theme.of(context).textTheme.titleLarge,
         ),
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Color(0xFF262627)),
