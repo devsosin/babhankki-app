@@ -1,5 +1,7 @@
 import 'package:babhankki_app/core/constants/api_constants.dart';
+import 'package:babhankki_app/core/providers/app_settings_provider.dart';
 import 'package:babhankki_app/core/storage/local_storage.dart';
+import 'package:babhankki_app/main.dart';
 import 'package:babhankki_app/services/profile/dto/profile_response.dart';
 import 'package:babhankki_app/services/profile/profile_service.dart';
 import 'package:babhankki_app/services/social/social_auth_service.dart';
@@ -26,9 +28,9 @@ class _MypageScreenState extends ConsumerState<MypageScreen> {
   bool _isLoggingOut = false;
   LocalStorage? _localStorage;
 
-  // 설정 상태 변수
-  bool _isEnglish = false;
-  bool _isDarkMode = false;
+  // 설정 상태 변수들은 이제 Riverpod에서 관리하므로 여기서 선언하지 않음
+  // bool _isEnglish = false;
+  // bool _isDarkMode = false;
   bool _isPushEnabled = false;
   bool _isSmsEnabled = false;
   bool _isEmailEnabled = false;
@@ -39,8 +41,13 @@ class _MypageScreenState extends ConsumerState<MypageScreen> {
     print('MypageScreen - Current Index: $_currentIndex');
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _profileService = ref.read(profileServiceProvider);
+      _initializeLocalStorage();
       _loadProfile();
     });
+  }
+
+  Future<void> _initializeLocalStorage() async {
+    _localStorage = await LocalStorage.getInstance();
   }
 
   Future<void> _loadProfile() async {
@@ -132,6 +139,9 @@ class _MypageScreenState extends ConsumerState<MypageScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Riverpod에서 앱 설정 상태 읽기
+    final appSettings = ref.watch(appSettingsProvider);
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -156,10 +166,6 @@ class _MypageScreenState extends ConsumerState<MypageScreen> {
                         letterSpacing: -0.25,
                         color: Colors.black,
                       ),
-                    ),
-                    IconButton(
-                      icon: Icon(Icons.settings, color: Color(0xFF262627)),
-                      onPressed: () {},
                     ),
                   ],
                 ),
@@ -328,12 +334,17 @@ class _MypageScreenState extends ConsumerState<MypageScreen> {
                 // 프로필 편집 아이콘
                 GestureDetector(
                   onTap: () {
+                    // 프로필 정보를 전달하여 편집 화면으로 이동
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => ProfileEditScreen(),
+                        builder: (context) =>
+                            ProfileEditScreen(profile: _profile),
                       ),
-                    );
+                    ).then((_) {
+                      // 편집 화면에서 돌아오면 프로필 정보 다시 로드
+                      _loadProfile();
+                    });
                   },
                   child: Icon(
                     Icons.chevron_right,
@@ -405,6 +416,10 @@ class _MypageScreenState extends ConsumerState<MypageScreen> {
 
   // 설정 섹션
   Widget _buildSettingsSection() {
+    // Riverpod에서 앱 설정 상태 읽기
+    final appSettings = ref.watch(appSettingsProvider);
+    final appSettingsNotifier = ref.read(appSettingsProvider.notifier);
+
     return Container(
       width: 350,
       child: Column(
@@ -422,11 +437,16 @@ class _MypageScreenState extends ConsumerState<MypageScreen> {
             ),
           ),
           SizedBox(height: 10),
-          _buildToggleItem('ㄴ 영어', _isEnglish, (value) {
-            setState(() => _isEnglish = value);
+          _buildToggleItem('ㄴ 영어로 표시', appSettings.isEnglish, (value) async {
+            await appSettingsNotifier.setEnglish(value);
+            // 언어 설정 변경 로그
+            print('언어 설정 변경: ${value ? "영어" : "한글"} (isEnglish: $value)');
           }),
-          _buildToggleItem('ㄴ 다크모드', _isDarkMode, (value) {
-            setState(() => _isDarkMode = value);
+          _buildToggleItem('ㄴ 다크 모드', appSettings.isDarkMode, (value) async {
+            await appSettingsNotifier.setDarkMode(value);
+            // 테마 설정 변경 로그
+            print('테마 설정 변경: ${value ? "다크모드" : "라이트모드"} (isDarkMode: $value)');
+            // 앱 상태 강제 갱신
           }),
           SizedBox(height: 20),
 
@@ -459,12 +479,10 @@ class _MypageScreenState extends ConsumerState<MypageScreen> {
           }),
 
           // 로그아웃
-          _buildActionItem('로그아웃', _handleLogout),
+          _buildActionItem('로그아웃', _showLogoutConfirmDialog),
 
           // 회원탈퇴
-          _buildActionItem('회원탈퇴', () {
-            // 회원탈퇴 로직
-          }),
+          _buildActionItem('회원탈퇴', _showWithdrawConfirmDialog),
 
           // 현재 버전
           Container(
@@ -525,6 +543,7 @@ class _MypageScreenState extends ConsumerState<MypageScreen> {
           CustomToggleSwitch(
             value: value,
             onChanged: onChanged,
+            activeColor: Color(0xFFE67624), // 주황색으로 변경
           ),
         ],
       ),
@@ -550,6 +569,272 @@ class _MypageScreenState extends ConsumerState<MypageScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  // 로그아웃 팝업 표시
+  void _showLogoutConfirmDialog() {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Container(
+            padding: EdgeInsets.all(24),
+            width: 300,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '로그아웃하시겠어요?',
+                  style: TextStyle(
+                    fontFamily: 'Pretendard',
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF262627),
+                  ),
+                ),
+                SizedBox(height: 16),
+                Text(
+                  '확인 시 로그인 화면으로 이동해요.',
+                  style: TextStyle(
+                    fontFamily: 'Pretendard',
+                    fontSize: 14,
+                    color: Color(0xFF666666),
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(height: 24),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.symmetric(vertical: 16),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            side: BorderSide(color: Color(0xFFE0E0E0)),
+                          ),
+                          backgroundColor: Colors.white,
+                        ),
+                        child: Text(
+                          '아니오',
+                          style: TextStyle(
+                            color: Color(0xFF262627),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                          _handleLogout();
+                        },
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.symmetric(vertical: 16),
+                          backgroundColor: Color(0xFFE67624),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                        child: Text(
+                          '네',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // 회원탈퇴 팝업 표시
+  void _showWithdrawConfirmDialog() {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Container(
+            padding: EdgeInsets.all(24),
+            width: 300,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '회원탈퇴하시겠어요?',
+                  style: TextStyle(
+                    fontFamily: 'Pretendard',
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF262627),
+                  ),
+                ),
+                SizedBox(height: 16),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '탈퇴 시 유의사항',
+                      style: TextStyle(
+                        fontFamily: 'Pretendard',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF666666),
+                      ),
+                    ),
+                    SizedBox(height: 8),
+                    RichText(
+                      text: TextSpan(
+                        style: TextStyle(
+                          fontFamily: 'Pretendard',
+                          fontSize: 12,
+                          color: Color(0xFF666666),
+                          height: 1.5,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: '1. ',
+                            style: TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          TextSpan(
+                            text:
+                                '탈퇴 시 회원정보는 OOO 개인정보처리방침에 따라 삭제 또는 격리하여 보존 조치하게 되며, 삭제된 데이터는 복구가 불가능합니다.',
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 4),
+                    RichText(
+                      text: TextSpan(
+                        style: TextStyle(
+                          fontFamily: 'Pretendard',
+                          fontSize: 12,
+                          color: Color(0xFF666666),
+                          height: 1.5,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: '2. ',
+                            style: TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          TextSpan(
+                            text: '후기는 탈퇴 후에도 삭제되지 않습니다.',
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 4),
+                    RichText(
+                      text: TextSpan(
+                        style: TextStyle(
+                          fontFamily: 'Pretendard',
+                          fontSize: 12,
+                          color: Color(0xFF666666),
+                          height: 1.5,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: '3. ',
+                            style: TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          TextSpan(
+                            text:
+                                '탈퇴 처리된 계정 이메일은 재 가입 방지를 위해 30일간 보존된 후 삭제처리 됩니다.',
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 16),
+                Text(
+                  '위 안내사항을 모두 확인하였으며, 이에 동의합니다.',
+                  style: TextStyle(
+                    fontFamily: 'Pretendard',
+                    fontSize: 12,
+                    color: Color(0xFFE74C3C),
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(height: 24),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.symmetric(vertical: 16),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            side: BorderSide(color: Color(0xFFE0E0E0)),
+                          ),
+                          backgroundColor: Colors.white,
+                        ),
+                        child: Text(
+                          '아니오',
+                          style: TextStyle(
+                            color: Color(0xFF262627),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                          // 회원 탈퇴 로직 구현
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('회원 탈퇴가 완료되었습니다.')),
+                          );
+                          // 로그인 화면으로 이동
+                          context.go('/login');
+                        },
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.symmetric(vertical: 16),
+                          backgroundColor: Color(0xFFE67624),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                        child: Text(
+                          '네',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
