@@ -149,21 +149,45 @@ class _NearMatchingWidgetState extends ConsumerState<NearMatchingWidget> {
               ],
             ),
             SizedBox(height: 32),
-            Container(
-              width: double.infinity,
-              height: 58,
-              decoration: BoxDecoration(
-                color: Color(0xFF262627),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Center(
-                child: Text(
-                  'home.thisWeek.chatButton'.tr(),
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.005,
+            InkWell(
+              onTap: () {
+                // 컨텐츠룸으로 이동
+                final userId = _nearMatching?.id?.toString() ?? '';
+                context.go('/content-room?userId=$userId');
+              },
+              child: Container(
+                padding: const EdgeInsets.all(3), // 테두리 두께
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [
+                      Colors.red,
+                      Colors.orange,
+                      Colors.yellow,
+                      Colors.green,
+                      Colors.blue,
+                      Colors.indigo,
+                      Colors.purple,
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(18), // 안쪽보다 살짝 크게
+                ),
+                child: Container(
+                  width: double.infinity,
+                  height: 58,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF262627),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Center(
+                    child: Text(
+                      'home.thisWeek.chatButton'.tr(),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.005,
+                      ),
+                    ),
                   ),
                 ),
               ),

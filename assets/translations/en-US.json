@@ -8,24 +8,31 @@
     "phone": "Continue with Phone Number",
     "featureNotImplemented": "{provider} feature coming soon"
   },
-  "onBoarding": [
-    {
+  "phoneVerification": {
+    "title": "Phone Number Verification",
+    "requestCode": "Request Verification Code",
+    "complete": "Complete",
+    "verificationCode": "Verification Code",
+    "phoneNumber": "Phone Number"
+  },
+  "onBoarding": {
+    "0": {
       "title": "Meeting List",
       "description": "Select the restaurant you want to go to for a meeting"
     },
-    {
+    "1": {
       "title": "Matching Data",
       "description": "Check the personality of the people you will meet"
     },
-    {
+    "2": {
       "title": "Content Room",
       "description": "Enjoy the various contents prepared by BabhanKki"
     },
-    {
+    "3": {
       "title": "Start Babhankki",
       "description": "Make a new story with dinner"
     }
-  ],
+  },
   "button": {
     "start": "Start",
     "next": "Next",
@@ -33,13 +40,6 @@
     "share": "Share",
     "confirm": "Confirm",
     "cancel": "Cancel"
-  },
-  "phoneVerification": {
-    "title": "Phone Number Verification",
-    "requestCode": "Request Verification Code",
-    "complete": "Complete",
-    "verificationCode": "Verification Code",
-    "phoneNumber": "Phone Number"
   },
   "matching": {
     "apply": "Apply",
@@ -58,5 +58,26 @@
     "MBTI": "MBTI",
     "Big-Five": "Big-Five",
     "notEntered": "Not entered"
+  },
+  "home": {
+    "banner": {
+      "title": "New Matching OPEN!",
+      "subtitle": "Every Thursday at 8 PM",
+      "pageIndicator": "{}/{}"
+    },
+    "thisWeek": {
+      "title": "This Week's Matching",
+      "restaurant": "Euljiro Jangmanok",
+      "category": "Chinese Food",
+      "time": "{date}({day}) at {time}",
+      "chatButton": "Enter Chat Room",
+      "noMatching": "No scheduled matches. 😅\nClick the button below if you want to match!"
+    },
+    "bottomNav": {
+      "home": "Home",
+      "meeting": "Meeting",
+      "matching": "Matching",
+      "mypage": "My Page"
+    }
   }
 }

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'dart:io';
 import '../services/social/social_auth_service.dart';
 import '../services/auth/auth_service.dart';
 import '../services/auth/dto/login_request.dart';
@@ -144,6 +145,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         print('🔄 서버 회원가입/로그인 시작');
         final response = await _authService!.login(request);
         print('✅ 서버 회원가입/로그인 완료: ${response.data.hasProfile}');
+        print('✅ 전체 응답 데이터: ${response.data}');
 
         // 로그인 후에 푸시 알림 토큰 저장
         final deviceId = await _deviceInfoService!.getDeviceId();
@@ -178,25 +180,30 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           setState(() {
             _currentLoginPlatform = provider;
           });
-          // 만약 프로필이 없다면, 프로필 생성 페이지로 이동
-          if (!response.data.hasProfile) {
-            print('🏠 성향테스트 페이지로 이동');
-            context.go('/personal');
-          } else {
-            // 홈 화면으로 이동
-            print('🏠 홈 화면으로 이동');
+
+          // 프로필이 있는 경우에만 푸시 알림 등록
+          if (response.data.hasProfile) {
+            print('✅ 기존 사용자 - 푸시 알림 등록 시작');
+            _registerPushToken(provider);
+            print('🏠 프로필이 있어 홈 화면으로 이동합니다');
             context.go('/');
+          } else {
+            // 프로필이 없는 경우 프로필 생성 페이지로 이동
+            print('🏠 프로필 설정이 필요하여 성향테스트 페이지로 이동합니다');
+            context.go('/personal');
           }
         }
       } catch (e) {
         // 서버 통신 오류 발생 시에도 일단 로그인 성공으로 처리 (테스트 목적)
-        print('⚠️ 서버 오류가 발생했지만, 로그인 처리를 진행합니다: $e');
+        print('⚠️ 서버 오류가 발생했습니다: $e');
 
         // 테스트용 토큰 저장 (실제 서비스에서는 제거)
         try {
           if (localStorage != null) {
             await localStorage!.setString('authorization', 'Bearer test_token');
             await localStorage!.setString('refresh', 'test_refresh_token');
+            await localStorage!
+                .setString(LocalStorage.KEY_LOGIN_TYPE, provider);
             print('✅ 테스트 토큰 저장 완료');
           } else {
             print('⚠️ 테스트 토큰 저장 실패: localStorage가 null입니다');
@@ -210,7 +217,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             _currentLoginPlatform = provider;
           });
           // 홈 화면으로 이동
-          print('🏠 홈 화면으로 이동');
+          print('🏠 홈 화면으로 이동합니다');
           context.go('/');
         }
       }
@@ -465,5 +472,62 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         ),
       ),
     );
+  }
+
+  // 푸시 토큰 등록 메서드 다시 추가 (프로필이 있는 사용자용)
+  Future<void> _registerPushToken(String provider) async {
+    // Firebase 관련 작업은 별도의 try-catch로 완전히 분리
+    Future.delayed(Duration(seconds: 1), () async {
+      try {
+        // iOS에서 APNS 토큰 처리
+        if (Platform.isIOS) {
+          try {
+            print("💬 기존 사용자 - iOS에서 APNS 토큰 확인 중...");
+            final apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+            print("APNS 토큰: $apnsToken");
+            // APNS 토큰이 없을 경우 기다림
+            if (apnsToken == null) {
+              print("💬 APNS 토큰이 null이므로 재시도합니다...");
+              await Future.delayed(Duration(seconds: 3));
+              final retryToken =
+                  await FirebaseMessaging.instance.getAPNSToken();
+              print("재시도 APNS 토큰: $retryToken");
+            }
+          } catch (e) {
+            print("⚠️ APNS 토큰 가져오기 실패: $e");
+            // 오류가 발생해도 계속 진행
+          }
+        }
+
+        // 로그인 후에 푸시 알림 토큰 저장
+        final deviceId = await _deviceInfoService?.getDeviceId();
+        print("📱 디바이스 ID: $deviceId");
+
+        if (deviceId != null) {
+          try {
+            final fcmToken = await FirebaseMessaging.instance.getToken();
+            print("📱 FCM 토큰: $fcmToken");
+
+            if (fcmToken != null && _pushService != null) {
+              final pushTokenRequest = PushTokenRequest(
+                token: fcmToken,
+                deviceId: deviceId,
+              );
+              await _pushService!.createPushToken(pushTokenRequest);
+              print("✅ 푸시 토큰 등록 성공: $fcmToken");
+            } else {
+              print("⚠️ FCM 토큰이 null이거나 pushService가 초기화되지 않았습니다");
+            }
+          } catch (e) {
+            print("⚠️ 푸시 토큰 등록 실패: $e");
+            // 알림 등록 실패해도 앱 흐름은 계속 진행
+          }
+        } else {
+          print("⚠️ 디바이스 ID를 가져올 수 없습니다");
+        }
+      } catch (e) {
+        print("⚠️ 푸시 토큰 등록 과정 중 오류 발생: $e");
+      }
+    });
   }
 }

@@ -5,9 +5,10 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
-      colorScheme: ColorScheme.light(
-        primary: const Color(0xFFE67624),
-        secondary: const Color(0xFF2196F3),
+      primaryColor: const Color(0xFFE67624),
+      colorScheme: const ColorScheme.light(
+        primary: Color(0xFFE67624),
+        secondary: Color(0xFF2196F3),
         surface: Colors.white,
         background: Colors.white,
       ),
@@ -54,6 +55,24 @@ class AppTheme {
           color: Color(0xFF222222),
         ),
       ),
+      switchTheme: SwitchThemeData(
+        thumbColor: MaterialStateProperty.resolveWith<Color>(
+          (Set<MaterialState> states) {
+            if (states.contains(MaterialState.selected)) {
+              return const Color(0xFFE67624);
+            }
+            return Colors.grey;
+          },
+        ),
+        trackColor: MaterialStateProperty.resolveWith<Color>(
+          (Set<MaterialState> states) {
+            if (states.contains(MaterialState.selected)) {
+              return const Color(0xFFE67624).withOpacity(0.5);
+            }
+            return Colors.grey.withOpacity(0.3);
+          },
+        ),
+      ),
     );
   }
 
@@ -61,11 +80,12 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      colorScheme: ColorScheme.dark(
-        primary: const Color(0xFFE67624),
-        secondary: const Color(0xFF2196F3),
-        surface: const Color(0xFF121212),
-        background: const Color(0xFF121212),
+      primaryColor: const Color(0xFFE67624),
+      colorScheme: const ColorScheme.dark(
+        primary: Color(0xFFE67624),
+        secondary: Color(0xFF2196F3),
+        surface: Color(0xFF121212),
+        background: Color(0xFF121212),
       ),
       fontFamily: 'Pretendard',
       textTheme: const TextTheme(
@@ -110,6 +130,29 @@ class AppTheme {
           color: Colors.white,
         ),
       ),
+      switchTheme: SwitchThemeData(
+        thumbColor: MaterialStateProperty.resolveWith<Color>(
+          (Set<MaterialState> states) {
+            if (states.contains(MaterialState.selected)) {
+              return const Color(0xFFE67624);
+            }
+            return Colors.grey;
+          },
+        ),
+        trackColor: MaterialStateProperty.resolveWith<Color>(
+          (Set<MaterialState> states) {
+            if (states.contains(MaterialState.selected)) {
+              return const Color(0xFFE67624).withOpacity(0.5);
+            }
+            return Colors.grey.withOpacity(0.3);
+          },
+        ),
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Color(0xFF121212),
+        foregroundColor: Colors.white,
+      ),
+      scaffoldBackgroundColor: const Color(0xFF121212),
     );
   }
 }
