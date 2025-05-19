@@ -72,12 +72,17 @@ class ResponsiveButton extends StatelessWidget {
               ),
               SizedBox(width: adaptivePadding / 2),
             ],
-            Text(
-              text,
-              style: TextStyle(
-                color: textColor,
-                fontSize: adaptiveFontSize,
-                fontWeight: FontWeight.w600,
+            Expanded(
+              child: Text(
+                text,
+                style: TextStyle(
+                  color: textColor,
+                  fontSize: adaptiveFontSize,
+                  fontWeight: FontWeight.w600,
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
               ),
             ),
           ],
