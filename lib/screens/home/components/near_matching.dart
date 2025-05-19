@@ -1,5 +1,6 @@
 import 'package:babhankki_app/components/responsive_button.dart';
 import 'package:babhankki_app/core/constants/api_constants.dart';
+import 'package:babhankki_app/screens/home/components/animation_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:babhankki_app/services/matching/dto/matching_response.dart';
 import 'package:babhankki_app/services/matching/matching_service.dart';
@@ -38,6 +39,41 @@ class _NearMatchingWidgetState extends ConsumerState<NearMatchingWidget> {
       // 가까운 매칭 없을 경우
       print('🔄 가까운 매칭 조회 실패 : $e');
     }
+  }
+
+  Future<void> _onCancelPressed() async {
+    final matchingService = ref.read(matchingServiceProvider);
+    try {
+      await matchingService.cancelMatching(_nearMatching!.id);
+
+      // 성공 메시지
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('매칭 취소가 완료되었습니다.'),
+          backgroundColor: Colors.grey,
+          duration: Duration(seconds: 2),
+        ),
+      );
+
+      // 목록 새로고침
+      _nearMatching = null;
+    } catch (e) {
+      print('🔄 매칭 취소 오류 ${_nearMatching!.id} : $e');
+
+      // 실패 메시지
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('매칭 취소에 실패했습니다.'),
+          backgroundColor: Colors.red,
+          duration: Duration(seconds: 2),
+        ),
+      );
+      return;
+    }
+  }
+
+  Future<void> _onChatPressed() async {
+    context.go('/room/${_nearMatching!.roomId}');
   }
 
   String _getDate(DateTime dateTime) {
@@ -149,49 +185,25 @@ class _NearMatchingWidgetState extends ConsumerState<NearMatchingWidget> {
               ],
             ),
             SizedBox(height: 32),
-            InkWell(
-              onTap: () {
-                // 컨텐츠룸으로 이동
-                final userId = _nearMatching?.id?.toString() ?? '';
-                context.go('/content-room?userId=$userId');
-              },
-              child: Container(
-                padding: const EdgeInsets.all(3), // 테두리 두께
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [
-                      Colors.red,
-                      Colors.orange,
-                      Colors.yellow,
-                      Colors.green,
-                      Colors.blue,
-                      Colors.indigo,
-                      Colors.purple,
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(18), // 안쪽보다 살짝 크게
-                ),
-                child: Container(
-                  width: double.infinity,
-                  height: 58,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF262627),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Center(
-                    child: Text(
-                      'home.thisWeek.chatButton'.tr(),
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.005,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
+            // 버튼
+            _nearMatching?.roomId == null
+                ? ResponsiveButton(
+                    text: '모임 취소',
+                    onPressed: () {
+                      _onCancelPressed();
+                    },
+                    backgroundColor: Theme.of(context).primaryColor,
+                    height: 56,
+                    textColor: Colors.white)
+                // animation button
+                : AnimationButton(
+                    text: 'home.thisWeek.chatButton'.tr(),
+                    // 컨텐츠룸 페이지로 이동
+                    onPressed: () {
+                      _onChatPressed();
+                    },
+                    backgroundColor: Color(0xFF262627),
+                    textColor: Colors.white)
           ],
         ],
       ),

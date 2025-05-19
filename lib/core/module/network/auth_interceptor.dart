@@ -28,7 +28,7 @@ class AuthInterceptor extends QueuedInterceptor {
     RequestInterceptorHandler handler,
   ) async {
     final String? accessToken =
-        (await _localStroageService).getString('authorization');
+        (await _localStroageService).getString(LocalStorage.KEY_AUTH_TOKEN);
 
     if (accessToken != null) {
       options.headers['Authorization'] = accessToken;
@@ -55,8 +55,9 @@ class AuthInterceptor extends QueuedInterceptor {
         Cookie cookie = Cookie.fromJson(cookieMap);
 
         (await _localStroageService)
-            .setString('authorization', cookie.authorization);
-        (await _localStroageService).setString('refresh', cookie.refresh);
+            .setString(LocalStorage.KEY_AUTH_TOKEN, cookie.authorization);
+        (await _localStroageService)
+            .setString(LocalStorage.KEY_REFRESH_TOKEN, cookie.refresh);
       }
     }
 
@@ -87,8 +88,8 @@ class AuthInterceptor extends QueuedInterceptor {
           ],
         );
 
-      final String? oldRefreshToken =
-          (await _localStroageService).getString('refresh');
+      final String? oldRefreshToken = (await _localStroageService)
+          .getString(LocalStorage.KEY_REFRESH_TOKEN);
 
       try {
         await dio.post(

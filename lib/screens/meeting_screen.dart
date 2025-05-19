@@ -171,16 +171,20 @@ class _MeetingScreenState extends ConsumerState<MeetingScreen> {
                               Badge(
                                 label: Text(
                                   '${_selectedMatching?.status == "WAIT" ? "확정 전" : "확정"}',
-                                  style: TextStyle(
-                                    fontFamily: 'Pretendard',
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                                  style: Theme.of(context).textTheme.labelSmall,
                                 ),
                                 padding: EdgeInsets.symmetric(
                                     horizontal: 16, vertical: 5),
-                                backgroundColor: Colors.grey,
-                                textColor: Colors.black,
+                                backgroundColor:
+                                    _selectedMatching?.status == "WAIT"
+                                        ? Colors.grey
+                                        : Theme.of(context)
+                                            .colorScheme
+                                            .primary
+                                            .withAlpha(40),
+                                textColor: _selectedMatching?.status == "WAIT"
+                                    ? Colors.black
+                                    : Theme.of(context).colorScheme.onPrimary,
                               ),
                             ],
                           ),
