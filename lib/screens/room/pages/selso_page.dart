@@ -165,7 +165,8 @@ class _SelsoPageState extends ConsumerState<SelsoPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('자기소개 퀴즈', textAlign: TextAlign.center),
+        centerTitle: true,
+        title: Text('자기소개 퀴즈', style: Theme.of(context).textTheme.titleLarge),
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Color(0xFF262627)),
           onPressed: () => context.go('/room/${widget.roomId}'),

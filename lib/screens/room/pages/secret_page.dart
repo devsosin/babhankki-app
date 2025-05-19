@@ -81,7 +81,8 @@ class _SecretPageState extends ConsumerState<SecretPage> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          title: Text('비밀 투표'),
+          centerTitle: true,
+          title: Text('비밀 투표', style: Theme.of(context).textTheme.titleLarge),
           leading: IconButton(
             icon: Icon(Icons.arrow_back_ios, color: Color(0xFF262627)),
             onPressed: () => context.go('/room/${widget.roomId}'),

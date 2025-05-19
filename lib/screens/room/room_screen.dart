@@ -53,11 +53,11 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
   String _changeContentName(String name) {
     switch (name) {
       case 'selso':
-        return 'Appetizer - 자기소개 퀴즈';
+        return '애피타이저 - 자기소개 퀴즈';
       case 'question':
-        return 'Main Dish - 오늘의 한끼 주제';
+        return '메인디시 - 오늘의 한끼 주제';
       case 'secret':
-        return 'Dessert - 비밀 투표';
+        return '디저트 - 비밀 투표';
     }
     return name;
   }
@@ -67,9 +67,10 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
     // 컨텐츠 선택 페이지
     return Scaffold(
       appBar: AppBar(
+        centerTitle: true,
         title: Text(
           '컨텐츠 선택',
-          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleLarge,
         ),
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios, color: Color(0xFF262627)),

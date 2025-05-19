@@ -25,7 +25,7 @@ class RefreshTokenInterceptor extends QueuedInterceptor {
   ) async {
     if (!_getIsRefreshRequest(options)) {
       final String? accessToken =
-          (await _localStroageService).getString('authorization');
+          (await _localStroageService).getString(LocalStorage.KEY_AUTH_TOKEN);
 
       if (accessToken != null) {
         options.headers['Authorization'] = accessToken;
@@ -72,8 +72,9 @@ class RefreshTokenInterceptor extends QueuedInterceptor {
             Cookie cookie = Cookie.fromJson(cookieMap);
 
             (await _localStroageService)
-                .setString('authorization', cookie.authorization);
-            (await _localStroageService).setString('refresh', cookie.refresh);
+                .setString(LocalStorage.KEY_AUTH_TOKEN, cookie.authorization);
+            (await _localStroageService)
+                .setString(LocalStorage.KEY_REFRESH_TOKEN, cookie.refresh);
 
             developer.log('토큰 갱신 성공', name: 'TokenInterceptor');
           } else {
@@ -105,12 +106,13 @@ class RefreshTokenInterceptor extends QueuedInterceptor {
         // 테스트 모드에서는 테스트 토큰 설정
         developer.log('테스트 모드: 테스트 토큰 설정', name: 'TokenInterceptor');
         (await _localStroageService)
-            .setString('authorization', 'Bearer test_token');
-        (await _localStroageService).setString('refresh', 'test_refresh_token');
+            .setString(LocalStorage.KEY_AUTH_TOKEN, 'Bearer test_token');
+        (await _localStroageService)
+            .setString(LocalStorage.KEY_REFRESH_TOKEN, 'test_refresh_token');
       } else {
         // 실제 서비스에서는 토큰 제거
-        (await _localStroageService).remove('authorization');
-        (await _localStroageService).remove('refresh');
+        (await _localStroageService).remove(LocalStorage.KEY_AUTH_TOKEN);
+        (await _localStroageService).remove(LocalStorage.KEY_REFRESH_TOKEN);
       }
     } else {
       developer.log(
