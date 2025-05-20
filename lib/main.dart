@@ -22,7 +22,6 @@ class AppRestartManager {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
-
   // SharedPreferences 초기화
   final sharedPreferences = await SharedPreferences.getInstance();
 
