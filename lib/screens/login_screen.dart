@@ -149,19 +149,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
         // 로그인 후에 푸시 알림 토큰 저장
         try {
-          final deviceId = await _deviceInfoService!.getDeviceId();
-          final fcmToken = await FirebaseMessaging.instance.getToken();
-
-          if (deviceId != null && fcmToken != null) {
-            final pushTokenRequest = PushTokenRequest(
-              token: fcmToken,
-              deviceId: deviceId,
-            );
-            await _pushService!.createPushToken(pushTokenRequest);
-          }
+          await _registerPushToken(provider);
         } catch (e) {
           print('⚠️ 푸시 토큰 등록 실패: $e');
-          // 푸시 토큰 등록 실패는 치명적이지 않으므로 계속 진행
+          // 실패해도 치명적이지 않으므로 계속 진행
         }
 
         // 로컬 스토리지에 로그인 정보 저장
