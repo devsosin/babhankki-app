@@ -148,15 +148,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         print('✅ 전체 응답 데이터: ${response.data}');
 
         // 로그인 후에 푸시 알림 토큰 저장
-        final deviceId = await _deviceInfoService!.getDeviceId();
-        final fcmToken = await FirebaseMessaging.instance.getToken();
-
-        if (deviceId != null && fcmToken != null) {
-          final pushTokenRequest = PushTokenRequest(
-            token: fcmToken,
-            deviceId: deviceId,
-          );
-          await _pushService!.createPushToken(pushTokenRequest);
+        try {
+          await _registerPushToken(provider);
+        } catch (e) {
+          print('⚠️ 푸시 토큰 등록 실패: $e');
+          // 실패해도 치명적이지 않으므로 계속 진행
         }
 
         // 로컬 스토리지에 로그인 정보 저장
@@ -181,44 +177,34 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             _currentLoginPlatform = provider;
           });
 
-          // 프로필이 있는 경우에만 푸시 알림 등록
-          if (response.data.hasProfile) {
+          // 프로필이 없는 경우 프로필 생성 페이지로 이동
+          if (!response.data.hasProfile) {
+            print('🏠 프로필 설정이 필요하여 성향테스트 페이지로 이동합니다');
+            context.go('/personal');
+          } else {
+            // 프로필이 있는 경우에만 푸시 알림 등록 및 홈으로 이동
             print('✅ 기존 사용자 - 푸시 알림 등록 시작');
             _registerPushToken(provider);
             print('🏠 프로필이 있어 홈 화면으로 이동합니다');
             context.go('/');
-          } else {
-            // 프로필이 없는 경우 프로필 생성 페이지로 이동
-            print('🏠 프로필 설정이 필요하여 성향테스트 페이지로 이동합니다');
-            context.go('/personal');
           }
         }
       } catch (e) {
-        // 서버 통신 오류 발생 시에도 일단 로그인 성공으로 처리 (테스트 목적)
         print('⚠️ 서버 오류가 발생했습니다: $e');
 
-        // 테스트용 토큰 저장 (실제 서비스에서는 제거)
-        try {
-          if (localStorage != null) {
-            await localStorage!.setString('authorization', 'Bearer test_token');
-            await localStorage!.setString('refresh', 'test_refresh_token');
-            await localStorage!
-                .setString(LocalStorage.KEY_LOGIN_TYPE, provider);
-            print('✅ 테스트 토큰 저장 완료');
-          } else {
-            print('⚠️ 테스트 토큰 저장 실패: localStorage가 null입니다');
-          }
-        } catch (storageError) {
-          print('⚠️ 테스트 토큰 저장 중 오류 발생: $storageError');
+        // 서버 오류 발생 시 로그인 정보 초기화
+        if (localStorage != null) {
+          await localStorage!.clearLoginInfo();
+          print('✅ 로그인 정보 초기화 완료');
         }
 
         if (mounted) {
-          setState(() {
-            _currentLoginPlatform = provider;
-          });
-          // 홈 화면으로 이동
-          print('🏠 홈 화면으로 이동합니다');
-          context.go('/');
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('로그인에 실패했습니다. 다시 시도해주세요.'),
+              backgroundColor: Colors.red,
+            ),
+          );
         }
       }
     } catch (e) {

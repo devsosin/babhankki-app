@@ -1,7 +1,6 @@
 import 'package:babhankki_app/screens/room/pages/question_page.dart';
 import 'package:babhankki_app/screens/room/pages/secret_page.dart';
 import 'package:go_router/go_router.dart';
-import 'package:babhankki_app/screens/content_room_screen.dart';
 import 'package:babhankki_app/screens/home/home_screen.dart';
 import 'package:babhankki_app/screens/matching/matching_screen.dart';
 import 'package:babhankki_app/screens/meeting_screen.dart';
